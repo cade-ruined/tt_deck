@@ -1,5 +1,5 @@
 import svgPaths from "./svg-x9pltp69bp";
-import imgAdobeStock12651766301 from "./f835c745cf551c13ca820ff541277cc6f53e98d5.png";
+const imgAdobeStock12651766301 = "https://via.placeholder.com/150";
 
 function Frame() {
   return (

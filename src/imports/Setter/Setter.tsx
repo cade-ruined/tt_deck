@@ -1,5 +1,5 @@
 import svgPaths from "./svg-5566n95whi";
-import img15Installs from "./32bd9f8299711aa2599c1f1267208c77fa7a3b38.png";
+const img15Installs = "https://via.placeholder.com/150";
 
 function Frame() {
   return (

@@ -1,6 +1,6 @@
-import imgIPhone15Pro from "./b3c2d0d39ef8d164ef4f6b454cd7ea3eadde1799.png";
-import imgIPhone15Pro1 from "./43e7918bdb5051d2c77508d8ffa0fcd5b8185746.png";
-import imgScreenInsertDesignsHere from "./e522084b6be4e38f3b10b39206f32f1ce92a3153.png";
+const imgIPhone15Pro = "https://via.placeholder.com/150";
+const imgIPhone15Pro1 = "https://via.placeholder.com/150";
+const imgScreenInsertDesignsHere = "https://via.placeholder.com/150";
 
 function IPhone15Pro() {
   return (

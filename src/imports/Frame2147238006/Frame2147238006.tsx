@@ -1,11 +1,11 @@
 import svgPaths from "./svg-7icy4rfk8c";
-import img15Installs from "./32bd9f8299711aa2599c1f1267208c77fa7a3b38.png";
-import imgAdobeStock12651766301 from "./83832b0ea5ae8a124df50b31b19328f3ff2312e4.png";
-import imgAdobeStock12651766302 from "./97661aae1baf6128e3f3e0816260328d46741d4c.png";
-import imgAdobeStock12651766303 from "./f835c745cf551c13ca820ff541277cc6f53e98d5.png";
-import imgAdobeStock12651766304 from "./3d8ca09f109d7724b5bfed755fd2dcb6f1a1eb08.png";
-import imgAdobeStock12651766305 from "./a7df174f9d61f53a408676f5ad525290f0e2851a.png";
-import imgAdobeStock12651766306 from "./b3fa27c17e0948cdbde9fea7e44b3971d16fa28c.png";
+const img15Installs = "https://via.placeholder.com/150";
+const imgAdobeStock12651766301 = "https://via.placeholder.com/150";
+const imgAdobeStock12651766302 = "https://via.placeholder.com/150";
+const imgAdobeStock12651766303 = "https://via.placeholder.com/150";
+const imgAdobeStock12651766304 = "https://via.placeholder.com/150";
+const imgAdobeStock12651766305 = "https://via.placeholder.com/150";
+const imgAdobeStock12651766306 = "https://via.placeholder.com/150";
 
 function Container1() {
   return (

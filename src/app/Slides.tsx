@@ -231,7 +231,7 @@ const Slide3 = () => (
         <span className="font-serif italic text-4xl md:text-6xl text-sand/60">Not just a visual refresh.</span>
       </Headline>
       <BodyText className="max-w-3xl">
-        The market has shifted towards culture-driven commerce. Customer expectations require intelligent automation masked by seamless, elevated design. We have an opportunity to rewrite the category playbook.
+        The market has shifted towards culture-driven commerce. Customer expectations require intelligent automation masked by seamless, elevated design. <strong className="text-sand font-semibold">We have an opportunity to rewrite the category playbook.</strong>
       </BodyText>
       <StatGroup stats={[
         { label: "Market Evolution", value: "Shift" },
@@ -692,7 +692,7 @@ const SlideTraining = () => {
       <SectionTitle>Framework / Alignment</SectionTitle>
       <Headline className="mb-12 max-w-5xl">
         <span className="block font-pragmatica uppercase tracking-[-0.04em] text-6xl md:text-7xl lg:text-8xl">Uncompromising</span>
-        <span className="block font-serif italic text-sand/60 mt-2">Execution.</span>
+        <span className="block font-serif italic text-sand/60 mt-2">Standards.</span>
       </Headline>
       
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-16 max-w-6xl mt-16 border-t border-sand/20 pt-12">
@@ -753,39 +753,49 @@ const SlideTraining = () => {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 20 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className={`relative ${activeModal === 'training' ? 'aspect-[9/16] h-[85vh]' : 'aspect-video w-[80vw] max-w-5xl'} bg-[#141109] rounded-xl overflow-hidden shadow-2xl border border-white/10`}
+              className={`relative aspect-video w-[80vw] max-w-5xl bg-[#141109] rounded-xl overflow-hidden shadow-2xl border border-white/10`}
               onClick={(e) => e.stopPropagation()}
             >
               {activeModal === 'training' && (
-                <div className="w-full h-full relative bg-black">
-                  <iframe
-                    className="absolute inset-0 w-full h-full"
-                    src="https://www.youtube.com/embed/UVYfvuOyUNc?autoplay=1&modestbranding=1&rel=0&controls=1"
-                    title="Training Video"
-                    frameBorder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                  />
+                <div className="w-full h-full relative bg-black flex flex-col md:flex-row">
+                  <div className="w-full md:w-1/2 h-64 md:h-full relative">
+                    <iframe
+                      className="absolute inset-0 w-full h-full"
+                      src="https://www.youtube.com/embed/UVYfvuOyUNc?autoplay=1&modestbranding=1&rel=0&controls=1"
+                      title="Training Video"
+                      frameBorder="0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowFullScreen
+                    />
+                  </div>
+                  <div className="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center text-left bg-[#141109]">
+                    <h3 className="font-pragmatica text-4xl md:text-5xl text-sand mb-6 uppercase tracking-tight">Training</h3>
+                    <p className="text-sand/60 text-lg font-sans leading-relaxed">
+                      Absolute alignment across all tiers. We do not hope for competence; we engineer it through relentless, systematic preparation. Our training modules are designed to push individuals beyond their perceived limits, creating a workforce that executes flawlessly under pressure.
+                    </p>
+                  </div>
                 </div>
               )}
               {activeModal === 'compliance' && (
-                <div className="w-full h-full relative bg-[#141109] flex flex-col items-center justify-center p-12 text-center bg-[url('https://images.unsplash.com/photo-1603786420263-ad59136a7409?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjaW5lbWF0aWMlMjBibHVyJTIwbW90aW9uJTIwcGVvcGxlJTIwbXV0ZWR8ZW58MXx8fHwxNzc5MDI2MzU3fDA&ixlib=rb-4.1.0&q=80&w=1080')] bg-cover bg-center mix-blend-luminosity">
-                  <div className="absolute inset-0 bg-black/80" />
-                  <div className="relative z-10">
-                    <h3 className="font-pragmatica text-4xl md:text-6xl text-sand mb-6 uppercase tracking-tight">Strict Adherence</h3>
-                    <p className="text-sand/60 text-lg md:text-xl max-w-2xl font-sans leading-relaxed">
-                      Full compliance frameworks ensure scalable, risk-free environments across all operations. Operating at the highest standards isn't a recommendation.
+                <div className="w-full h-full relative bg-[#141109] flex flex-col md:flex-row">
+                  <div className="md:w-1/2 h-64 md:h-full relative bg-[url('https://images.unsplash.com/photo-1603786420263-ad59136a7409?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjaW5lbWF0aWMlMjBibHVyJTIwbW90aW9uJTIwcGVvcGxlJTIwbXV0ZWR8ZW58MXx8fHwxNzc5MDI2MzU3fDA&ixlib=rb-4.1.0&q=80&w=1080')] bg-cover bg-center">
+                  </div>
+                  <div className="md:w-1/2 p-8 md:p-12 flex flex-col justify-center text-left">
+                    <h3 className="font-pragmatica text-4xl md:text-5xl text-sand mb-6 uppercase tracking-tight">Compliance</h3>
+                    <p className="text-sand/60 text-lg font-sans leading-relaxed">
+                      Zero margin for error. Operating at the highest standards isn't a recommendation, it is the foundational metric of our infrastructure. Full compliance frameworks ensure scalable, risk-free environments across all operations.
                     </p>
                   </div>
                 </div>
               )}
               {activeModal === 'ethics' && (
-                <div className="w-full h-full relative bg-[#141109] flex flex-col items-center justify-center p-12 text-center bg-[url('https://images.unsplash.com/photo-1766477406383-34e0773be664?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjbGVhbiUyMHBhdGglMjBzdGFpcmNhc2UlMjBzdG9uZSUyMG1pbmltYWx8ZW58MXx8fHwxNzc5MDI2MzYyfDA&ixlib=rb-4.1.0&q=80&w=1080')] bg-cover bg-center mix-blend-luminosity">
-                  <div className="absolute inset-0 bg-black/80" />
-                  <div className="relative z-10">
-                    <h3 className="font-pragmatica text-4xl md:text-6xl text-sand mb-6 uppercase tracking-tight">Moral Infrastructure</h3>
-                    <p className="text-sand/60 text-lg md:text-xl max-w-2xl font-sans leading-relaxed">
-                      Our ethical baselines form the ultimate defensive moat against organizational decay. Trust is the currency of scale.
+                <div className="w-full h-full relative bg-[#141109] flex flex-col md:flex-row">
+                  <div className="md:w-1/2 h-64 md:h-full relative bg-[url('https://images.unsplash.com/photo-1766477406383-34e0773be664?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjbGVhbiUyMHBhdGglMjBzdGFpcmNhc2UlMjBzdG9uZSUyMG1pbmltYWx8ZW58MXx8fHwxNzc5MDI2MzYyfDA&ixlib=rb-4.1.0&q=80&w=1080')] bg-cover bg-center">
+                  </div>
+                  <div className="md:w-1/2 p-8 md:p-12 flex flex-col justify-center text-left">
+                    <h3 className="font-pragmatica text-4xl md:text-5xl text-sand mb-6 uppercase tracking-tight">Ethics</h3>
+                    <p className="text-sand/60 text-lg font-sans leading-relaxed">
+                      Integrity as a growth lever. Trust is the currency of scale, and our moral framework dictates every interaction. Our ethical baselines form the ultimate defensive moat against organizational decay.
                     </p>
                   </div>
                 </div>

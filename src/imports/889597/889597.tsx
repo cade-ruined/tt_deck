@@ -1,7 +1,7 @@
-import imgImageAlbumArt from "./7f12ea1300756f144a0fb5daaf68dbfc01103a46.png";
-import imgImageAlbumArt1 from "./eb8ef307ce60e061de79011d56cd5febe1aab3ce.png";
-import imgFrame20359 from "./c680b76d0d8e2333565c4f99dd7f713eb51b065c.png";
-import imgImageAlbumArt2 from "./bfa1f242bb73cc4c508d59603a2615991d9e3446.png";
+const imgImageAlbumArt = "https://via.placeholder.com/150";
+const imgImageAlbumArt1 = "https://via.placeholder.com/150";
+const imgFrame20359 = "https://via.placeholder.com/150";
+const imgImageAlbumArt2 = "https://via.placeholder.com/150";
 
 function ImageAlbumArt() {
   return (
