@@ -114,7 +114,7 @@ const Slide1 = () => (
       <span className="font-serif italic text-4xl md:text-6xl text-sand/60">We are rebuilding an ecosystem.</span>
     </Headline>
     <BodyText className="text-center mx-auto mt-12 text-sand/50">
-      The future belongs to systems that feel human. Legacy is no longer enough. Brands that survive evolve emotionally and operationally.
+      The future belongs to systems that feel human. Doing things the old way isn't enough anymore. Brands that survive must grow emotionally and operationally.
     </BodyText>
   </SlideWrapper>
 );
@@ -123,11 +123,11 @@ const Slide2Base = ({ activeModal }: { activeModal?: string }) => {
   const isStatic = activeModal !== undefined;
   
   const modals = {
-    "Technology": "To transcend legacy constraints, we implement a headless, microservices-led architecture. This ensures frictionless omni-channel experiences, rapid deployment of intelligent AI workflows, and resilient data structures that remain completely invisible to the end consumer, yet radically empower internal teams.",
-    "Operations": "Growth introduces complexity; design eliminates it. We are auditing and rebuilding cross-functional systems to erase operational drag. By centralizing communication and aligning supply chain logistics with creative output, the organization moves with the agility of a startup and the precision of an enterprise.",
-    "Performance": "Vanity metrics are dead. Our performance philosophy hinges on qualitative acquisition and structural retention. By leveraging sophisticated modeling, we optimize for lifetime value and brand equity, ensuring every dollar spent reinforces the brand's premium positioning rather than diluting it.",
-    "Recruiting": "Talent is the ultimate competitive moat. We are reconstructing the employer brand to attract world-class disruptors. This means designing an internal culture that values radical accountability, creative autonomy, and execution—treating the team itself as the most vital product we build.",
-    "Brand": "We are stripping away the noise. The brand transitions from reactive marketing to cultural gravity. Through muted palettes, disciplined typography, and cinematic storytelling, we create negative space—allowing the product and the community to become the focal point of the narrative."
+    "Technology": "To move past old limits, we use a headless, microservices-led setup. This ensures smooth experiences everywhere, fast deployment of smart AI tools, and strong data systems that remain invisible to the consumer while giving our teams massive power.",
+    "Operations": "Growth brings complexity; good design removes it. We are checking and rebuilding our systems to remove operational drag. By centralizing communication and aligning supply with creative output, we can move as fast as a startup but with the precision of a large enterprise.",
+    "Performance": "Vanity metrics don't matter anymore. Our performance approach focuses on quality acquisition and keeping people around. By using advanced models, we optimize for lifetime value and brand strength, making sure every dollar spent builds the brand up rather than watering it down.",
+    "Recruiting": "Talent is our biggest advantage. We are rebuilding our employer brand to attract the best talent. This means creating an internal culture that values extreme ownership, creative freedom, and getting things done—treating our team as our most important product.",
+    "Brand": "We are removing the noise. Our brand is moving from reactive marketing to creating cultural gravity. Using muted colors, disciplined text, and cinematic stories, we create space—letting our product and community become the main focus."
   };
 
   return (
@@ -246,11 +246,11 @@ const Slide8Base = ({ activeModal }: { activeModal?: string }) => {
   const isStatic = activeModal !== undefined;
   
   const modals = {
-    "Communication Breakdown": "Vision is not clearly communicated across the organization. Information flow from leadership to the field is problematic, and alignment across executives, HQ, and the field is weak.",
-    "Customer Acquisition": "Heavy reliance on door-to-door methods with limited inbound generation or diversification. Marketing infrastructure appears underdeveloped, creating vulnerability to market shifts.",
-    "Rep Retention": "Compensation, support, and sales enablement are cited as reasons for leaving. Rep perception is that leadership 'pushes hard'. There are systemic issues with rep satisfaction.",
-    "Scaling Infrastructure": "Scaling is the top concern across responses. Infrastructure, processes, and support systems appear built for the current state, not future growth. Expansion plans exist, but infrastructure concerns persist.",
-    "Tech Standardization": "While Salesforce is consistently used, automation is described as 'lacking' or 'unknown'. The tech stack exists but is underutilized, failing to create operational leverage."
+    "Communication Breakdown": "Vision is not clearly communicated across the team. Information doesn't flow well from leadership to the field, and there is weak alignment between executives, HQ, and field workers.",
+    "Customer Acquisition": "Heavy reliance on door-to-door sales with little inbound interest or diversification. Our marketing setup feels underdeveloped, making us vulnerable to market shifts.",
+    "Rep Retention": "Compensation, support, and sales tools are cited as reasons people leave. Reps feel that leadership 'pushes hard'. There are deep-rooted issues with rep satisfaction.",
+    "Scaling Infrastructure": "Scaling is the biggest concern. Our infrastructure, processes, and support systems seem built just for where we are today, not for future growth. Expansion plans exist, but infrastructure worries remain.",
+    "Tech Standardization": "While Salesforce is used, automation is 'lacking' or 'unknown'. Our tech stack exists but isn't used to its full potential, meaning we aren't getting the operational leverage we could."
   };
 
   return (
@@ -280,7 +280,7 @@ const Slide8Base = ({ activeModal }: { activeModal?: string }) => {
             transition={{ delay: 0.6, duration: 1 }}
             className={`font-sans text-lg md:text-xl leading-relaxed text-sand/70 font-light max-w-2xl mt-8`}
           >
-            Data reveals critical misalignments across communication, marketing, and scaling infrastructure that must be addressed before expansion.
+            The data shows key problems in communication, marketing, and systems that we must fix before we expand.
           </motion.p>
         </div>
         <div>
@@ -353,7 +353,7 @@ const SlideTechCover = () => (
       <span className="font-serif italic text-4xl md:text-6xl text-sand/60">Digital Ecosystem.</span>
     </Headline>
     <BodyText className="text-center mx-auto mt-12 text-sand/50 max-w-3xl">
-      Replacing disjointed third-party tools with a unified, high-performance platform designed specifically for our operations, culture, and scale.
+      Replacing messy third-party tools with one fast, unified platform built just for how we work and grow.
     </BodyText>
   </SlideWrapper>
 );
@@ -361,7 +361,7 @@ const SlideTechCover = () => (
 const SlideTechOverhaul = () => (
   <SlideWrapper>
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center h-full">
-      <div className="lg:col-span-5 z-10">
+      <div className="lg:col-span-4 z-10">
         <SectionTitle>Tech Overhaul</SectionTitle>
         <motion.h1 
           initial={{ opacity: 0, y: 20 }}
@@ -378,26 +378,65 @@ const SlideTechOverhaul = () => (
           transition={{ delay: 0.6, duration: 1 }}
           className={`font-sans text-lg leading-relaxed text-sand/70 font-light max-w-lg mt-8`}
         >
-          Complete gamification and structural tracking. We are rolling out a bespoke mobile experience that transforms daily operations into an engaging, status-driven ecosystem for our teams.
+          Simple tracking and gamification. We are launching a custom mobile app that turns daily work into an engaging, rewarding experience for our teams.
         </motion.p>
         <List items={["Field Execution", "Training", "Recruiting", "Communication", "Culture", "Performance Visibility"]} className="mt-12 grid grid-cols-2 gap-x-4" />
       </div>
-      <div className="lg:col-span-7 flex justify-center items-center relative h-full min-h-[500px]">
+      <div className="lg:col-span-8 flex justify-center items-center relative h-full min-h-[600px]">
+        {/* Left iPhone - Straight */}
         <motion.div 
-          initial={{ opacity: 0, y: 40, rotate: -5 }}
-          animate={{ opacity: 1, y: 0, rotate: -5 }}
-          transition={{ delay: 0.8, duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute right-1/2 translate-x-1/4 z-10 origin-center scale-[0.4] md:scale-[0.45] xl:scale-[0.55]"
+          initial={{ opacity: 0, x: -50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.8, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute left-1/2 -translate-x-[120%] z-20 origin-center scale-[0.75] md:scale-[0.85] xl:scale-[0.9] hover:z-40 transition-transform duration-500 hover:scale-[0.95]"
         >
-          <TechApp1 />
+          <img 
+            src="/phone4.png" 
+            alt="App Screen 4" 
+            className="h-[600px] w-auto object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)]" 
+          />
         </motion.div>
+
+        {/* Center iPhone - Straight */}
         <motion.div 
-          initial={{ opacity: 0, y: 40, rotate: 5 }}
-          animate={{ opacity: 1, y: 0, rotate: 5 }}
-          transition={{ delay: 1, duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute left-1/2 -translate-x-1/4 z-20 origin-center scale-[0.4] md:scale-[0.45] xl:scale-[0.55] mt-16 md:mt-24 xl:mt-32"
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.0, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute left-1/2 -translate-x-[30%] z-30 origin-center scale-[0.8] md:scale-[0.9] xl:scale-[1.0] hover:z-40 transition-transform duration-500 hover:scale-[1.05]"
         >
-          <TechApp2 />
+          <img 
+            src="/phone2.png" 
+            alt="App Screen 2" 
+            className="h-[600px] w-auto object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.9)]" 
+          />
+        </motion.div>
+
+        {/* Right Stack - Back Off-Axis */}
+        <motion.div 
+          initial={{ opacity: 0, x: 50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 1.1, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute left-1/2 translate-x-[25%] z-10 origin-center scale-[0.65] md:scale-[0.75] xl:scale-[0.8] hover:z-40 transition-transform duration-500 hover:scale-[0.85] -mt-12"
+        >
+          <img 
+            src="/phone1.png" 
+            alt="App Screen 1" 
+            className="h-[600px] w-auto object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)]" 
+          />
+        </motion.div>
+
+        {/* Right Stack - Front Off-Axis */}
+        <motion.div 
+          initial={{ opacity: 0, x: 50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 1.2, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute left-1/2 translate-x-[55%] z-20 origin-center scale-[0.7] md:scale-[0.8] xl:scale-[0.9] hover:z-40 transition-transform duration-500 hover:scale-[0.95] mt-16"
+        >
+          <img 
+            src="/phone3.png" 
+            alt="App Screen 3" 
+            className="h-[600px] w-auto object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)]" 
+          />
         </motion.div>
       </div>
     </div>
@@ -586,7 +625,7 @@ const Slide9 = () => (
       <span className="font-serif italic text-6xl md:text-8xl text-sand/60">Cultural.</span>
     </Headline>
     <BodyText className="text-center mx-auto max-w-lg mt-12">
-      A visually striking, technologically advanced, and culturally magnetic organization. Built for longevity.
+      A beautiful, advanced, and culturally strong organization. Built to last.
     </BodyText>
   </SlideWrapper>
 );
@@ -601,9 +640,9 @@ const Slide10 = () => (
     
     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
       {[
-        { phase: "Phase I", title: "Foundation & Identity", time: "Months 1-3", desc: "Core brand redesign and operational audits." },
-        { phase: "Phase II", title: "Systems Integration", time: "Months 4-6", desc: "Deploying tech infrastructure and optimized workflows." },
-        { phase: "Phase III", title: "Cultural Rollout", time: "Months 7-9", desc: "External launch, talent acquisition sprint, and performance tuning." }
+        { phase: "Phase I", title: "Foundation & Identity", time: "Months 1-3", desc: "Redesigning the brand and checking our current systems." },
+        { phase: "Phase II", title: "Systems Integration", time: "Months 4-6", desc: "Launching our tech tools and improving how we work." },
+        { phase: "Phase III", title: "Cultural Rollout", time: "Months 7-9", desc: "Launching publicly, hiring top talent, and fine-tuning performance." }
       ].map((step, i) => (
         <motion.div 
           key={i}
@@ -625,17 +664,17 @@ const Slide10 = () => (
 );
 
 const VideoColumn = ({ vimeoId, youtubeId, placeholderImg }: { vimeoId?: string, youtubeId?: string, placeholderImg: string }) => (
-  <div className="relative w-full h-full flex flex-col justify-center overflow-hidden group">
+  <div className="relative w-full h-full flex flex-col justify-center overflow-hidden group bg-black/40">
     {vimeoId ? (
       <iframe
         src={`https://player.vimeo.com/video/${vimeoId}?title=0&byline=0&portrait=0`}
         frameBorder="0"
         allow="autoplay; fullscreen; picture-in-picture"
-        className="w-full aspect-video z-10 pointer-events-auto"
+        className="w-full h-full z-10 pointer-events-auto"
         allowFullScreen
       />
     ) : youtubeId ? (
-      <div className="w-full aspect-video relative z-10">
+      <div className="w-full h-full relative z-10">
         <iframe
           src={`https://www.youtube.com/embed/${youtubeId}?controls=1&rel=0&modestbranding=1&playsinline=1`}
           frameBorder="0"
@@ -656,26 +695,31 @@ const VideoColumn = ({ vimeoId, youtubeId, placeholderImg }: { vimeoId?: string,
 
 const SlideEvents = () => {
   return (
-    <div className="fixed inset-0 z-0 flex pointer-events-auto">
-      <div className="flex-1 border-r border-white/10 relative h-full">
-        <VideoColumn youtubeId="IpSrrvNsnns" placeholderImg="https://images.unsplash.com/photo-1686861453864-9b2a22a97fc9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb29uJTIwc3VyZmFjZSUyMHRleHR1cmV8ZW58MXx8fHwxNzc5MDMyMjQ0fDA&ixlib=rb-4.1.0&q=80&w=1080" />
-      </div>
-      <div className="flex-1 border-r border-white/10 relative h-full">
-        <VideoColumn youtubeId="V_cn-qy1FQA" placeholderImg="https://images.unsplash.com/photo-1454391304352-2bf4678b1a7a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwYWxtJTIwdHJlZSUyMHNreXxlbnwxfHx8fDE3NzkwMzIyNDh8MA&ixlib=rb-4.1.0&q=80&w=1080" />
-      </div>
-      <div className="flex-1 relative h-full">
-        <VideoColumn youtubeId="c-yE7EMza6Q" placeholderImg="https://images.unsplash.com/photo-1604715686140-d5bef96c8b9d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxnbGFtcGluZyUyMGxhbmRzY2FwZSUyMG5hdHVyZXxlbnwxfHx8fDE3NzkwMzIyNTF8MA&ixlib=rb-4.1.0&q=80&w=1080" />
+    <div className="fixed inset-0 z-0 p-6 md:p-10 lg:p-16 flex pointer-events-auto bg-[#0a0a0a]">
+      <div className="grid grid-cols-1 md:grid-cols-3 md:grid-rows-2 gap-4 md:gap-6 lg:gap-8 w-full h-full">
+        {/* Large Main Video */}
+        <div className="md:col-span-2 md:row-span-2 relative rounded-2xl md:rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+          <VideoColumn youtubeId="M2ceS_y30M8" placeholderImg="https://images.unsplash.com/photo-1686861453864-9b2a22a97fc9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb29uJTIwc3VyZmFjZSUyMHRleHR1cmV8ZW58MXx8fHwxNzc5MDMyMjQ0fDA&ixlib=rb-4.1.0&q=80&w=1080" />
+        </div>
+        {/* Top Right Video */}
+        <div className="relative rounded-2xl md:rounded-3xl overflow-hidden border border-white/10 shadow-xl hidden md:block">
+          <VideoColumn youtubeId="V_cn-qy1FQA" placeholderImg="https://images.unsplash.com/photo-1454391304352-2bf4678b1a7a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwYWxtJTIwdHJlZSUyMHNreXxlbnwxfHx8fDE3NzkwMzIyNDh8MA&ixlib=rb-4.1.0&q=80&w=1080" />
+        </div>
+        {/* Bottom Right Video */}
+        <div className="relative rounded-2xl md:rounded-3xl overflow-hidden border border-white/10 shadow-xl hidden md:block">
+          <VideoColumn youtubeId="c-yE7EMza6Q" placeholderImg="https://images.unsplash.com/photo-1604715686140-d5bef96c8b9d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxnbGFtcGluZyUyMGxhbmRzY2FwZSUyMG5hdHVyZXxlbnwxfHx8fDE3NzkwMzIyNTF8MA&ixlib=rb-4.1.0&q=80&w=1080" />
+        </div>
       </div>
       
       {/* EVENTS Overlay Text */}
-      <div className="absolute inset-0 pointer-events-none flex items-end justify-start overflow-hidden pb-8 md:pb-16 lg:pb-24">
+      <div className="absolute inset-0 pointer-events-none flex items-end justify-center md:justify-start overflow-hidden pb-10 md:pb-16 lg:pb-20">
         <motion.div 
           initial={{ opacity: 0, y: 100 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute -bottom-8 md:-bottom-12 lg:-bottom-16 left-6 md:left-16 lg:left-24 text-white z-10"
+          className="absolute -bottom-4 md:-bottom-8 lg:-bottom-12 left-0 w-full md:w-auto md:left-12 lg:left-24 text-center md:text-left text-white z-20"
         >
-          <h1 className="font-pragmatica font-black uppercase tracking-[-0.04em] text-[15vw] leading-[0.8] whitespace-nowrap drop-shadow-2xl">
+          <h1 className="font-pragmatica font-black uppercase tracking-[-0.04em] text-[20vw] md:text-[16vw] leading-[0.8] whitespace-nowrap drop-shadow-[0_20px_40px_rgba(0,0,0,0.8)] opacity-95">
             Events
           </h1>
         </motion.div>
@@ -706,7 +750,7 @@ const SlideTraining = () => {
           <div className="text-sand/30 font-pragmatica text-xs mb-2 transition-colors group-hover:text-sand/80">01 / VIEW</div>
           <h4 className="font-pragmatica uppercase text-sand tracking-widest text-sm font-bold group-hover:text-white transition-colors">Training</h4>
           <p className="font-sans text-sm leading-relaxed text-sand/60 max-w-[16rem] group-hover:text-sand/90 transition-colors">
-            Absolute alignment across all tiers. We do not hope for competence; we engineer it through relentless, systematic preparation.
+            Complete alignment at every level. We don't just hope people do well; we build competence through intense, structured training.
           </p>
         </motion.div>
         
@@ -720,7 +764,7 @@ const SlideTraining = () => {
           <div className="text-sand/30 font-pragmatica text-xs mb-2 transition-colors group-hover:text-sand/80">02 / VIEW</div>
           <h4 className="font-pragmatica uppercase text-sand tracking-widest text-sm font-bold group-hover:text-white transition-colors">Compliance</h4>
           <p className="font-sans text-sm leading-relaxed text-sand/60 max-w-[16rem] group-hover:text-sand/90 transition-colors">
-            Zero margin for error. Operating at the highest standards isn't a recommendation, it is the foundational metric of our infrastructure.
+            Zero room for error. Operating at the highest standards isn't just suggested; it's the foundation of everything we do.
           </p>
         </motion.div>
         
@@ -734,7 +778,7 @@ const SlideTraining = () => {
           <div className="text-sand/30 font-pragmatica text-xs mb-2 transition-colors group-hover:text-sand/80">03 / VIEW</div>
           <h4 className="font-pragmatica uppercase text-sand tracking-widest text-sm font-bold group-hover:text-white transition-colors">Ethics</h4>
           <p className="font-sans text-sm leading-relaxed text-sand/60 max-w-[16rem] group-hover:text-sand/90 transition-colors">
-            Integrity as a growth lever. Trust is the currency of scale, and our moral framework dictates every interaction.
+            Integrity drives growth. Trust is what allows us to scale, and our moral compass guides every interaction.
           </p>
         </motion.div>
       </div>
@@ -771,7 +815,7 @@ const SlideTraining = () => {
                   <div className="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center text-left bg-[#141109]">
                     <h3 className="font-pragmatica text-4xl md:text-5xl text-sand mb-6 uppercase tracking-tight">Training</h3>
                     <p className="text-sand/60 text-lg font-sans leading-relaxed">
-                      Absolute alignment across all tiers. We do not hope for competence; we engineer it through relentless, systematic preparation. Our training modules are designed to push individuals beyond their perceived limits, creating a workforce that executes flawlessly under pressure.
+                      Complete alignment at every level. We don't just hope people do well; we build competence through intense, structured training. Our modules push people past their limits to create a team that executes perfectly under pressure.
                     </p>
                   </div>
                 </div>
@@ -783,7 +827,7 @@ const SlideTraining = () => {
                   <div className="md:w-1/2 p-8 md:p-12 flex flex-col justify-center text-left">
                     <h3 className="font-pragmatica text-4xl md:text-5xl text-sand mb-6 uppercase tracking-tight">Compliance</h3>
                     <p className="text-sand/60 text-lg font-sans leading-relaxed">
-                      Zero margin for error. Operating at the highest standards isn't a recommendation, it is the foundational metric of our infrastructure. Full compliance frameworks ensure scalable, risk-free environments across all operations.
+                      Zero room for error. Operating at the highest standards isn't just suggested; it's the foundation of everything we do. Full compliance rules ensure a safe, scalable environment across our whole operation.
                     </p>
                   </div>
                 </div>
@@ -795,7 +839,7 @@ const SlideTraining = () => {
                   <div className="md:w-1/2 p-8 md:p-12 flex flex-col justify-center text-left">
                     <h3 className="font-pragmatica text-4xl md:text-5xl text-sand mb-6 uppercase tracking-tight">Ethics</h3>
                     <p className="text-sand/60 text-lg font-sans leading-relaxed">
-                      Integrity as a growth lever. Trust is the currency of scale, and our moral framework dictates every interaction. Our ethical baselines form the ultimate defensive moat against organizational decay.
+                      Integrity drives growth. Trust is what allows us to scale, and our moral compass guides every interaction. These strong ethics protect our organization from falling apart.
                     </p>
                   </div>
                 </div>
@@ -815,6 +859,144 @@ const SlideTraining = () => {
   );
 };
 
+const SlideTeam = () => (
+  <SlideWrapper>
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center h-full">
+      <div className="lg:col-span-5">
+        <SectionTitle>The Architects</SectionTitle>
+        <Headline className="flex flex-col">
+          <span className="font-pragmatica tracking-[-0.06em] text-5xl md:text-7xl uppercase leading-[0.9]">A Culture of</span>
+          <span className="font-serif italic text-4xl md:text-6xl text-sand/60 leading-[0.9] -mt-1 md:-mt-2">Execution.</span>
+        </Headline>
+        <BodyText className="max-w-md !mt-6">
+          Talent is our biggest advantage. We are rebuilding our employer brand to attract the best talent. This means creating an internal culture that values extreme ownership, creative freedom, and getting things done—treating our team as our most important product.
+        </BodyText>
+      </div>
+      <div className="lg:col-span-7 flex flex-col justify-center">
+        <div className="grid grid-cols-2 gap-6 md:gap-8 max-w-[36rem] mx-auto w-full">
+          <div className="flex flex-col gap-6 md:gap-8">
+            {/* Libby */}
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6, duration: 0.8 }}
+              className="flex flex-col gap-3 group"
+            >
+              <div className="aspect-[4/5] rounded-xl overflow-hidden relative grayscale group-hover:grayscale-0 transition-all duration-700 bg-white/5">
+                <img src="/libby.png" alt="Libby" className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-1000 ease-out object-top" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              </div>
+              <div>
+                <h4 className="font-pragmatica uppercase text-sand tracking-wide text-lg md:text-xl font-bold">Libby</h4>
+                <p className="font-serif italic text-base md:text-lg text-sand/50 mt-1">Operations</p>
+              </div>
+            </motion.div>
+
+            {/* Mitch */}
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.8, duration: 0.8 }}
+              className="flex flex-col gap-3 group"
+            >
+              <div className="aspect-[4/5] rounded-xl overflow-hidden relative grayscale group-hover:grayscale-0 transition-all duration-700 bg-white/5">
+                <img src="/mitch.png" alt="Mitch" className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-1000 ease-out object-top" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              </div>
+              <div>
+                <h4 className="font-pragmatica uppercase text-sand tracking-wide text-lg md:text-xl font-bold">Mitch</h4>
+                <p className="font-serif italic text-base md:text-lg text-sand/50 mt-1">Execution</p>
+              </div>
+            </motion.div>
+          </div>
+
+          <div className="flex flex-col gap-6 md:gap-8 pt-8 md:pt-12">
+            {/* Tyler */}
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.7, duration: 0.8 }}
+              className="flex flex-col gap-3 group"
+            >
+              <div className="aspect-[4/5] rounded-xl overflow-hidden relative grayscale group-hover:grayscale-0 transition-all duration-700 bg-white/5">
+                <img src="/tyler.png" alt="Tyler" className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-1000 ease-out object-top" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              </div>
+              <div>
+                <h4 className="font-pragmatica uppercase text-sand tracking-wide text-lg md:text-xl font-bold">Tyler</h4>
+                <p className="font-serif italic text-base md:text-lg text-sand/50 mt-1">Performance</p>
+              </div>
+            </motion.div>
+
+            {/* Cade */}
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.9, duration: 0.8 }}
+              className="flex flex-col gap-3 group"
+            >
+              <div className="aspect-[4/5] rounded-xl overflow-hidden relative grayscale group-hover:grayscale-0 transition-all duration-700 bg-white/5">
+                <img src="/cade.png" alt="Cade" className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-1000 ease-out object-top" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              </div>
+              <div>
+                <h4 className="font-pragmatica uppercase text-sand tracking-wide text-lg md:text-xl font-bold">Cade</h4>
+                <p className="font-serif italic text-base md:text-lg text-sand/50 mt-1">Creative</p>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </SlideWrapper>
+);
+
+const SlideVideo = () => (
+  <div className="absolute inset-0 w-full h-full bg-black z-50">
+    <iframe
+      className="absolute inset-0 w-full h-full pointer-events-auto"
+      src="https://www.youtube.com/embed/VZw2cQ_Cjyc?rel=0&modestbranding=1&controls=1"
+      title="YouTube video player"
+      frameBorder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowFullScreen
+    />
+  </div>
+);
+
+const Slide24 = () => (
+  <div className="absolute inset-0 w-full h-full bg-black z-40 flex items-center justify-center">
+    <img 
+      src="/slide24.png" 
+      alt="Full screen slide" 
+      className="w-full h-full object-contain"
+    />
+  </div>
+);
+
+const SlideAlternative = () => (
+  <div className="absolute inset-0 w-full h-full bg-black z-40 flex items-center justify-center">
+    <img 
+      src="/slide25.png" 
+      alt="The Alternative Brand" 
+      className="w-full h-full object-contain"
+    />
+  </div>
+);
+
+const SlideBrandIntro = () => (
+  <SlideWrapper className="items-center text-center justify-center">
+    <SectionTitle>The Alternative</SectionTitle>
+    <Headline className="max-w-4xl mx-auto flex flex-col gap-2 items-center">
+      <span className="font-pragmatica tracking-[-0.06em] text-5xl md:text-7xl text-center uppercase">A Brand for</span>
+      <span className="font-serif italic text-4xl md:text-6xl text-sand/60">the reps.</span>
+    </Headline>
+    <BodyText className="text-center mx-auto mt-12 max-w-xl">
+      "Against the expected." A rep-facing brand to build culture, belonging, and retention.
+    </BodyText>
+  </SlideWrapper>
+);
+
 const Slide11 = () => (
   <SlideWrapper className="items-center text-center justify-center">
     <Headline className="max-w-4xl mx-auto flex flex-col gap-2 items-center">
@@ -830,15 +1012,15 @@ const Slide11 = () => (
 
 // --- Slide Data ---
 
-const frictionImage = "https://images.unsplash.com/photo-1603786420263-ad59136a7409?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjaW5lbWF0aWMlMjBibHVyJTIwbW90aW9uJTIwcGVvcGxlJTIwbXV0ZWR8ZW58MXx8fHwxNzc5MDI2MzU3fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral";
-const problemImage = "https://images.unsplash.com/photo-1766477406383-34e0773be664?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjbGVhbiUyMHBhdGglMjBzdGFpcmNhc2UlMjBzdG9uZSUyMG1pbmltYWx8ZW58MXx8fHwxNzc5MDI2MzYyfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral";
-const techImage = "https://images.unsplash.com/photo-1567919915541-dd35562ae895?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjaW5lbWF0aWMlMjBlYXJ0aCUyMHRvbmUlMjBhYnN0cmFjdCUyMGx1eHVyeXxlbnwxfHx8fDE3NzkwMjkzNDl8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral";
-const techOverhaulImage = "https://images.unsplash.com/photo-1578662996442-48f60103fc96?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjaW5lbWF0aWMlMjBtaW5pbWFsJTIwZGFyayUyMHN0b25lJTIwdGV4dHVyZXxlbnwxfHx8fDE3NzkwMjkzNDJ8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral";
+const frictionImage = "/bg1.png";
+const problemImage = "/bg3.png";
+const techImage = "/bg4.png";
+const techOverhaulImage = "/bg5.png";
 
-const playbookImage = "https://images.unsplash.com/photo-1668713239048-0746aac1fec1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkYXJrJTIwbWluaW1hbCUyMGx1eHVyeSUyMG5vdGVib29rfGVufDF8fHx8MTc3OTAyOTU4N3ww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral";
+const playbookImage = "/bg6.png";
 
 export const slides = [
-  { component: Slide1, image: "https://images.unsplash.com/photo-1775244560161-971ba4947e25?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMG1pbmltYWxpc3QlMjBhcmNoaXRlY3R1cmUlMjBtb29keSUyMHN0b25lfGVufDF8fHx8MTc3OTAyNjM1N3ww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral" },
+  { component: Slide1, image: "/bg2.png" },
   { component: Slide2, image: frictionImage, groupKey: "friction" },
   { component: Slide2Tech, image: frictionImage, groupKey: "friction" },
   { component: Slide2Ops, image: frictionImage, groupKey: "friction" },
@@ -854,10 +1036,16 @@ export const slides = [
   { component: SlideTechCover, image: techImage },
   { component: SlideTechOverhaul, image: techOverhaulImage },
   { component: SlidePlaybookGrid, image: playbookImage },
-  { component: SlideEvents, image: "https://images.unsplash.com/photo-1585314062340-f1a5a7c9328d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtaW5pbWFsaXN0JTIwZGFyayUyMHNsYXRlJTIwdGV4dHVyZXxlbnwxfHx8fDE3NzkwMzQxOTZ8MA&ixlib=rb-4.1.0&q=80&w=1080", hideGrain: true },
+  { component: SlideEvents, image: "https://images.unsplash.com/photo-1585314062340-f1a5a7c9328d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtaW5pbWFsaXN0JTIwZGFyayUyMHNsYXRlJTIwdGV4dHVyZXxlbnwxfHx8fDE3NzkwMzQxOTZ8MA&ixlib=rb-4.1.0&q=80&w=1080", hideGrain: true, fullScreen: true },
   { component: SlideTraining, image: "https://images.unsplash.com/photo-1565626424178-c699f6601afd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjaW5lbWF0aWMlMjBtaW5pbWFsJTIwYnJ1dGFsaXN0JTIwY29uY3JldGUlMjBkYXJrfGVufDF8fHx8MTc3OTAzNDYwNXww&ixlib=rb-4.1.0&q=80&w=1080" },
-  { component: Slide3, image: "https://images.unsplash.com/photo-1686806374120-e7ae3f19801d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxxdWlldCUyMGx1eHVyeSUyMHRleHR1cmUlMjBmYWJyaWMlMjBjcmVhbXxlbnwxfHx8fDE3NzkwMjYzNTd8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral" },
+  { component: Slide3, image: "/bg7.png" },
   { component: Slide9, image: "https://images.unsplash.com/photo-1664280561921-ce3e0eeb6783?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxmdXR1cmUlMjBjaXR5JTIwYXJjaGl0ZWN0dXJlJTIwYWJzdHJhY3QlMjBmb2d8ZW58MXx8fHwxNzc5MDI2MzYyfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral" },
   { component: Slide10, image: "https://images.unsplash.com/photo-1635776062360-af423602aff3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGxpZ2h0JTIwc2hhZG93JTIwZ3JhZGllbnQlMjBncmFpbnxlbnwxfHx8fDE3NzkwMjYzNjJ8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral" },
-  { component: Slide11, image: "https://images.unsplash.com/photo-1764070254156-428b7dc3073f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGZseWluZyUyMGJpcmQlMjBzaWxob3VldHRlJTIwbWluaW1hbGlzbSUyMHNreXxlbnwxfHx8fDE3NzkwMjYzNjV8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral" }
+  { component: SlideTeam, image: "/bg6.png" },
+  { component: SlideVideo, image: "none", fullScreen: true },
+  { component: Slide24, image: "none", fullScreen: true },
+  { component: SlideBrandIntro, image: "/bg4.png" },
+  { component: SlideAlternative, image: "none", fullScreen: true },
+  { component: Slide11, image: "/bg5.png" },
+  { component: Slide10, image: "https://images.unsplash.com/photo-1635776062360-af423602aff3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGxpZ2h0JTIwc2hhZG93JTIwZ3JhZGllbnQlMjBncmFpbnxlbnwxfHx8fDE3NzkwMjYzNjJ8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral" }
 ];
