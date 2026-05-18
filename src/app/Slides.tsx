@@ -111,8 +111,8 @@ const Slide1 = () => (
   <SlideWrapper className="items-center text-center max-w-5xl mx-auto">
     <SectionTitle>Phase Zero</SectionTitle>
     <Headline className="max-w-4xl mx-auto flex flex-col gap-2">
-      <span className="font-pragmatica tracking-[-0.06em] uppercase text-5xl md:text-7xl">We are not refreshing a brand.</span>
-      <span className="font-serif italic text-4xl md:text-6xl text-sand/60">We are rebuilding an ecosystem.</span>
+      <span className="font-pragmatica tracking-[-0.06em] uppercase text-5xl md:text-7xl">You are not refreshing a brand.</span>
+      <span className="font-serif italic text-4xl md:text-6xl text-sand/60">You are rebuilding an ecosystem.</span>
     </Headline>
     <BodyText className="text-center mx-auto mt-12 text-sand/50">
       The future belongs to systems that feel human. Doing things the old way isn't enough anymore. Brands that survive must grow emotionally and operationally.
@@ -124,11 +124,11 @@ const Slide2Base = ({ activeModal }: { activeModal?: string }) => {
   const isStatic = activeModal !== undefined;
   
   const modals = {
-    "Technology": "To move past old limits, we use a headless, microservices-led setup. This ensures smooth experiences everywhere, fast deployment of smart AI tools, and strong data systems that remain invisible to the consumer while giving our teams massive power.",
-    "Operations": "Growth brings complexity; good design removes it. We are checking and rebuilding our systems to remove operational drag. By centralizing communication and aligning supply with creative output, we can move as fast as a startup but with the precision of a large enterprise.",
-    "Performance": "Vanity metrics don't matter anymore. Our performance approach focuses on quality acquisition and keeping people around. By using advanced models, we optimize for lifetime value and brand strength, making sure every dollar spent builds the brand up rather than watering it down.",
-    "Recruiting": "Talent is our biggest advantage. We are rebuilding our employer brand to attract the best talent. This means creating an internal culture that values extreme ownership, creative freedom, and getting things done—treating our team as our most important product.",
-    "Brand": "We are removing the noise. Our brand is moving from reactive marketing to creating cultural gravity. Using muted colors, disciplined text, and cinematic stories, we create space—letting our product and community become the main focus."
+    "Technology": "To move past old limits, you need a headless, microservices-led setup. This ensures smooth experiences everywhere, fast deployment of smart AI tools, and strong data systems that remain invisible to the consumer while giving your teams massive power.",
+    "Operations": "Growth brings complexity; good design removes it. You must audit and rebuild your systems to remove operational drag. By centralizing communication and aligning supply with creative output, you can move as fast as a startup but with the precision of a large enterprise.",
+    "Performance": "Vanity metrics don't matter anymore. Your performance approach must focus on quality acquisition and keeping people around. By using advanced models, you optimize for lifetime value and brand strength, making sure every dollar spent builds the brand up rather than watering it down.",
+    "Recruiting": "From performance and execution to operations and creative, every layer is designed to create clarity, momentum, and belief across the organization—turning companies into places top talent recognizes, trusts, and wants to be part of.",
+    "Brand": "You are removing the noise. Your brand is moving from reactive marketing to creating cultural gravity. Using muted colors, disciplined text, and cinematic stories, you create space—letting your product and community become the main focus."
   };
 
   return (
@@ -223,35 +223,15 @@ const Slide2Ops = () => <Slide2Base activeModal="Operations" />;
 const Slide2Perf = () => <Slide2Base activeModal="Performance" />;
 const Slide2Recruiting = () => <Slide2Base activeModal="Recruiting" />;
 
-const Slide3 = () => (
-  <SlideWrapper>
-    <SectionTitle>The Thesis</SectionTitle>
-    <div className="max-w-4xl">
-      <Headline className="flex flex-col gap-2">
-        <span className="font-pragmatica tracking-[-0.06em] text-5xl md:text-7xl uppercase">A systems redesign.</span>
-        <span className="font-serif italic text-4xl md:text-6xl text-sand/60">Not just a visual refresh.</span>
-      </Headline>
-      <BodyText className="max-w-3xl">
-        The market has shifted towards culture-driven commerce. Customer expectations require intelligent automation masked by seamless, elevated design. <strong className="text-sand font-semibold">We have an opportunity to rewrite the category playbook.</strong>
-      </BodyText>
-      <StatGroup stats={[
-        { label: "Market Evolution", value: "Shift" },
-        { label: "Experience", value: "Fluid" },
-        { label: "Infrastructure", value: "Modern" }
-      ]} />
-    </div>
-  </SlideWrapper>
-);
-
 const Slide8Base = ({ activeModal }: { activeModal?: string }) => {
   const isStatic = activeModal !== undefined;
   
   const modals = {
     "Communication Breakdown": "Vision is not clearly communicated across the team. Information doesn't flow well from leadership to the field, and there is weak alignment between executives, HQ, and field workers.",
-    "Customer Acquisition": "Heavy reliance on door-to-door sales with little inbound interest or diversification. Our marketing setup feels underdeveloped, making us vulnerable to market shifts.",
+    "Customer Acquisition": "Heavy reliance on door-to-door sales with little inbound interest or diversification. Your marketing setup feels underdeveloped, making you vulnerable to market shifts.",
     "Rep Retention": "Compensation, support, and sales tools are cited as reasons people leave. Reps feel that leadership 'pushes hard'. There are deep-rooted issues with rep satisfaction.",
-    "Scaling Infrastructure": "Scaling is the biggest concern. Our infrastructure, processes, and support systems seem built just for where we are today, not for future growth. Expansion plans exist, but infrastructure worries remain.",
-    "Tech Standardization": "While Salesforce is used, automation is 'lacking' or 'unknown'. Our tech stack exists but isn't used to its full potential, meaning we aren't getting the operational leverage we could."
+    "Scaling Infrastructure": "Scaling is the biggest concern. Your infrastructure, processes, and support systems seem built just for where you are today, not for future growth. Expansion plans exist, but infrastructure worries remain.",
+    "Tech Standardization": "While Salesforce is used, automation is 'lacking' or 'unknown'. Your tech stack exists but isn't used to its full potential, meaning you aren't getting the operational leverage you could."
   };
 
   return (
@@ -281,7 +261,7 @@ const Slide8Base = ({ activeModal }: { activeModal?: string }) => {
             transition={{ delay: 0.6, duration: 1 }}
             className={`font-sans text-lg md:text-xl leading-relaxed text-sand/70 font-light max-w-2xl mt-8`}
           >
-            The data shows key problems in communication, marketing, and systems that we must fix before we expand.
+            The data shows key problems in communication, marketing, and systems that you must fix before you expand.
           </motion.p>
         </div>
         <div>
@@ -354,7 +334,7 @@ const SlideTechCover = () => (
       <span className="font-serif italic text-4xl md:text-6xl text-sand/60">Digital Ecosystem.</span>
     </Headline>
     <BodyText className="text-center mx-auto mt-12 text-sand/50 max-w-3xl">
-      Replacing messy third-party tools with one fast, unified platform built just for how we work and grow.
+      Replacing messy third-party tools with one fast, unified platform built just for how you work and grow.
     </BodyText>
   </SlideWrapper>
 );
@@ -379,7 +359,7 @@ const SlideTechOverhaul = () => (
           transition={{ delay: 0.6, duration: 1 }}
           className={`font-sans text-lg leading-relaxed text-sand/70 font-light max-w-lg mt-8`}
         >
-          Simple tracking and gamification. We are launching a custom mobile app that turns daily work into an engaging, rewarding experience for our teams.
+          Simple tracking and gamification. You will launch a custom mobile app that turns daily work into an engaging, rewarding experience for your teams.
         </motion.p>
         <List items={["Field Execution", "Training", "Recruiting", "Communication", "Culture", "Performance Visibility"]} className="mt-12 grid grid-cols-2 gap-x-4" />
       </div>
@@ -639,27 +619,41 @@ const Slide10 = () => (
       <span className="font-serif italic text-4xl md:text-6xl text-sand/60">Architecture.</span>
     </Headline>
     
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-      {[
-        { phase: "Phase I", title: "Foundation & Identity", time: "Months 1-3", desc: "Redesigning the brand and checking our current systems." },
-        { phase: "Phase II", title: "Systems Integration", time: "Months 4-6", desc: "Launching our tech tools and improving how we work." },
-        { phase: "Phase III", title: "Cultural Rollout", time: "Months 7-9", desc: "Launching publicly, hiring top talent, and fine-tuning performance." }
-      ].map((step, i) => (
-        <motion.div 
-          key={i}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6 + (i * 0.2), duration: 0.8 }}
-          className="border-t border-sand/20 pt-6"
-        >
-          <div className="flex justify-between items-baseline mb-4">
-            <span className="font-sans text-xs tracking-[0.2em] uppercase text-sand/50">{step.phase}</span>
-            <span className="font-serif text-sm italic text-sand/40">{step.time}</span>
-          </div>
-          <h4 className="font-sans text-lg mb-2 text-sand">{step.title}</h4>
-          <p className="font-sans text-sm text-sand/50 font-light leading-relaxed">{step.desc}</p>
-        </motion.div>
-      ))}
+    <div className="relative mt-12 md:mt-24">
+      {/* Horizontal Line (md+) */}
+      <div className="hidden md:block absolute top-[28px] left-[10%] right-[10%] h-[1px] bg-sand/20" />
+      {/* Vertical Line (mobile) */}
+      <div className="md:hidden absolute top-[28px] bottom-[28px] left-[28px] w-[1px] bg-sand/20" />
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
+        {[
+        { phase: "Phase I", title: "Foundation & Identity", time: "Months 1-3", desc: "Redesigning the brand and checking your current systems." },
+        { phase: "Phase II", title: "Systems Integration", time: "Months 4-6", desc: "Launching your tech tools and improving how you work." },
+          { phase: "Phase III", title: "Cultural Rollout", time: "Months 7-9", desc: "Launching publicly, hiring top talent, and fine-tuning performance." }
+        ].map((step, i) => (
+          <motion.div 
+            key={i}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.6 + (i * 0.2), duration: 0.8 }}
+            className="relative flex flex-col md:items-center pl-16 md:pl-0 group"
+          >
+            {/* Node */}
+            <div className="absolute left-[28px] md:left-1/2 top-[28px] md:top-[28px] transform -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-black border-2 border-sand/50 group-hover:border-sand transition-colors flex items-center justify-center z-10 group-hover:shadow-[0_0_15px_rgba(248,240,226,0.3)] duration-500">
+              <div className="w-1.5 h-1.5 rounded-full bg-sand/50 group-hover:bg-sand transition-colors duration-500" />
+            </div>
+
+            <div className="md:text-center mt-0 md:mt-16 w-full max-w-[280px]">
+              <div className="flex flex-col md:items-center mb-4">
+                <span className="font-sans text-xs tracking-[0.2em] uppercase text-sand/50 mb-2">{step.phase}</span>
+                <span className="font-serif text-sm italic text-sand/40">{step.time}</span>
+              </div>
+              <h4 className="font-sans text-xl mb-3 text-sand font-medium">{step.title}</h4>
+              <p className="font-sans text-sm text-sand/50 font-light leading-relaxed">{step.desc}</p>
+            </div>
+          </motion.div>
+        ))}
+      </div>
     </div>
   </SlideWrapper>
 );
@@ -753,7 +747,7 @@ const SlideTraining = () => {
           <div className="text-sand/30 font-pragmatica text-xs mb-2 transition-colors group-hover:text-sand/80">01 / VIEW</div>
           <h4 className="font-pragmatica uppercase text-sand tracking-widest text-sm font-bold group-hover:text-white transition-colors">Training</h4>
           <p className="font-sans text-sm leading-relaxed text-sand/60 max-w-[16rem] group-hover:text-sand/90 transition-colors">
-            Complete alignment at every level. We don't just hope people do well; we build competence through intense, structured training.
+            Complete alignment across the field. In high-volume sales organizations, consistency is not optional. You will build structured training systems that standardize communication, reinforce expectations, and create repeatable performance across every market and team.
           </p>
         </motion.div>
         
@@ -767,7 +761,7 @@ const SlideTraining = () => {
           <div className="text-sand/30 font-pragmatica text-xs mb-2 transition-colors group-hover:text-sand/80">02 / VIEW</div>
           <h4 className="font-pragmatica uppercase text-sand tracking-widest text-sm font-bold group-hover:text-white transition-colors">Compliance</h4>
           <p className="font-sans text-sm leading-relaxed text-sand/60 max-w-[16rem] group-hover:text-sand/90 transition-colors">
-            Zero room for error. Operating at the highest standards isn't just suggested; it's the foundation of everything we do.
+            Operational discipline at scale. As organizations grow, legal exposure grows with them. Clear processes, documented systems, and controlled communication reduce risk, strengthen accountability, and create infrastructure designed to support long-term scalability.
           </p>
         </motion.div>
         
@@ -781,7 +775,7 @@ const SlideTraining = () => {
           <div className="text-sand/30 font-pragmatica text-xs mb-2 transition-colors group-hover:text-sand/80">03 / VIEW</div>
           <h4 className="font-pragmatica uppercase text-sand tracking-widest text-sm font-bold group-hover:text-white transition-colors">Ethics</h4>
           <p className="font-sans text-sm leading-relaxed text-sand/60 max-w-[16rem] group-hover:text-sand/90 transition-colors">
-            Integrity drives growth. Trust is what allows us to scale, and our moral compass guides every interaction.
+            Trust is infrastructure. Sustainable growth depends on operating with transparency, accountability, and consistency across every customer interaction. Strong ethical standards protect the brand, strengthen retention, and create the credibility required to scale responsibly.
           </p>
         </motion.div>
       </div>
@@ -808,7 +802,7 @@ const SlideTraining = () => {
                   <div className="w-full md:w-1/2 h-64 md:h-full relative">
                     <iframe
                       className="absolute inset-0 w-full h-full"
-                      src="https://www.youtube.com/embed/UVYfvuOyUNc?autoplay=1&modestbranding=1&rel=0&controls=1"
+                      src="https://www.youtube.com/embed/l-YId0p11LE?autoplay=1&modestbranding=1&rel=0&controls=1"
                       title="Training Video"
                       frameBorder="0"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -818,19 +812,19 @@ const SlideTraining = () => {
                   <div className="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center text-left bg-[#141109]">
                     <h3 className="font-pragmatica text-4xl md:text-5xl text-sand mb-6 uppercase tracking-tight">Training</h3>
                     <p className="text-sand/60 text-lg font-sans leading-relaxed">
-                      Complete alignment at every level. We don't just hope people do well; we build competence through intense, structured training. Our modules push people past their limits to create a team that executes perfectly under pressure.
+                      Complete alignment across the field. In high-volume sales organizations, consistency is not optional. You will build structured training systems that standardize communication, reinforce expectations, and create repeatable performance across every market and team.
                     </p>
                   </div>
                 </div>
               )}
               {activeModal === 'compliance' && (
                 <div className="w-full h-full relative bg-[#141109] flex flex-col md:flex-row">
-                  <div className="md:w-1/2 h-64 md:h-full relative bg-[url('https://images.unsplash.com/photo-1603786420263-ad59136a7409?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjaW5lbWF0aWMlMjBibHVyJTIwbW90aW9uJTIwcGVvcGxlJTIwbXV0ZWR8ZW58MXx8fHwxNzc5MDI2MzU3fDA&ixlib=rb-4.1.0&q=80&w=1080')] bg-cover bg-center">
+                  <div className="md:w-1/2 h-64 md:h-full relative bg-[url('/compliance-modal.png')] bg-contain bg-no-repeat bg-center">
                   </div>
                   <div className="md:w-1/2 p-8 md:p-12 flex flex-col justify-center text-left">
                     <h3 className="font-pragmatica text-4xl md:text-5xl text-sand mb-6 uppercase tracking-tight">Compliance</h3>
                     <p className="text-sand/60 text-lg font-sans leading-relaxed">
-                      Zero room for error. Operating at the highest standards isn't just suggested; it's the foundation of everything we do. Full compliance rules ensure a safe, scalable environment across our whole operation.
+                      Operational discipline at scale. As organizations grow, legal exposure grows with them. Clear processes, documented systems, and controlled communication reduce risk, strengthen accountability, and create infrastructure designed to support long-term scalability.
                     </p>
                   </div>
                 </div>
@@ -842,7 +836,7 @@ const SlideTraining = () => {
                   <div className="md:w-1/2 p-8 md:p-12 flex flex-col justify-center text-left">
                     <h3 className="font-pragmatica text-4xl md:text-5xl text-sand mb-6 uppercase tracking-tight">Ethics</h3>
                     <p className="text-sand/60 text-lg font-sans leading-relaxed">
-                      Integrity drives growth. Trust is what allows us to scale, and our moral compass guides every interaction. These strong ethics protect our organization from falling apart.
+                      Trust is infrastructure. Sustainable growth depends on operating with transparency, accountability, and consistency across every customer interaction. Strong ethical standards protect the brand, strengthen retention, and create the credibility required to scale responsibly.
                     </p>
                   </div>
                 </div>
@@ -872,7 +866,7 @@ const SlideTeam = () => (
           <span className="font-serif italic text-4xl md:text-6xl text-sand/60 leading-[0.9] -mt-1 md:-mt-2">Execution.</span>
         </Headline>
         <BodyText className="max-w-md !mt-6">
-          Talent is our biggest advantage. We are rebuilding our employer brand to attract the best talent. This means creating an internal culture that values extreme ownership, creative freedom, and getting things done—treating our team as our most important product.
+          From performance and execution to operations and creative, every layer is designed to create clarity, momentum, and belief across the organization—turning companies into places top talent recognizes, trusts, and wants to be part of.
         </BodyText>
       </div>
       <div className="lg:col-span-7 flex flex-col justify-center">
@@ -1038,6 +1032,178 @@ const Slide11 = () => (
 );
 
 
+const SlideDriveImage = () => (
+  <div className="absolute inset-0 w-full h-full bg-black z-40 flex items-center justify-center">
+    <img 
+      src="/slide32.png" 
+      alt="Full screen slide" 
+      className="w-full h-full object-contain"
+    />
+  </div>
+);
+
+const SlideDriveVideo = () => (
+  <div className="absolute inset-0 w-full h-full bg-black z-50">
+    <iframe
+      className="absolute inset-0 w-full h-full pointer-events-auto"
+      src="https://www.youtube.com/embed/HkhaJv2qJgk?rel=0&modestbranding=1&controls=1"
+      title="YouTube Video"
+      frameBorder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowFullScreen
+    />
+  </div>
+);
+
+const SlideMeetTheTeamIntro = () => (
+  <SlideWrapper className="items-center text-center justify-center">
+    <SectionTitle>The People</SectionTitle>
+    <Headline className="max-w-4xl mx-auto flex flex-col gap-2 items-center">
+      <span className="font-pragmatica tracking-[-0.06em] text-4xl md:text-6xl text-center uppercase">Meet the team</span>
+      <span className="font-serif italic text-3xl md:text-5xl text-sand/60">behind the vision.</span>
+    </Headline>
+    <BodyText className="text-center mx-auto mt-12 max-w-xl">
+      You believe that talent is your biggest advantage. Your team brings together expertise in performance, execution, operations, and creative.
+    </BodyText>
+  </SlideWrapper>
+);
+
+const SlidePerformanceDetails = () => {
+  const [activeModal, setActiveModal] = useState<string | null>(null);
+
+  return (
+    <SlideWrapper>
+      <SectionTitle>Performance</SectionTitle>
+      <Headline className="mb-12 flex flex-col gap-2">
+        <span className="font-pragmatica tracking-[-0.06em] text-5xl md:text-7xl uppercase">Fueling</span>
+        <span className="font-serif italic text-4xl md:text-6xl text-sand/60">Execution.</span>
+      </Headline>
+      
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div 
+          className="border-t border-sand/20 pt-6 cursor-pointer group"
+          onClick={() => setActiveModal('gamification')}
+        >
+          <div className="text-sand/30 font-pragmatica text-xs mb-2 transition-colors group-hover:text-sand/80">01 / VIEW</div>
+          <h4 className="font-sans text-xl mb-3 text-sand font-medium group-hover:text-white transition-colors">Recognition & Gamification</h4>
+          <p className="font-sans text-sm text-sand/50 font-light leading-relaxed group-hover:text-sand/90 transition-colors">
+            You turn daily activities into measurable achievements. By gamifying the workflow, you build momentum and reward consistent effort.
+          </p>
+        </div>
+        <div 
+          className="border-t border-sand/20 pt-6 cursor-pointer group"
+          onClick={() => setActiveModal('competitions')}
+        >
+          <div className="text-sand/30 font-pragmatica text-xs mb-2 transition-colors group-hover:text-sand/80">02 / VIEW</div>
+          <h4 className="font-sans text-xl mb-3 text-sand font-medium group-hover:text-white transition-colors">Competitions & Incentives</h4>
+          <p className="font-sans text-sm text-sand/50 font-light leading-relaxed group-hover:text-sand/90 transition-colors">
+            Healthy competition drives results. You will design dynamic competitions and transparent incentives that motivate your team to push boundaries.
+          </p>
+        </div>
+      </div>
+
+      <AnimatePresence>
+        {activeModal && (
+          <motion.div
+            initial={{ opacity: 0, backdropFilter: "blur(0px)" }}
+            animate={{ opacity: 1, backdropFilter: "blur(24px)" }}
+            exit={{ opacity: 0, backdropFilter: "blur(0px)" }}
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-8 md:p-12 bg-black/80 pointer-events-auto"
+            onClick={() => setActiveModal(null)}
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.95, opacity: 0, y: 20 }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              className={`relative ${activeModal === 'competitions' ? 'w-[95vw] h-[90vh] flex flex-col' : 'aspect-video w-[80vw] max-w-5xl'} bg-[#141109] rounded-xl overflow-hidden shadow-2xl border border-white/10`}
+              onClick={(e) => e.stopPropagation()}
+            >
+              {activeModal === 'gamification' && (
+                <div className="w-full h-full relative bg-[#141109] flex flex-col md:flex-row">
+                  <div className="md:w-1/2 h-64 md:h-full relative bg-black">
+                    <iframe
+                      className="absolute inset-0 w-full h-full"
+                      src="https://www.youtube.com/embed/z6Nl7VksTes?autoplay=1&modestbranding=1&rel=0&controls=1"
+                      title="Recognition & Gamification Video"
+                      frameBorder="0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowFullScreen
+                    />
+                  </div>
+                  <div className="md:w-1/2 p-8 md:p-12 flex flex-col justify-center text-left">
+                    <h3 className="font-pragmatica text-4xl md:text-5xl text-sand mb-6 uppercase tracking-tight">Gamification</h3>
+                    <p className="text-sand/60 text-lg font-sans leading-relaxed">
+                      You turn daily activities into measurable achievements. By gamifying the workflow, you build momentum and reward consistent effort. This transforms mundane tasks into engaging milestones that elevate overall team engagement.
+                    </p>
+                  </div>
+                </div>
+              )}
+              {activeModal === 'competitions' && (
+                <div className="w-full h-full relative bg-[#141109] p-8 md:p-12 overflow-y-auto">
+                  <h3 className="font-pragmatica text-4xl md:text-5xl text-sand mb-8 uppercase tracking-tight text-center">Competitions & Incentives</h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    {[
+                      "/comp1.png",
+                      "/comp2.png",
+                      "/comp3.png",
+                      "/comp4.png",
+                      "/comp5.png",
+                      "/comp6.png",
+                      "/comp7.png"
+                    ].map((src, index) => (
+                      <div key={index} className="w-full aspect-[4/5] relative rounded-lg overflow-hidden border border-white/10">
+                        <img 
+                          src={src} 
+                          alt={`Asset ${index + 1}`} 
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <button 
+                onClick={() => setActiveModal(null)}
+                className="absolute top-4 right-4 md:top-6 md:right-6 w-12 h-12 bg-black/50 hover:bg-black/80 text-sand rounded-full flex items-center justify-center border border-sand/20 transition-colors z-[120] font-pragmatica text-xl pointer-events-auto"
+              >
+                ✕
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </SlideWrapper>
+  );
+};
+
+const SlideRecruitingDetails = () => (
+  <SlideWrapper className="items-center text-center justify-center">
+    <SectionTitle>Recruiting</SectionTitle>
+    <Headline className="max-w-4xl mx-auto flex flex-col gap-2 items-center">
+      <span className="font-pragmatica tracking-[-0.06em] text-4xl md:text-6xl text-center uppercase">Attracting the best</span>
+      <span className="font-serif italic text-3xl md:text-5xl text-sand/60">talent.</span>
+    </Headline>
+    <BodyText className="text-center mx-auto mt-12 max-w-xl">
+      Your internal culture is designed as your most important product—one that values extreme ownership, creative freedom, and getting things done.
+    </BodyText>
+  </SlideWrapper>
+);
+
+const SlideBrandDetails = () => (
+  <SlideWrapper className="items-center text-center justify-center">
+    <SectionTitle>Brand</SectionTitle>
+    <Headline className="max-w-4xl mx-auto flex flex-col gap-2 items-center">
+      <span className="font-pragmatica tracking-[-0.06em] text-4xl md:text-6xl text-center uppercase">Removing the noise</span>
+      <span className="font-serif italic text-3xl md:text-5xl text-sand/60">creating cultural gravity.</span>
+    </Headline>
+    <BodyText className="text-center mx-auto mt-12 max-w-xl">
+      Muted colors, disciplined text, and cinematic stories create space, letting your product and community become the main focus.
+    </BodyText>
+  </SlideWrapper>
+);
+
 // --- Slide Data ---
 
 const frictionImage = "/bg1.png";
@@ -1061,19 +1227,24 @@ export const slides = [
   { component: Slide8Rep, image: problemImage, groupKey: "problem" },
   { component: Slide8Acq, image: problemImage, groupKey: "problem" },
   { component: Slide8Comm, image: problemImage, groupKey: "problem" },
+  { component: SlideMeetTheTeamIntro, image: "/bg6.png" },
+  { component: SlideTeam, image: "/bg7.png" },
   { component: SlideTechCover, image: techImage },
   { component: SlideTechOverhaul, image: techOverhaulImage },
   { component: SlidePlaybookGrid, image: playbookImage },
+  { component: SlidePerformanceDetails, image: "/bg7.png" },
+  { component: SlideRecruitingDetails, image: playbookImage },
+  { component: SlideWebpage, image: "none", fullScreen: true },
   { component: SlideEvents, image: "https://images.unsplash.com/photo-1585314062340-f1a5a7c9328d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtaW5pbWFsaXN0JTIwZGFyayUyMHNsYXRlJTIwdGV4dHVyZXxlbnwxfHx8fDE3NzkwMzQxOTZ8MA&ixlib=rb-4.1.0&q=80&w=1080", hideGrain: true, fullScreen: true },
   { component: SlideTraining, image: "https://images.unsplash.com/photo-1565626424178-c699f6601afd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjaW5lbWF0aWMlMjBtaW5pbWFsJTIwYnJ1dGFsaXN0JTIwY29uY3JldGUlMjBkYXJrfGVufDF8fHx8MTc3OTAzNDYwNXww&ixlib=rb-4.1.0&q=80&w=1080" },
-  { component: Slide3, image: "/bg7.png" },
-  { component: SlideTeam, image: "/bg6.png" },
+  { component: SlideBrandDetails, image: "/bg4.png" },
   { component: SlideVideo, image: "none", fullScreen: true },
   { component: Slide24, image: "none", fullScreen: true },
   { component: SlideBrandIntro, image: "/bg4.png" },
   { component: SlideAlternative, image: "none", fullScreen: true },
   { component: Slide11, image: "/bg5.png" },
   { component: SlideLiveVideo, image: "none", fullScreen: true },
-  { component: SlideWebpage, image: "none", fullScreen: true },
+  { component: SlideDriveImage, image: "none", fullScreen: true },
+  { component: SlideDriveVideo, image: "none", fullScreen: true },
   { component: Slide10, image: "https://images.unsplash.com/photo-1635776062360-af423602aff3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGxpZ2h0JTIwc2hhZG93JTIwZ3JhZGllbnQlMjBncmFpbnxlbnwxfHx8fDE3NzkwMjYzNjJ8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral" }
 ];
