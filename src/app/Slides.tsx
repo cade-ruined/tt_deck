@@ -875,11 +875,28 @@ const SlideTeam = () => (
       <div className="lg:col-span-7 flex flex-col justify-center">
         <div className="grid grid-cols-2 gap-6 md:gap-8 max-w-[36rem] mx-auto w-full">
           <div className="flex flex-col gap-6 md:gap-8">
-            {/* Libby */}
+            {/* Tyler */}
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6, duration: 0.8 }}
+              className="flex flex-col gap-3 group"
+            >
+              <div className="aspect-[4/5] rounded-xl overflow-hidden relative grayscale group-hover:grayscale-0 transition-all duration-700 bg-white/5">
+                <img src="/tyler.png" alt="Tyler" className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-1000 ease-out object-top" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              </div>
+              <div>
+                <h4 className="font-pragmatica uppercase text-sand tracking-wide text-lg md:text-xl font-bold">Tyler</h4>
+                <p className="font-serif italic text-base md:text-lg text-sand/50 mt-1">Performance</p>
+              </div>
+            </motion.div>
+
+            {/* Libby */}
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.8, duration: 0.8 }}
               className="flex flex-col gap-3 group"
             >
               <div className="aspect-[4/5] rounded-xl overflow-hidden relative grayscale group-hover:grayscale-0 transition-all duration-700 bg-white/5">
@@ -891,12 +908,14 @@ const SlideTeam = () => (
                 <p className="font-serif italic text-base md:text-lg text-sand/50 mt-1">Operations</p>
               </div>
             </motion.div>
+          </div>
 
+          <div className="flex flex-col gap-6 md:gap-8 pt-8 md:pt-12">
             {/* Mitch */}
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8, duration: 0.8 }}
+              transition={{ delay: 0.7, duration: 0.8 }}
               className="flex flex-col gap-3 group"
             >
               <div className="aspect-[4/5] rounded-xl overflow-hidden relative grayscale group-hover:grayscale-0 transition-all duration-700 bg-white/5">
@@ -906,25 +925,6 @@ const SlideTeam = () => (
               <div>
                 <h4 className="font-pragmatica uppercase text-sand tracking-wide text-lg md:text-xl font-bold">Mitch</h4>
                 <p className="font-serif italic text-base md:text-lg text-sand/50 mt-1">Execution</p>
-              </div>
-            </motion.div>
-          </div>
-
-          <div className="flex flex-col gap-6 md:gap-8 pt-8 md:pt-12">
-            {/* Tyler */}
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7, duration: 0.8 }}
-              className="flex flex-col gap-3 group"
-            >
-              <div className="aspect-[4/5] rounded-xl overflow-hidden relative grayscale group-hover:grayscale-0 transition-all duration-700 bg-white/5">
-                <img src="/tyler.png" alt="Tyler" className="absolute inset-0 w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-1000 ease-out object-top" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              </div>
-              <div>
-                <h4 className="font-pragmatica uppercase text-sand tracking-wide text-lg md:text-xl font-bold">Tyler</h4>
-                <p className="font-serif italic text-base md:text-lg text-sand/50 mt-1">Performance</p>
               </div>
             </motion.div>
 
@@ -997,6 +997,31 @@ const SlideBrandIntro = () => (
   </SlideWrapper>
 );
 
+const SlideLiveVideo = () => (
+  <div className="absolute inset-0 w-full h-full bg-black z-50">
+    <iframe
+      className="absolute inset-0 w-full h-full pointer-events-auto"
+      src="https://www.youtube.com/embed/t_TlWvv1Hok?rel=0&modestbranding=1&controls=1"
+      title="YouTube live video"
+      frameBorder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowFullScreen
+    />
+  </div>
+);
+
+const SlideWebpage = () => (
+  <div className="absolute inset-0 w-full h-full bg-white z-50">
+    <iframe
+      className="absolute inset-0 w-full h-full pointer-events-auto"
+      src="https://toggle-circus-08620379.figma.site/landing-page-device-frame"
+      title="Webpage preview"
+      frameBorder="0"
+      allowFullScreen
+    />
+  </div>
+);
+
 const Slide11 = () => (
   <SlideWrapper className="items-center text-center justify-center">
     <Headline className="max-w-4xl mx-auto flex flex-col gap-2 items-center">
@@ -1039,13 +1064,13 @@ export const slides = [
   { component: SlideEvents, image: "https://images.unsplash.com/photo-1585314062340-f1a5a7c9328d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtaW5pbWFsaXN0JTIwZGFyayUyMHNsYXRlJTIwdGV4dHVyZXxlbnwxfHx8fDE3NzkwMzQxOTZ8MA&ixlib=rb-4.1.0&q=80&w=1080", hideGrain: true, fullScreen: true },
   { component: SlideTraining, image: "https://images.unsplash.com/photo-1565626424178-c699f6601afd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjaW5lbWF0aWMlMjBtaW5pbWFsJTIwYnJ1dGFsaXN0JTIwY29uY3JldGUlMjBkYXJrfGVufDF8fHx8MTc3OTAzNDYwNXww&ixlib=rb-4.1.0&q=80&w=1080" },
   { component: Slide3, image: "/bg7.png" },
-  { component: Slide9, image: "https://images.unsplash.com/photo-1664280561921-ce3e0eeb6783?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxmdXR1cmUlMjBjaXR5JTIwYXJjaGl0ZWN0dXJlJTIwYWJzdHJhY3QlMjBmb2d8ZW58MXx8fHwxNzc5MDI2MzYyfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral" },
-  { component: Slide10, image: "https://images.unsplash.com/photo-1635776062360-af423602aff3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGxpZ2h0JTIwc2hhZG93JTIwZ3JhZGllbnQlMjBncmFpbnxlbnwxfHx8fDE3NzkwMjYzNjJ8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral" },
   { component: SlideTeam, image: "/bg6.png" },
   { component: SlideVideo, image: "none", fullScreen: true },
   { component: Slide24, image: "none", fullScreen: true },
   { component: SlideBrandIntro, image: "/bg4.png" },
   { component: SlideAlternative, image: "none", fullScreen: true },
   { component: Slide11, image: "/bg5.png" },
+  { component: SlideLiveVideo, image: "none", fullScreen: true },
+  { component: SlideWebpage, image: "none", fullScreen: true },
   { component: Slide10, image: "https://images.unsplash.com/photo-1635776062360-af423602aff3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGxpZ2h0JTIwc2hhZG93JTIwZ3JhZGllbnQlMjBncmFpbnxlbnwxfHx8fDE3NzkwMjYzNjJ8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral" }
 ];
