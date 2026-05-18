@@ -20,6 +20,7 @@ import RegionalDirector from "../imports/RegionalDirector/RegionalDirector";
 import Vp from "../imports/Vp/Vp";
 import EndCover from "../imports/EndCover/EndCover";
 import React, { useState, useMemo, useRef, useEffect } from "react";
+import { SlideMediaFrame } from "./SlideNavigationContext";
 
 // --- Layout Components for Slides ---
 
@@ -695,7 +696,8 @@ const VideoColumn = ({ vimeoId, youtubeId, placeholderImg }: { vimeoId?: string,
 
 const SlideEvents = () => {
   return (
-    <div className="fixed inset-0 z-0 p-6 md:p-10 lg:p-16 flex pointer-events-auto bg-[#0a0a0a]">
+    <SlideMediaFrame>
+    <motion.div className="absolute inset-0 p-6 md:p-10 lg:p-16 flex bg-[#0a0a0a]">
       <div className="grid grid-cols-1 md:grid-cols-3 md:grid-rows-2 gap-4 md:gap-6 lg:gap-8 w-full h-full">
         {/* Large Main Video */}
         <div className="md:col-span-2 md:row-span-2 relative rounded-2xl md:rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
@@ -724,7 +726,8 @@ const SlideEvents = () => {
           </h1>
         </motion.div>
       </div>
-    </div>
+    </motion.div>
+    </SlideMediaFrame>
   );
 };
 
@@ -952,7 +955,7 @@ const SlideTeam = () => (
 );
 
 const SlideVideo = () => (
-  <div className="absolute inset-0 w-full h-full bg-black z-50">
+  <SlideMediaFrame>
     <iframe
       className="absolute inset-0 w-full h-full pointer-events-auto"
       src="https://www.youtube.com/embed/VZw2cQ_Cjyc?rel=0&modestbranding=1&controls=1"
@@ -961,7 +964,7 @@ const SlideVideo = () => (
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
       allowFullScreen
     />
-  </div>
+  </SlideMediaFrame>
 );
 
 const Slide24 = () => (
@@ -998,7 +1001,7 @@ const SlideBrandIntro = () => (
 );
 
 const SlideLiveVideo = () => (
-  <div className="absolute inset-0 w-full h-full bg-black z-50">
+  <SlideMediaFrame>
     <iframe
       className="absolute inset-0 w-full h-full pointer-events-auto"
       src="https://www.youtube.com/embed/t_TlWvv1Hok?rel=0&modestbranding=1&controls=1"
@@ -1007,19 +1010,19 @@ const SlideLiveVideo = () => (
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
       allowFullScreen
     />
-  </div>
+  </SlideMediaFrame>
 );
 
 const SlideWebpage = () => (
-  <div className="absolute inset-0 w-full h-full bg-white z-50">
+  <SlideMediaFrame>
     <iframe
-      className="absolute inset-0 w-full h-full pointer-events-auto"
+      className="absolute inset-0 w-full h-full pointer-events-auto bg-white"
       src="https://toggle-circus-08620379.figma.site/landing-page-device-frame"
       title="Webpage preview"
       frameBorder="0"
       allowFullScreen
     />
-  </div>
+  </SlideMediaFrame>
 );
 
 const Slide11 = () => (

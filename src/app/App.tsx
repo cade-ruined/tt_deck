@@ -2,7 +2,8 @@ import { ReactNode } from "react";
 import "../styles/fonts.css";
 import { motion, AnimatePresence } from "motion/react";
 import { slides } from "./Slides";
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback, useRef, useMemo } from "react";
+import { SlideNavigationContext } from "./SlideNavigationContext";
 import { ChevronRight, ChevronLeft, Grid, X } from "lucide-react";
 import { ImageWithFallback } from "./components/figma/ImageWithFallback";
 
@@ -55,6 +56,11 @@ export default function App() {
     setCurrentSlide((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
   }, []);
 
+  const slideNavigation = useMemo(
+    () => ({ nextSlide, prevSlide }),
+    [nextSlide, prevSlide]
+  );
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (isMenuOpen) {
@@ -76,7 +82,8 @@ export default function App() {
   const currentImage = slides[currentSlide].image;
 
   return (
-    <div className="relative w-screen h-screen bg-washed-black overflow-hidden selection:bg-sand selection:text-washed-black">
+    <SlideNavigationContext.Provider value={slideNavigation}>
+    <motion.div className="relative w-screen h-screen bg-washed-black overflow-hidden selection:bg-sand selection:text-washed-black">
       {/* Background Image with Cinematic Transitions */}
       <AnimatePresence mode="popLayout">
         {currentImage !== "none" && (
@@ -114,14 +121,14 @@ export default function App() {
             animate={{ opacity: 1, y: 0 }}
             exit={(slides[currentSlide] as any).fullScreen ? { opacity: 0 } : { opacity: 0, y: -20 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-            className="flex-1 w-full h-full pointer-events-auto"
+            className="relative flex-1 w-full min-h-0 overflow-hidden pointer-events-auto"
           >
             <CurrentSlideComponent />
           </motion.div>
         </AnimatePresence>
 
         {/* Navigation & Progress */}
-        <div className="flex items-center justify-between mt-auto pt-12 text-sand/60 pointer-events-auto">
+        <div className="relative z-[100] flex items-center justify-between mt-auto pt-12 text-sand/60 pointer-events-auto">
           <div className="flex items-center gap-6">
             <button 
               onClick={() => setIsMenuOpen(true)}
@@ -232,6 +239,7 @@ export default function App() {
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </motion.div>
+    </SlideNavigationContext.Provider>
   );
 }
