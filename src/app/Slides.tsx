@@ -1,24 +1,5 @@
 import { ReactNode } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import TechApp1 from "../imports/Container/Container";
-import TechApp2 from "../imports/Container-1/Container";
-import X1Mobile from "../imports/X1Mobile/X1Mobile";
-import X2Mobile from "../imports/X2Mobile/X2Mobile";
-import X3Mobile from "../imports/X3Mobile/X3Mobile";
-import X4Mobile from "../imports/X4Mobile/X4Mobile";
-import X5Mobile from "../imports/X5Mobile/X5Mobile";
-import X6Mobile from "../imports/X6Mobile/X6Mobile";
-import X7Mobile from "../imports/X7Mobile/X7Mobile";
-import PP from "../imports/PP/PP";
-import Overview from "../imports/Overview/Overview";
-import Setter from "../imports/Setter/Setter";
-import Closer from "../imports/Closer/Closer";
-import TeamLead from "../imports/TeamLead/TeamLead";
-import DistrictManager from "../imports/DistrictManager/DistrictManager";
-import RegionalManager from "../imports/RegionalManager/RegionalManager";
-import RegionalDirector from "../imports/RegionalDirector/RegionalDirector";
-import Vp from "../imports/Vp/Vp";
-import EndCover from "../imports/EndCover/EndCover";
 import React, { useState, useMemo, useRef, useEffect } from "react";
 import { SlideMediaFrame } from "./SlideNavigationContext";
 
@@ -455,23 +436,22 @@ const ScaledPage = ({ children }: { children: React.ReactNode }) => {
 
 const SlidePlaybookGrid = () => {
   const playbookPages = useMemo(() => [
-    <X1Mobile key="1" />,
-    <X2Mobile key="2" />,
-    <X3Mobile key="3" />,
-    <X4Mobile key="4" />,
-    <X5Mobile key="5" />,
-    <X6Mobile key="6" />,
-    <X7Mobile key="7" />,
-    <PP key="8" />,
-    <Overview key="9" />,
-    <Setter key="10" />,
-    <Closer key="11" />,
-    <TeamLead key="12" />,
-    <DistrictManager key="13" />,
-    <RegionalManager key="14" />,
-    <RegionalDirector key="15" />,
-    <Vp key="16" />,
-    <EndCover key="17" />
+    "/playbook-1.png",
+    "/playbook-2.png",
+    "/playbook-3.png",
+    "/playbook-4.png",
+    "/playbook-5.png",
+    "/playbook-6.png",
+    "/playbook-7.png",
+    "/playbook-8.png",
+    "/playbook-9.png",
+    "/playbook-10.png",
+    "/playbook-11.png",
+    "/playbook-12.png",
+    "/playbook-13.png",
+    "/playbook-14.png",
+    "/playbook-15.png",
+    "/playbook-16.png"
   ], []);
   const [activeItem, setActiveItem] = useState<number | null>(null);
 
@@ -516,9 +496,9 @@ const SlidePlaybookGrid = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.05 * i, duration: 0.6 }}
                 onClick={() => setActiveItem(i)}
-                className={`relative cursor-pointer group aspect-[1080/1920] w-full bg-[#141109] rounded-lg md:rounded-xl overflow-hidden shadow-2xl border border-sand/10 hover:border-sand/50 transition-all hover:-translate-y-2 hover:shadow-sand/10 md:col-span-2 ${i === 9 ? 'md:col-start-2' : ''}`}
+                className={`relative cursor-pointer group aspect-[1080/1920] w-full bg-[#141109] rounded-lg md:rounded-xl overflow-hidden shadow-2xl border border-sand/10 hover:border-sand/50 transition-all hover:-translate-y-2 hover:shadow-sand/10 md:col-span-2 ${i === 9 ? 'md:col-start-3' : ''}`}
               >
-                <ScaledPage>{page}</ScaledPage>
+                <img src={page} alt={`Playbook ${i + 1}`} className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-black/40 group-hover:bg-black/0 transition-colors pointer-events-none" />
               </motion.div>
             ))}
@@ -566,7 +546,7 @@ const SlidePlaybookGrid = () => {
                   transition={{ duration: 0.2 }}
                   className="absolute inset-0"
                 >
-                  <ScaledPage>{playbookPages[activeItem]}</ScaledPage>
+                  <img src={playbookPages[activeItem]} alt={`Playbook ${activeItem + 1}`} className="w-full h-full object-contain" />
                 </motion.div>
               </AnimatePresence>
               <button 
@@ -1070,6 +1050,16 @@ const SlideMeetTheTeamIntro = () => (
 
 const SlidePerformanceDetails = () => {
   const [activeModal, setActiveModal] = useState<string | null>(null);
+  const [currentCompIndex, setCurrentCompIndex] = useState(0);
+  const compImages = [
+    "/comp1.png",
+    "/comp2.png",
+    "/comp3.png",
+    "/comp4.png",
+    "/comp5.png",
+    "/comp6.png",
+    "/comp7.png"
+  ];
 
   return (
     <SlideWrapper>
@@ -1140,25 +1130,47 @@ const SlidePerformanceDetails = () => {
                 </div>
               )}
               {activeModal === 'competitions' && (
-                <div className="w-full h-full relative bg-[#141109] p-8 md:p-12 overflow-y-auto">
-                  <h3 className="font-pragmatica text-4xl md:text-5xl text-sand mb-8 uppercase tracking-tight text-center">Competitions & Incentives</h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                    {[
-                      "/comp1.png",
-                      "/comp2.png",
-                      "/comp3.png",
-                      "/comp4.png",
-                      "/comp5.png",
-                      "/comp6.png",
-                      "/comp7.png"
-                    ].map((src, index) => (
-                      <div key={index} className="w-full aspect-[4/5] relative rounded-lg overflow-hidden border border-white/10">
-                        <img 
-                          src={src} 
-                          alt={`Asset ${index + 1}`} 
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
+                <div className="w-full h-full relative bg-[#141109] p-8 md:p-12 flex flex-col items-center justify-center">
+                  <h3 className="font-pragmatica text-4xl md:text-5xl text-sand mb-8 uppercase tracking-tight text-center shrink-0">Competitions & Incentives</h3>
+                  
+                  <div className="relative flex-1 w-full flex items-center justify-center min-h-0">
+                    <button 
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setCurrentCompIndex(prev => (prev - 1 + compImages.length) % compImages.length);
+                      }} 
+                      className="absolute left-0 md:left-4 z-10 p-3 md:p-4 bg-black/50 rounded-full text-sand hover:bg-black/80 transition-colors"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                    </button>
+                    
+                    <img 
+                      src={compImages[currentCompIndex]} 
+                      alt={`Competition ${currentCompIndex + 1}`} 
+                      className="max-w-full max-h-full object-contain"
+                    />
+                    
+                    <button 
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setCurrentCompIndex(prev => (prev + 1) % compImages.length);
+                      }} 
+                      className="absolute right-0 md:right-4 z-10 p-3 md:p-4 bg-black/50 rounded-full text-sand hover:bg-black/80 transition-colors"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                    </button>
+                  </div>
+                  
+                  <div className="flex gap-3 mt-6 shrink-0">
+                    {compImages.map((_, idx) => (
+                      <button 
+                        key={idx} 
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setCurrentCompIndex(idx);
+                        }}
+                        className={`w-2.5 h-2.5 rounded-full transition-colors ${idx === currentCompIndex ? 'bg-sand' : 'bg-sand/20'}`}
+                      />
                     ))}
                   </div>
                 </div>
