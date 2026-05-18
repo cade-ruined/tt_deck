@@ -850,8 +850,8 @@ const SlideTeam = () => (
         </BodyText>
       </div>
       <div className="lg:col-span-7 flex flex-col justify-center">
-        <div className="grid grid-cols-2 gap-6 md:gap-8 max-w-[36rem] mx-auto w-full">
-          <div className="flex flex-col gap-6 md:gap-8">
+        <div className="grid grid-cols-2 gap-4 md:gap-6 max-w-[28rem] lg:max-w-[30rem] mx-auto w-full">
+          <div className="flex flex-col gap-4 md:gap-6">
             {/* Tyler */}
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
@@ -887,7 +887,7 @@ const SlideTeam = () => (
             </motion.div>
           </div>
 
-          <div className="flex flex-col gap-6 md:gap-8 pt-8 md:pt-12">
+          <div className="flex flex-col gap-4 md:gap-6 pt-6 md:pt-10">
             {/* Mitch */}
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
