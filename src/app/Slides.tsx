@@ -850,8 +850,8 @@ const SlideTeam = () => (
         </BodyText>
       </div>
       <div className="lg:col-span-7 flex flex-col justify-center">
-        <div className="grid grid-cols-2 gap-4 md:gap-6 max-w-[28rem] lg:max-w-[30rem] mx-auto w-full">
-          <div className="flex flex-col gap-4 md:gap-6">
+        <div className="grid grid-cols-2 gap-3 md:gap-4 max-w-[24rem] lg:max-w-[26rem] mx-auto w-full">
+          <div className="flex flex-col gap-3 md:gap-4">
             {/* Tyler */}
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
@@ -864,8 +864,8 @@ const SlideTeam = () => (
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </div>
               <div>
-                <h4 className="font-pragmatica uppercase text-sand tracking-wide text-lg md:text-xl font-bold">Tyler</h4>
-                <p className="font-serif italic text-base md:text-lg text-sand/50 mt-1">Performance</p>
+                <h4 className="font-pragmatica uppercase text-sand tracking-wide text-base md:text-lg font-bold">Tyler</h4>
+                <p className="font-serif italic text-sm md:text-base text-sand/50 mt-0.5">Performance</p>
               </div>
             </motion.div>
 
@@ -881,13 +881,13 @@ const SlideTeam = () => (
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </div>
               <div>
-                <h4 className="font-pragmatica uppercase text-sand tracking-wide text-lg md:text-xl font-bold">Libby</h4>
-                <p className="font-serif italic text-base md:text-lg text-sand/50 mt-1">Operations</p>
+                <h4 className="font-pragmatica uppercase text-sand tracking-wide text-base md:text-lg font-bold">Libby</h4>
+                <p className="font-serif italic text-sm md:text-base text-sand/50 mt-0.5">Operations</p>
               </div>
             </motion.div>
           </div>
 
-          <div className="flex flex-col gap-4 md:gap-6 pt-6 md:pt-10">
+          <div className="flex flex-col gap-3 md:gap-4 pt-4 md:pt-8">
             {/* Mitch */}
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
@@ -900,8 +900,8 @@ const SlideTeam = () => (
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </div>
               <div>
-                <h4 className="font-pragmatica uppercase text-sand tracking-wide text-lg md:text-xl font-bold">Mitch</h4>
-                <p className="font-serif italic text-base md:text-lg text-sand/50 mt-1">Execution</p>
+                <h4 className="font-pragmatica uppercase text-sand tracking-wide text-base md:text-lg font-bold">Mitch</h4>
+                <p className="font-serif italic text-sm md:text-base text-sand/50 mt-0.5">Execution</p>
               </div>
             </motion.div>
 
@@ -917,8 +917,8 @@ const SlideTeam = () => (
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </div>
               <div>
-                <h4 className="font-pragmatica uppercase text-sand tracking-wide text-lg md:text-xl font-bold">Cade</h4>
-                <p className="font-serif italic text-base md:text-lg text-sand/50 mt-1">Creative</p>
+                <h4 className="font-pragmatica uppercase text-sand tracking-wide text-base md:text-lg font-bold">Cade</h4>
+                <p className="font-serif italic text-sm md:text-base text-sand/50 mt-0.5">Creative</p>
               </div>
             </motion.div>
           </div>
