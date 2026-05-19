@@ -290,18 +290,18 @@ const SlideProvenValue = () => {
 
   return (
     <SlideWrapper className="justify-center items-center">
-      <div className="max-w-[1400px] w-full px-8 md:px-12 flex flex-col lg:flex-row gap-8 lg:gap-16 items-center">
-        <div className="lg:w-2/5 flex flex-col text-left shrink-0">
+      <div className="max-w-[1400px] w-full px-8 md:px-12 flex flex-col gap-10 md:gap-16">
+        <div className="flex flex-col text-left shrink-0">
           <SectionTitle>Proven Traction</SectionTitle>
           <Headline className="flex flex-col gap-2">
-            <span className="font-pragmatica tracking-[-0.06em] uppercase text-4xl md:text-6xl">Already Delivering</span>
+            <span className="font-pragmatica tracking-[-0.06em] uppercase text-5xl md:text-7xl">Already Delivering</span>
           </Headline>
-          <BodyText className="mt-6 text-sand/50 text-sm md:text-base text-left max-w-md">
+          <BodyText className="mt-6 text-sand/50 text-base md:text-lg text-left max-w-2xl">
             We aren't just talking about theory. We have already built a salesforce of reps that is actively delivering results, proving that this culture of execution works in the real world.
           </BodyText>
         </div>
 
-        <div className="lg:w-3/5 w-full flex justify-center lg:justify-end">
+        <div className="w-full flex justify-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -349,19 +349,19 @@ const SlideConservativeScale = () => {
 
   return (
     <SlideWrapper className="justify-center items-center">
-      <div className="max-w-[1700px] w-full px-8 md:px-16 flex flex-col lg:flex-row gap-12 lg:gap-24 items-center">
-        <div className="lg:w-1/3 flex flex-col text-left shrink-0">
+      <div className="max-w-[1400px] w-full px-8 md:px-12 flex flex-col gap-10 md:gap-16">
+        <div className="flex flex-col text-left shrink-0">
           <SectionTitle>Scale Model</SectionTitle>
           <Headline className="flex flex-col gap-2">
-            <span className="font-pragmatica tracking-[-0.06em] uppercase text-4xl md:text-6xl">Conservative</span>
-            <span className="font-serif italic text-3xl md:text-5xl text-sand/60">Scale Model.</span>
+            <span className="font-pragmatica tracking-[-0.06em] uppercase text-5xl md:text-7xl">Conservative</span>
+            <span className="font-serif italic text-4xl md:text-6xl text-sand/60">Scale Model.</span>
           </Headline>
-          <BodyText className="mt-8 text-sand/50 text-base md:text-lg text-left">
+          <BodyText className="mt-6 text-sand/50 text-base md:text-lg text-left max-w-2xl">
             These projections intentionally assume operational dilution as organizational scale increases.
           </BodyText>
         </div>
 
-        <div className="lg:w-2/3 w-full flex justify-center lg:justify-end">
+        <div className="w-full flex justify-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -902,16 +902,16 @@ const Slide9 = () => (
 const SlideDeliverables = () => {
   return (
     <SlideWrapper className="justify-center items-center">
-      <div className="max-w-[1700px] w-full px-6 md:px-12 flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
-        <div className="lg:w-1/5 flex flex-col shrink-0">
+      <div className="max-w-[1700px] w-full px-6 md:px-12 flex flex-col gap-10 md:gap-16">
+        <div className="flex flex-col shrink-0">
           <SectionTitle>Deliverables</SectionTitle>
           <Headline className="flex flex-col gap-1">
-            <span className="font-pragmatica tracking-[-0.06em] text-3xl md:text-5xl lg:text-6xl uppercase">The Complete</span>
-            <span className="font-serif italic text-2xl md:text-4xl lg:text-5xl text-sand/60">Ecosystem.</span>
+            <span className="font-pragmatica tracking-[-0.06em] text-4xl md:text-6xl lg:text-7xl uppercase">The Complete</span>
+            <span className="font-serif italic text-3xl md:text-5xl lg:text-6xl text-sand/60">Ecosystem.</span>
           </Headline>
         </div>
         
-        <div className="lg:w-4/5 w-full grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-6">
+        <div className="w-full grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 lg:gap-8">
           {deliverableCategories.map((category, i) => (
             <motion.div 
               key={i}
