@@ -1306,16 +1306,6 @@ const SlideVideo = () => (
   </SlideMediaFrame>
 );
 
-const Slide24 = () => (
-  <div className="absolute inset-0 w-full h-full bg-black z-40 flex items-center justify-center">
-    <img 
-      src="/slide24.png" 
-      alt="Full screen slide" 
-      className="w-full h-full object-contain"
-    />
-  </div>
-);
-
 const SlideAlternative = () => (
   <div className="absolute inset-0 w-full h-full bg-black z-40 flex items-center justify-center">
     <img 
@@ -1501,7 +1491,74 @@ const SlideBrandDetails = () => (
   </SlideWrapper>
 );
 
+
+const SlideAlaCarte = () => {
+  return (
+    <SlideWrapper className="justify-center items-center">
+      <div className="max-w-[1700px] w-full px-8 md:px-16 pt-12">
+        <SectionTitle>Add Ons</SectionTitle>
+        <Headline className="mb-12 flex flex-col gap-2">
+          <span className="font-pragmatica tracking-[-0.06em] text-5xl md:text-7xl uppercase">A la carte</span>
+          <span className="font-serif italic text-4xl md:text-6xl text-sand/60">Menu.</span>
+        </Headline>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24 mt-16 max-w-6xl mx-auto">
+          {/* Social Media Column */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4, duration: 0.8 }}
+            className="flex flex-col"
+          >
+            <h4 className="font-pragmatica uppercase text-sand tracking-widest text-xl font-bold mb-2">Social Media</h4>
+            <div className="text-sand/60 font-serif italic text-lg mb-6 border-b border-sand/20 pb-6">$8,000 per month, 1 year min</div>
+            <ul className="flex flex-col gap-4">
+              {["Brand System", "Social Media Posting", "Story Posting", "Videos", "Graphics"].map((item, i) => (
+                <li key={i} className="font-sans text-sand/80 text-lg flex items-center gap-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-sand/40 shrink-0"></span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+
+          {/* Events Column */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 0.8 }}
+            className="flex flex-col"
+          >
+            <h4 className="font-pragmatica uppercase text-sand tracking-widest text-xl font-bold mb-2">3 Events</h4>
+            <div className="text-sand/60 font-serif italic text-lg mb-6 border-b border-sand/20 pb-6">Cost of event + $30k production fee</div>
+            
+            <h5 className="font-pragmatica uppercase text-sand/50 tracking-widest text-sm font-bold mb-4 mt-2">Proposed Events</h5>
+            <ul className="flex flex-col gap-4">
+              <li className="font-sans text-sand/80 text-lg flex items-start gap-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-sand/40 shrink-0 mt-2"></span>
+                <span>Company Trip</span>
+              </li>
+              <li className="font-sans text-sand/80 text-lg flex items-start gap-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-sand/40 shrink-0 mt-2"></span>
+                <span>Year-end award ceremony/manager training</span>
+              </li>
+              <li className="font-sans text-sand/80 text-lg flex items-start gap-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-sand/40 shrink-0 mt-2"></span>
+                <span className="flex flex-col">
+                  <span>Brand Launch Party</span>
+                  <span className="text-sand/50 text-sm mt-1 italic">(cost of event + 10% production fee)</span>
+                </span>
+              </li>
+            </ul>
+          </motion.div>
+        </div>
+      </div>
+    </SlideWrapper>
+  );
+};
+
 // --- Slide Data ---
+
 
 const frictionImage = "/bg1.png";
 const problemImage = "/bg3.png";
@@ -1531,7 +1588,6 @@ export const slides = [
   { component: SlideTraining, image: "https://images.unsplash.com/photo-1565626424178-c699f6601afd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjaW5lbWF0aWMlMjBtaW5pbWFsJTIwYnJ1dGFsaXN0JTIwY29uY3JldGUlMjBkYXJrfGVufDF8fHx8MTc3OTAzNDYwNXww&ixlib=rb-4.1.0&q=80&w=1080" },
   { component: SlideBrandDetails, image: "/bg4.png" },
   { component: SlideVideo, image: "none", fullScreen: true },
-  { component: Slide24, image: "none", fullScreen: true },
   { component: SlideBrandIntro, image: "/bg4.png" },
   { component: SlideAlternative, image: "none", fullScreen: true },
   { component: Slide11, image: "/bg5.png" },
@@ -1541,5 +1597,6 @@ export const slides = [
   { component: SlideProvenValue, image: "/bg7.png" },
   { component: SlideConservativeScale, image: "/bg7.png" },
   { component: SlideDeliverables, image: "/bg7.png" },
-  { component: Slide10, image: "https://images.unsplash.com/photo-1635776062360-af423602aff3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGxpZ2h0JTIwc2hhZG93JTIwZ3JhZGllbnQlMjBncmFpbnxlbnwxfHx8fDE3NzkwMjYzNjJ8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral" }
+  { component: Slide10, image: "https://images.unsplash.com/photo-1635776062360-af423602aff3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGxpZ2h0JTIwc2hhZG93JTIwZ3JhZGllbnQlMjBncmFpbnxlbnwxfHx8fDE3NzkwMjYzNjJ8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral" },
+  { component: SlideAlaCarte, image: "/bg7.png" }
 ];
