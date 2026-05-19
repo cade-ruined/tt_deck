@@ -1316,6 +1316,16 @@ const SlideAlternative = () => (
   </div>
 );
 
+const Slide24 = () => (
+  <div className="absolute inset-0 w-full h-full bg-black z-40 flex items-center justify-center">
+    <img 
+      src="/slide24.png" 
+      alt="Full screen slide" 
+      className="w-full h-full object-contain"
+    />
+  </div>
+);
+
 const SlideBrandIntro = () => (
   <SlideWrapper className="items-center text-center justify-center">
     <SectionTitle>The Alternative</SectionTitle>
@@ -1354,17 +1364,6 @@ const SlideWebpage = () => (
   </SlideMediaFrame>
 );
 
-const Slide11 = () => (
-  <SlideWrapper className="items-center text-center justify-center">
-    <Headline className="max-w-4xl mx-auto flex flex-col gap-2 items-center">
-      <span className="font-pragmatica tracking-[-0.06em] text-4xl md:text-6xl text-center uppercase">The next era will not be inherited.</span>
-      <span className="font-serif italic text-3xl md:text-5xl text-sand/60">It will be designed.</span>
-    </Headline>
-    <BodyText className="text-center mx-auto mt-16 font-medium tracking-widest uppercase text-xs">
-      Build systems people believe in.
-    </BodyText>
-  </SlideWrapper>
-);
 
 
 const SlideDriveImage = () => (
@@ -1588,9 +1587,9 @@ export const slides = [
   { component: SlideTraining, image: "https://images.unsplash.com/photo-1565626424178-c699f6601afd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjaW5lbWF0aWMlMjBtaW5pbWFsJTIwYnJ1dGFsaXN0JTIwY29uY3JldGUlMjBkYXJrfGVufDF8fHx8MTc3OTAzNDYwNXww&ixlib=rb-4.1.0&q=80&w=1080" },
   { component: SlideBrandDetails, image: "/bg4.png" },
   { component: SlideVideo, image: "none", fullScreen: true },
+  { component: Slide24, image: "none", fullScreen: true },
   { component: SlideBrandIntro, image: "/bg4.png" },
   { component: SlideAlternative, image: "none", fullScreen: true },
-  { component: Slide11, image: "/bg5.png" },
   { component: SlideLiveVideo, image: "none", fullScreen: true },
   { component: SlideDriveImage, image: "none", fullScreen: true },
   { component: SlideDriveVideo, image: "none", fullScreen: true },
