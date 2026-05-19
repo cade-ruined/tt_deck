@@ -15,11 +15,36 @@ const PortalModalWrapper = ({ children }: { children: ReactNode }) => {
 
 // --- Layout Components for Slides ---
 
-const SlideWrapper = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
-  <div className={`w-full h-full flex flex-col justify-center ${className}`}>
-    {children}
-  </div>
-);
+const SlideWrapper = ({ children, className = "" }: { children: ReactNode; className?: string }) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+
+  useEffect(() => {
+    if (!containerRef.current) return;
+    const observer = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        const { width, height } = entry.contentRect;
+        // Assume base design is 1920x1080
+        const scaleX = width / 1920;
+        const scaleY = height / 1080;
+        setScale(Math.min(scaleX, scaleY, 1)); // Don't scale up past 1
+      }
+    });
+    observer.observe(containerRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={containerRef} className="w-full h-full flex items-center justify-center overflow-hidden">
+      <div 
+        className={`w-[1920px] h-[1080px] flex flex-col justify-center shrink-0 origin-center ${className}`}
+        style={{ transform: `scale(${scale})` }}
+      >
+        {children}
+      </div>
+    </div>
+  );
+};
 
 const SectionTitle = ({ children }: { children: ReactNode }) => (
   <motion.h3 
