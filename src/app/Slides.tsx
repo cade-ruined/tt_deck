@@ -634,6 +634,8 @@ const SlideDeliverables = () => {
       items: [
         "Standard operating procedures",
         "Playbooks",
+        "Path to progression",
+        "Payscales/Override structures",
         "Onboarding Flow",
         "Company Hierarchy",
         "Company Directory",
