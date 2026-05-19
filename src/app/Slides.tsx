@@ -289,18 +289,22 @@ const SlideProvenValue = () => {
   ];
 
   return (
-    <SlideWrapper className="items-center justify-center max-w-5xl mx-auto">
-      <SectionTitle>Proven Traction</SectionTitle>
-      <Headline className="max-w-4xl mx-auto flex flex-col gap-2 text-center">
-        <span className="font-pragmatica tracking-[-0.06em] uppercase text-5xl md:text-7xl">Already Delivering</span>
-      </Headline>
+    <SlideWrapper className="justify-center items-center">
+      <div className="max-w-[1700px] w-full px-8 md:px-16 flex flex-col lg:flex-row gap-12 lg:gap-24 items-center">
+        <div className="lg:w-1/3 flex flex-col text-left shrink-0">
+          <SectionTitle>Proven Traction</SectionTitle>
+          <Headline className="flex flex-col gap-2">
+            <span className="font-pragmatica tracking-[-0.06em] uppercase text-5xl md:text-7xl">Already Delivering</span>
+          </Headline>
+        </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.6, duration: 0.8 }}
-        className="w-full max-w-2xl mt-12 md:mt-16 border border-sand/10 bg-black/20"
-      >
+        <div className="lg:w-2/3 w-full flex justify-center lg:justify-end">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.6, duration: 0.8 }}
+            className="w-full max-w-2xl border border-sand/10 bg-black/20"
+          >
         <div className="px-6 md:px-8 py-4 border-b border-sand/10">
           <h4 className="font-pragmatica uppercase text-sand tracking-[0.2em] text-xs md:text-sm text-center">
             Current Performance Snapshot
@@ -322,9 +326,11 @@ const SlideProvenValue = () => {
         </div>
       </motion.div>
 
-      <BodyText className="text-center mx-auto mt-10 md:mt-12 text-sand/50 max-w-xl">
+      <BodyText className="mt-10 md:mt-12 text-sand/50 max-w-xl text-left">
         We aren't just talking about theory. We have already built a salesforce of reps that is actively delivering results, proving that this culture of execution works in the real world.
       </BodyText>
+        </div>
+      </div>
     </SlideWrapper>
   );
 };
@@ -343,23 +349,26 @@ const SlideConservativeScale = () => {
   ];
 
   return (
-    <SlideWrapper className="items-center justify-center max-w-6xl mx-auto">
-      <SectionTitle>Scale Model</SectionTitle>
-      <Headline className="max-w-4xl mx-auto flex flex-col gap-2 text-center">
-        <span className="font-pragmatica tracking-[-0.06em] uppercase text-4xl md:text-6xl">Conservative</span>
-        <span className="font-serif italic text-3xl md:text-5xl text-sand/60">Scale Model.</span>
-      </Headline>
+    <SlideWrapper className="justify-center items-center">
+      <div className="max-w-[1700px] w-full px-8 md:px-16 flex flex-col lg:flex-row gap-12 lg:gap-24 items-center">
+        <div className="lg:w-1/3 flex flex-col text-left shrink-0">
+          <SectionTitle>Scale Model</SectionTitle>
+          <Headline className="flex flex-col gap-2">
+            <span className="font-pragmatica tracking-[-0.06em] uppercase text-4xl md:text-6xl">Conservative</span>
+            <span className="font-serif italic text-3xl md:text-5xl text-sand/60">Scale Model.</span>
+          </Headline>
+          <BodyText className="mt-8 text-sand/50 text-base md:text-lg text-left">
+            These projections intentionally assume operational dilution as organizational scale increases.
+          </BodyText>
+        </div>
 
-      <BodyText className="text-center mx-auto mt-8 text-sand/50 max-w-2xl text-base md:text-lg">
-        These projections intentionally assume operational dilution as organizational scale increases.
-      </BodyText>
-
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.6, duration: 0.8 }}
-        className="w-full max-w-4xl mt-10 md:mt-12 border border-sand/10 bg-black/20"
-      >
+        <div className="lg:w-2/3 w-full flex justify-center lg:justify-end">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.6, duration: 0.8 }}
+            className="w-full max-w-4xl border border-sand/10 bg-black/20"
+          >
         <div className="grid grid-cols-3 gap-4 px-4 md:px-6 py-4 border-b border-sand/10">
           <span className="font-pragmatica uppercase text-sand/70 tracking-[0.15em] text-[0.6rem] md:text-xs text-center">Rep Count</span>
           <span className="font-pragmatica uppercase text-sand/70 tracking-[0.15em] text-[0.6rem] md:text-xs text-center">Installs / Month</span>
@@ -381,6 +390,8 @@ const SlideConservativeScale = () => {
           ))}
         </div>
       </motion.div>
+        </div>
+      </div>
     </SlideWrapper>
   );
 };
@@ -892,14 +903,16 @@ const Slide9 = () => (
 const SlideDeliverables = () => {
   return (
     <SlideWrapper className="justify-center items-center">
-      <div className="max-w-[1700px] w-full px-8 md:px-16 pt-12">
-        <SectionTitle>Deliverables</SectionTitle>
-        <Headline className="mb-12 flex flex-col gap-2">
-          <span className="font-pragmatica tracking-[-0.06em] text-5xl md:text-7xl uppercase">The Complete</span>
-          <span className="font-serif italic text-4xl md:text-6xl text-sand/60">Ecosystem.</span>
-        </Headline>
+      <div className="max-w-[1700px] w-full px-8 md:px-16 flex flex-col lg:flex-row gap-12 lg:gap-16 items-start">
+        <div className="lg:w-1/4 flex flex-col shrink-0">
+          <SectionTitle>Deliverables</SectionTitle>
+          <Headline className="flex flex-col gap-2">
+            <span className="font-pragmatica tracking-[-0.06em] text-4xl md:text-6xl lg:text-7xl uppercase">The Complete</span>
+            <span className="font-serif italic text-3xl md:text-5xl lg:text-6xl text-sand/60">Ecosystem.</span>
+          </Headline>
+        </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-12">
+        <div className="lg:w-3/4 w-full grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 lg:gap-8">
           {deliverableCategories.map((category, i) => (
             <motion.div 
               key={i}
@@ -1494,14 +1507,16 @@ const SlideBrandDetails = () => (
 const SlideAlaCarte = () => {
   return (
     <SlideWrapper className="justify-center items-center">
-      <div className="max-w-[1700px] w-full px-8 md:px-16 pt-12">
-        <SectionTitle>Add Ons</SectionTitle>
-        <Headline className="mb-12 flex flex-col gap-2">
-          <span className="font-pragmatica tracking-[-0.06em] text-5xl md:text-7xl uppercase">A la carte</span>
-          <span className="font-serif italic text-4xl md:text-6xl text-sand/60">Menu.</span>
-        </Headline>
+      <div className="max-w-[1700px] w-full px-8 md:px-16 flex flex-col lg:flex-row gap-12 lg:gap-24 items-center">
+        <div className="lg:w-1/3 flex flex-col shrink-0">
+          <SectionTitle>Add Ons</SectionTitle>
+          <Headline className="flex flex-col gap-2">
+            <span className="font-pragmatica tracking-[-0.06em] text-5xl md:text-7xl uppercase">A la carte</span>
+            <span className="font-serif italic text-4xl md:text-6xl text-sand/60">Menu.</span>
+          </Headline>
+        </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24 mt-16 max-w-6xl mx-auto">
+        <div className="lg:w-2/3 w-full grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
           {/* Social Media Column */}
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
