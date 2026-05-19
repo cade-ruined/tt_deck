@@ -912,18 +912,18 @@ const SlideTraining = () => {
               onClick={(e) => e.stopPropagation()}
             >
               {activeModal === 'training' && (
-                <div className="w-full h-full relative bg-black flex flex-col md:flex-row">
-                  <div className="w-full md:w-1/2 h-64 md:h-full relative pointer-events-auto">
+                <div className="w-full h-full relative bg-black flex flex-col md:flex-row pointer-events-auto">
+                  <div className="w-full md:w-1/2 h-64 md:h-full relative">
                     <iframe
                       className="absolute inset-0 w-full h-full pointer-events-auto"
-                      src="https://www.youtube.com/embed/JYgrwDcq-xY?autoplay=1&modestbranding=1&rel=0&controls=1"
+                      src="https://www.youtube.com/embed/JYgrwDcq-xY?controls=1&rel=0&modestbranding=1&playsinline=1"
                       title="Training Video"
                       frameBorder="0"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                       allowFullScreen
                     />
                   </div>
-                  <div className="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center text-left bg-[#141109] pointer-events-auto">
+                  <div className="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center text-left bg-[#141109] pointer-events-none">
                     <h3 className="font-pragmatica text-4xl md:text-5xl text-sand mb-6 uppercase tracking-tight">Training</h3>
                     <p className="text-sand/60 text-lg font-sans leading-relaxed">
                       Complete alignment across the field. In high-volume sales organizations, consistency is not optional. You will build structured training systems that standardize communication, reinforce expectations, and create repeatable performance across every market and team.
@@ -1250,7 +1250,7 @@ const SlidePerformanceDetails = () => {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 20 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className={`relative ${activeModal === 'competitions' || activeModal === 'gamification' ? 'w-[95vw] h-[90vh] flex flex-col' : 'aspect-video w-[80vw] max-w-5xl'} bg-[#141109] rounded-xl overflow-hidden shadow-2xl border border-white/10`}
+              className={`relative ${activeModal === 'competitions' || activeModal === 'gamification' ? 'w-[95vw] h-[90vh] flex flex-col' : 'aspect-video w-[80vw] max-w-5xl'} bg-[#141109] rounded-xl overflow-hidden shadow-2xl border border-white/10 pointer-events-auto`}
               onClick={(e) => e.stopPropagation()}
             >
               {activeModal === 'gamification' && (
