@@ -1492,11 +1492,6 @@ const playbookImage = "/bg6.png";
 export const slides = [
   { component: Slide1, image: "/bg2.png" },
   { component: Slide2, image: frictionImage, groupKey: "friction" },
-  { component: Slide2Tech, image: frictionImage, groupKey: "friction" },
-  { component: Slide2Ops, image: frictionImage, groupKey: "friction" },
-  { component: Slide2Perf, image: frictionImage, groupKey: "friction" },
-  { component: Slide2Recruiting, image: frictionImage, groupKey: "friction" },
-  { component: Slide2Brand, image: frictionImage, groupKey: "friction" },
   { component: Slide8, image: problemImage, groupKey: "problem" },
   { component: Slide8Tech, image: problemImage, groupKey: "problem" },
   { component: Slide8Scale, image: problemImage, groupKey: "problem" },
