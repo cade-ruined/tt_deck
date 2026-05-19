@@ -1176,7 +1176,7 @@ const SlideTraining = () => {
               )}
               {activeModal === 'ethics' && (
                 <div className="w-full h-full relative bg-[#141109] flex flex-col md:flex-row">
-                  <div className="md:w-1/2 h-64 md:h-full relative bg-[url('/salesman-homeowner.png')] bg-cover bg-center">
+                  <div className="md:w-1/2 h-64 md:h-full relative bg-[url('/salesman-homeowner-casual.png')] bg-cover bg-center">
                   </div>
                   <div className="md:w-1/2 p-8 md:p-12 flex flex-col justify-center text-left">
                     <h3 className="font-pragmatica text-4xl md:text-5xl text-sand mb-6 uppercase tracking-tight">Ethics</h3>
