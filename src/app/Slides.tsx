@@ -1597,6 +1597,6 @@ export const slides = [
   { component: SlideProvenValue, image: "/bg7.png" },
   { component: SlideConservativeScale, image: "/bg7.png" },
   { component: SlideDeliverables, image: "/bg7.png" },
-  { component: Slide10, image: "https://images.unsplash.com/photo-1635776062360-af423602aff3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGxpZ2h0JTIwc2hhZG93JTIwZ3JhZGllbnQlMjBncmFpbnxlbnwxfHx8fDE3NzkwMjYzNjJ8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral" },
-  { component: SlideAlaCarte, image: "/bg7.png" }
+  { component: SlideAlaCarte, image: "/bg7.png" },
+  { component: Slide10, image: "https://images.unsplash.com/photo-1635776062360-af423602aff3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGxpZ2h0JTIwc2hhZG93JTIwZ3JhZGllbnQlMjBncmFpbnxlbnwxfHx8fDE3NzkwMjYzNjJ8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral" }
 ];
