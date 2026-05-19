@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import React, { useState, useMemo, useRef, useEffect } from "react";
 import { SlideMediaFrame } from "./SlideNavigationContext";
+import { PerformanceModal } from "./PerformanceModal";
 
 // --- Layout Components for Slides ---
 
@@ -1175,7 +1176,7 @@ const SlideTraining = () => {
               )}
               {activeModal === 'ethics' && (
                 <div className="w-full h-full relative bg-[#141109] flex flex-col md:flex-row">
-                  <div className="md:w-1/2 h-64 md:h-full relative bg-[url('https://images.unsplash.com/photo-1766477406383-34e0773be664?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjbGVhbiUyMHBhdGglMjBzdGFpcmNhc2UlMjBzdG9uZSUyMG1pbmltYWx8ZW58MXx8fHwxNzc5MDI2MzYyfDA&ixlib=rb-4.1.0&q=80&w=1080')] bg-cover bg-center">
+                  <div className="md:w-1/2 h-64 md:h-full relative bg-[url('/salesman-homeowner.png')] bg-cover bg-center">
                   </div>
                   <div className="md:w-1/2 p-8 md:p-12 flex flex-col justify-center text-left">
                     <h3 className="font-pragmatica text-4xl md:text-5xl text-sand mb-6 uppercase tracking-tight">Ethics</h3>
@@ -1406,14 +1407,11 @@ const SlideMeetTheTeamIntro = () => (
       <span className="font-pragmatica tracking-[-0.06em] text-4xl md:text-6xl text-center uppercase">Meet the team</span>
       <span className="font-serif italic text-3xl md:text-5xl text-sand/60">behind the vision.</span>
     </Headline>
-    <BodyText className="text-center mx-auto mt-12 max-w-xl">
-      You believe that talent is your biggest advantage. Your team brings together expertise in performance, execution, operations, and creative.
-    </BodyText>
   </SlideWrapper>
 );
 
 const SlidePerformanceDetails = () => {
-  const [activeModal, setActiveModal] = useState<string | null>(null);
+  const [activeModal, setActiveModal] = useState<"gamification" | "competitions" | null>(null);
   const [currentCompIndex, setCurrentCompIndex] = useState(0);
   const [currentGamificationIndex, setCurrentGamificationIndex] = useState(0);
   
@@ -1466,131 +1464,16 @@ const SlidePerformanceDetails = () => {
         </div>
       </div>
 
-      <AnimatePresence>
-        {activeModal && (
-          <motion.div
-            initial={{ opacity: 0, backdropFilter: "blur(0px)" }}
-            animate={{ opacity: 1, backdropFilter: "blur(24px)" }}
-            exit={{ opacity: 0, backdropFilter: "blur(0px)" }}
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-8 md:p-12 bg-black/80 pointer-events-auto"
-            onClick={() => setActiveModal(null)}
-          >
-            <motion.div
-              initial={{ scale: 0.95, opacity: 0, y: 20 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.95, opacity: 0, y: 20 }}
-              transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className={`relative ${activeModal === 'competitions' || activeModal === 'gamification' ? 'w-[95vw] h-[90vh] flex flex-col' : 'aspect-video w-[80vw] max-w-5xl'} bg-[#141109] rounded-xl overflow-hidden shadow-2xl border border-white/10 pointer-events-auto`}
-              onClick={(e) => e.stopPropagation()}
-            >
-              {activeModal === 'gamification' && (
-                <div className="w-full h-full relative bg-[#141109] p-8 md:p-12 flex flex-col items-center justify-center">
-                  <h3 className="font-pragmatica text-4xl md:text-5xl text-sand mb-4 uppercase tracking-tight text-center shrink-0">Recognition & Gamification</h3>
-                  <p className="text-sand/60 text-base md:text-lg font-sans leading-relaxed text-center max-w-3xl mb-8 shrink-0">
-                    You turn daily activities into measurable achievements. By gamifying the workflow, you build momentum and reward consistent effort. This transforms mundane tasks into engaging milestones that elevate overall team engagement.
-                  </p>
-                  
-                  <div className="relative flex-1 w-full flex items-center justify-center min-h-0">
-                    <button 
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setCurrentGamificationIndex(prev => (prev - 1 + gamificationImages.length) % gamificationImages.length);
-                      }} 
-                      className="absolute left-0 md:left-4 z-10 p-3 md:p-4 bg-black/50 rounded-full text-sand hover:bg-black/80 transition-colors"
-                    >
-                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-                    </button>
-                    
-                    <div key={currentGamificationIndex} className="w-full max-w-sm h-full overflow-y-auto rounded-lg border border-white/10 bg-black/20 mx-auto">
-                      <img 
-                        src={gamificationImages[currentGamificationIndex]} 
-                        alt={`Gamification ${currentGamificationIndex + 1}`} 
-                        className="w-full h-auto object-top"
-                      />
-                    </div>
-                    
-                    <button 
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setCurrentGamificationIndex(prev => (prev + 1) % gamificationImages.length);
-                      }} 
-                      className="absolute right-0 md:right-4 z-10 p-3 md:p-4 bg-black/50 rounded-full text-sand hover:bg-black/80 transition-colors"
-                    >
-                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-                    </button>
-                  </div>
-                  
-                  <div className="flex gap-3 mt-6 shrink-0">
-                    {gamificationImages.map((_, idx) => (
-                      <button 
-                        key={idx} 
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setCurrentGamificationIndex(idx);
-                        }}
-                        className={`w-2.5 h-2.5 rounded-full transition-colors ${idx === currentGamificationIndex ? 'bg-sand' : 'bg-sand/20'}`}
-                      />
-                    ))}
-                  </div>
-                </div>
-              )}
-              {activeModal === 'competitions' && (
-                <div className="w-full h-full relative bg-[#141109] p-8 md:p-12 flex flex-col items-center justify-center">
-                  <h3 className="font-pragmatica text-4xl md:text-5xl text-sand mb-8 uppercase tracking-tight text-center shrink-0">Competitions & Incentives</h3>
-                  
-                  <div className="relative flex-1 w-full flex items-center justify-center min-h-0">
-                    <button 
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setCurrentCompIndex(prev => (prev - 1 + compImages.length) % compImages.length);
-                      }} 
-                      className="absolute left-0 md:left-4 z-10 p-3 md:p-4 bg-black/50 rounded-full text-sand hover:bg-black/80 transition-colors"
-                    >
-                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-                    </button>
-                    
-                    <img 
-                      src={compImages[currentCompIndex]} 
-                      alt={`Competition ${currentCompIndex + 1}`} 
-                      className="max-w-full max-h-full object-contain"
-                    />
-                    
-                    <button 
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setCurrentCompIndex(prev => (prev + 1) % compImages.length);
-                      }} 
-                      className="absolute right-0 md:right-4 z-10 p-3 md:p-4 bg-black/50 rounded-full text-sand hover:bg-black/80 transition-colors"
-                    >
-                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-                    </button>
-                  </div>
-                  
-                  <div className="flex gap-3 mt-6 shrink-0">
-                    {compImages.map((_, idx) => (
-                      <button 
-                        key={idx} 
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setCurrentCompIndex(idx);
-                        }}
-                        className={`w-2.5 h-2.5 rounded-full transition-colors ${idx === currentCompIndex ? 'bg-sand' : 'bg-sand/20'}`}
-                      />
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              <button 
-                onClick={() => setActiveModal(null)}
-                className="absolute top-4 right-4 md:top-6 md:right-6 w-12 h-12 bg-black/50 hover:bg-black/80 text-sand rounded-full flex items-center justify-center border border-sand/20 transition-colors z-[120] font-pragmatica text-xl pointer-events-auto"
-              >
-                ✕
-              </button>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <PerformanceModal
+        activeModal={activeModal}
+        onClose={() => setActiveModal(null)}
+        gamificationImages={gamificationImages}
+        currentGamificationIndex={currentGamificationIndex}
+        onGamificationIndexChange={setCurrentGamificationIndex}
+        compImages={compImages}
+        currentCompIndex={currentCompIndex}
+        onCompIndexChange={setCurrentCompIndex}
+      />
     </SlideWrapper>
   );
 };
@@ -1602,9 +1485,6 @@ const SlideRecruitingDetails = () => (
       <span className="font-pragmatica tracking-[-0.06em] text-4xl md:text-6xl text-center uppercase">Attracting the best</span>
       <span className="font-serif italic text-3xl md:text-5xl text-sand/60">talent.</span>
     </Headline>
-    <BodyText className="text-center mx-auto mt-12 max-w-xl">
-      Your internal culture is designed as your most important product—one that values extreme ownership, creative freedom, and getting things done.
-    </BodyText>
   </SlideWrapper>
 );
 
