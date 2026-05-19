@@ -617,7 +617,7 @@ const SlideDeliverables = () => {
         "Customer Management",
         "Onboarding Tools",
         "Recruit Tracking",
-        "Resource center",
+        "Resource center (HQ Culture)",
         "Academy",
         "News Feed",
         "Blitzing infrastructure",
@@ -639,7 +639,8 @@ const SlideDeliverables = () => {
         "Onboarding Flow",
         "Company Hierarchy",
         "Company Directory",
-        "Events"
+        "Events",
+        "HQ Culture"
       ]
     },
     {
