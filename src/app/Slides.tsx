@@ -1,8 +1,17 @@
 import { ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "motion/react";
 import React, { useState, useMemo, useRef, useEffect } from "react";
 import { SlideMediaFrame } from "./SlideNavigationContext";
 import { PerformanceModal } from "./PerformanceModal";
+
+
+const PortalModalWrapper = ({ children }: { children: ReactNode }) => {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  if (!mounted) return null;
+  return createPortal(children, document.body);
+};
 
 // --- Layout Components for Slides ---
 
@@ -463,30 +472,35 @@ const Slide2Base = ({ activeModal }: { activeModal?: string }) => {
         </div>
       </div>
 
-      <AnimatePresence>
-        {activeModal && (
-          <motion.div
-            initial={{ opacity: 0, backdropFilter: "blur(0px)" }}
-            animate={{ opacity: 1, backdropFilter: "blur(12px)" }}
-            exit={{ opacity: 0, backdropFilter: "blur(0px)" }}
-            className="absolute inset-0 z-50 flex items-center justify-center p-6 md:p-12 -mx-8 md:-mx-16 lg:-mx-24 bg-washed-black/40"
-          >
+      <PortalModalWrapper>
+        <AnimatePresence>
+          {activeModal && (
             <motion.div
-              initial={{ y: 30, opacity: 0, scale: 0.95 }}
-              animate={{ y: 0, opacity: 1, scale: 1 }}
-              exit={{ y: 10, opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="bg-washed-black border border-sand/10 max-w-3xl w-full p-10 md:p-16 relative shadow-2xl flex flex-col items-start text-left"
+              initial={{ opacity: 0, backdropFilter: "blur(0px)" }}
+              animate={{ opacity: 1, backdropFilter: "blur(12px)" }}
+              exit={{ opacity: 0, backdropFilter: "blur(0px)" }}
+              className="fixed inset-0 z-[200] flex items-center justify-center p-6 md:p-12 bg-black/80 pointer-events-auto"
             >
-              <h4 className="font-pragmatica tracking-[-0.04em] text-4xl md:text-6xl text-sand uppercase mb-2">{activeModal}</h4>
-              <p className="font-serif italic text-sand/50 text-2xl md:text-3xl mb-8">Deep Dive</p>
-              <div className="font-sans text-sand/70 leading-relaxed text-base md:text-lg">
-                {modals[activeModal as keyof typeof modals]}
-              </div>
+              <motion.div
+                initial={{ y: 30, opacity: 0, scale: 0.95 }}
+                animate={{ y: 0, opacity: 1, scale: 1 }}
+                exit={{ y: 10, opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                className="bg-[#141109] border border-white/10 max-w-3xl w-full p-10 md:p-16 relative shadow-2xl flex flex-col items-start text-left rounded-xl"
+              >
+                <div className="absolute top-6 right-6 text-sand/40 hover:text-sand/80 cursor-pointer text-sm font-pragmatica uppercase tracking-widest transition-colors">
+                  [ Click outside to close ]
+                </div>
+                <h4 className="font-pragmatica tracking-[-0.04em] text-4xl md:text-6xl text-sand uppercase mb-2">{activeModal}</h4>
+                <p className="font-serif italic text-sand/50 text-2xl md:text-3xl mb-8">Deep Dive</p>
+                <div className="font-sans text-sand/70 leading-relaxed text-base md:text-lg">
+                  {modals[activeModal as keyof typeof modals]}
+                </div>
+              </motion.div>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>
+      </PortalModalWrapper>
     </SlideWrapper>
   );
 };
@@ -560,50 +574,60 @@ const Slide8Base = ({ activeModal }: { activeModal?: string }) => {
         </div>
       </div>
 
-      <AnimatePresence>
-        {activeModal && activeInsight && (
-          <motion.div
-            initial={{ opacity: 0, backdropFilter: "blur(0px)" }}
-            animate={{ opacity: 1, backdropFilter: "blur(12px)" }}
-            exit={{ opacity: 0, backdropFilter: "blur(0px)" }}
-            className="absolute inset-0 z-50 flex items-center justify-center p-6 md:p-12 -mx-8 md:-mx-16 lg:-mx-24 bg-washed-black/40"
-          >
+      <PortalModalWrapper>
+        <AnimatePresence>
+          {activeModal && activeInsight && (
             <motion.div
-              initial={{ y: 30, opacity: 0, scale: 0.95 }}
-              animate={{ y: 0, opacity: 1, scale: 1 }}
-              exit={{ y: 10, opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="bg-washed-black border border-sand/10 max-w-3xl w-full p-10 md:p-16 relative shadow-2xl flex flex-col items-start text-left max-h-[85vh] overflow-y-auto"
+              initial={{ opacity: 0, backdropFilter: "blur(0px)" }}
+              animate={{ opacity: 1, backdropFilter: "blur(12px)" }}
+              exit={{ opacity: 0, backdropFilter: "blur(0px)" }}
+              className="fixed inset-0 z-[200] flex items-center justify-center p-6 md:p-12 bg-black/80 pointer-events-auto"
             >
-              <h4 className="font-pragmatica tracking-[-0.04em] text-3xl md:text-5xl text-sand uppercase mb-8">{activeModal}</h4>
-
-              <div className="space-y-8 w-full">
-                <div>
-                  <p className="font-pragmatica uppercase text-sand/50 tracking-[0.2em] text-xs mb-3">The Question</p>
-                  <p className="font-serif italic text-xl md:text-2xl text-sand/80 leading-relaxed">{activeInsight.question}</p>
+              <motion.div
+                initial={{ y: 30, opacity: 0, scale: 0.95 }}
+                animate={{ y: 0, opacity: 1, scale: 1 }}
+                exit={{ y: 10, opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                className="bg-[#141109] border border-white/10 max-w-4xl w-full p-10 md:p-16 relative shadow-2xl flex flex-col items-start text-left max-h-[90vh] overflow-y-auto rounded-xl"
+              >
+                <div className="absolute top-6 right-6 text-sand/40 hover:text-sand/80 cursor-pointer text-sm font-pragmatica uppercase tracking-widest transition-colors">
+                  [ Click outside to close ]
                 </div>
+                <div className="flex flex-col md:flex-row gap-12 w-full">
+                  <div className="md:w-1/3 shrink-0">
+                    <p className="font-pragmatica uppercase text-sand/40 tracking-[0.2em] text-[10px] mb-4">Audit Theme</p>
+                    <h4 className="font-pragmatica tracking-[-0.04em] text-4xl md:text-5xl text-sand uppercase mb-8 leading-none">{activeModal}</h4>
+                    
+                    <div className="bg-white/5 p-6 rounded-lg border border-white/5">
+                      <p className="font-pragmatica uppercase text-sand/50 tracking-[0.2em] text-[10px] mb-3">The Question</p>
+                      <p className="font-serif italic text-lg text-sand/90 leading-relaxed">{activeInsight.question}</p>
+                    </div>
+                  </div>
 
-                <div className="border-t border-sand/10 pt-8">
-                  <p className="font-pragmatica uppercase text-sand/50 tracking-[0.2em] text-xs mb-3">What We Heard</p>
-                  <p className="font-sans text-sand/70 leading-relaxed text-base md:text-lg">{activeInsight.insight}</p>
-                </div>
+                  <div className="md:w-2/3 flex flex-col gap-10">
+                    <div>
+                      <p className="font-pragmatica uppercase text-sand/50 tracking-[0.2em] text-[10px] mb-4">What We Heard</p>
+                      <p className="font-sans text-sand/80 leading-relaxed text-lg md:text-xl font-light">{activeInsight.insight}</p>
+                    </div>
 
-                <div className="border-t border-sand/10 pt-8">
-                  <p className="font-pragmatica uppercase text-sand/50 tracking-[0.2em] text-xs mb-4">What Else?</p>
-                  <ul className="space-y-3">
-                    {activeInsight.whatElse.map((quote) => (
-                      <li key={quote} className="font-sans text-sm md:text-base text-sand/60 flex items-start leading-relaxed">
-                        <span className="text-sand/30 mr-3 mt-1.5 text-[10px]">■</span>
-                        <span className="italic">"{quote}"</span>
-                      </li>
-                    ))}
-                  </ul>
+                    <div className="border-t border-sand/10 pt-8">
+                      <p className="font-pragmatica uppercase text-sand/50 tracking-[0.2em] text-[10px] mb-5">What Else?</p>
+                      <ul className="grid grid-cols-1 gap-4">
+                        {activeInsight.whatElse.map((quote) => (
+                          <li key={quote} className="font-sans text-sm md:text-base text-sand/60 flex items-start leading-relaxed bg-black/20 p-4 rounded-md border border-white/5">
+                            <span className="text-sand/30 mr-3 mt-1 text-[10px]">■</span>
+                            <span className="italic">"{quote}"</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
                 </div>
-              </div>
+              </motion.div>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>
+      </PortalModalWrapper>
     </SlideWrapper>
   );
 };
