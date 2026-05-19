@@ -313,13 +313,61 @@ const Slide2Recruiting = () => <Slide2Base activeModal="Recruiting" />;
 const Slide8Base = ({ activeModal }: { activeModal?: string }) => {
   const isStatic = activeModal !== undefined;
   
-  const modals = {
-    "Communication Breakdown": "Your team wants a clearer line from leadership to the field. When updates get stuck between HQ and reps, alignment slips and people feel out of the loop.",
-    "Customer Acquisition": "Door-to-door is doing the heavy lifting today, with limited inbound or diversified channels. There is a real opportunity to build marketing that brings leads to you—not just the other way around.",
-    "Rep Retention": "Reps shared that pay, support, and tools matter when they decide to stay or go. Many also want more balance and clearer support from leadership.",
-    "Scaling Infrastructure": "Growth is on the roadmap, but teams worry today's systems may not hold up at the next level. The foundation is there—it just needs to be built for what's coming.",
-    "Tech Standardization": "Salesforce is in place, but automation is still early or inconsistent. With the right setup, the tools you already have can do much more of the work."
+  const surveyInsights = {
+    "Communication Breakdown": {
+      question: "Is company vision and direction clearly communicated across the organization?",
+      insight: "Your team wants a clearer line from leadership to the field. When updates get stuck between HQ and reps, alignment slips and people feel out of the loop.",
+      whatElse: [
+        "Vision not yet communicated",
+        "Not enough communication of vision",
+        "Communication breaks down between sales and ops",
+        "Info passed through human resources rather than direct channels",
+      ],
+    },
+    "Customer Acquisition": {
+      question: "How do you acquire customers today, and where are the gaps in marketing?",
+      insight: "Door-to-door is doing the heavy lifting today, with limited inbound or diversified channels. There is a real opportunity to build marketing that brings leads to you—not just the other way around.",
+      whatElse: [
+        "Door to door",
+        "Door knocking and lead generation",
+        "All gaps! (marketing)",
+        "Not really (inbound leads)",
+        "No (inbound leads)",
+      ],
+    },
+    "Rep Retention": {
+      question: "Why do reps leave, and what attracts people to join?",
+      insight: "Reps shared that pay, support, and tools matter when they decide to stay or go. Many also want more balance and clearer support from leadership.",
+      whatElse: [
+        "Compensation and support (why reps leave)",
+        "Not making sales (why reps leave)",
+        "Reps think we push hard",
+        "High earning (what attracts reps)",
+      ],
+    },
+    "Scaling Infrastructure": {
+      question: "What is your biggest concern as the organization grows?",
+      insight: "Growth is on the roadmap, but teams worry today's systems may not hold up at the next level. The foundation is there—it just needs to be built for what's coming.",
+      whatElse: [
+        "Scaling (biggest concern)",
+        "Scale (biggest concern)",
+        "Installation crews and licensing (expansion concerns)",
+        "Nothing (what's missing to become elite)",
+      ],
+    },
+    "Tech Standardization": {
+      question: "What tools power your sales operation, and where is automation lacking?",
+      insight: "Salesforce is in place, but automation is still early or inconsistent. With the right setup, the tools you already have can do much more of the work.",
+      whatElse: [
+        "Salesforce (CRM)",
+        "Salesforce and terros",
+        "Limited, on needed basis (automation)",
+        "Unknown (automation)",
+      ],
+    },
   };
+
+  const activeInsight = activeModal ? surveyInsights[activeModal as keyof typeof surveyInsights] : null;
 
   return (
     <SlideWrapper>
@@ -361,7 +409,7 @@ const Slide8Base = ({ activeModal }: { activeModal?: string }) => {
             }}
             className={`grid grid-cols-1 gap-y-6 mt-12 max-w-4xl font-sans mt-0`}
           >
-            {Object.keys(modals).map((item, i) => (
+            {Object.keys(surveyInsights).map((item, i) => (
               <motion.li 
                 key={i}
                 variants={{
@@ -379,7 +427,7 @@ const Slide8Base = ({ activeModal }: { activeModal?: string }) => {
       </div>
 
       <AnimatePresence>
-        {activeModal && (
+        {activeModal && activeInsight && (
           <motion.div
             initial={{ opacity: 0, backdropFilter: "blur(0px)" }}
             animate={{ opacity: 1, backdropFilter: "blur(12px)" }}
@@ -391,12 +439,32 @@ const Slide8Base = ({ activeModal }: { activeModal?: string }) => {
               animate={{ y: 0, opacity: 1, scale: 1 }}
               exit={{ y: 10, opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="bg-washed-black border border-sand/10 max-w-3xl w-full p-10 md:p-16 relative shadow-2xl flex flex-col items-start text-left"
+              className="bg-washed-black border border-sand/10 max-w-3xl w-full p-10 md:p-16 relative shadow-2xl flex flex-col items-start text-left max-h-[85vh] overflow-y-auto"
             >
-              <h4 className="font-pragmatica tracking-[-0.04em] text-3xl md:text-5xl text-sand uppercase mb-2">{activeModal}</h4>
-              <p className="font-serif italic text-sand/50 text-xl md:text-2xl mb-8">What we heard</p>
-              <div className="font-sans text-sand/70 leading-relaxed text-base md:text-lg">
-                {modals[activeModal as keyof typeof modals]}
+              <h4 className="font-pragmatica tracking-[-0.04em] text-3xl md:text-5xl text-sand uppercase mb-8">{activeModal}</h4>
+
+              <div className="space-y-8 w-full">
+                <div>
+                  <p className="font-pragmatica uppercase text-sand/50 tracking-[0.2em] text-xs mb-3">The Question</p>
+                  <p className="font-serif italic text-xl md:text-2xl text-sand/80 leading-relaxed">{activeInsight.question}</p>
+                </div>
+
+                <div className="border-t border-sand/10 pt-8">
+                  <p className="font-pragmatica uppercase text-sand/50 tracking-[0.2em] text-xs mb-3">What We Heard</p>
+                  <p className="font-sans text-sand/70 leading-relaxed text-base md:text-lg">{activeInsight.insight}</p>
+                </div>
+
+                <div className="border-t border-sand/10 pt-8">
+                  <p className="font-pragmatica uppercase text-sand/50 tracking-[0.2em] text-xs mb-4">What Else?</p>
+                  <ul className="space-y-3">
+                    {activeInsight.whatElse.map((quote) => (
+                      <li key={quote} className="font-sans text-sm md:text-base text-sand/60 flex items-start leading-relaxed">
+                        <span className="text-sand/30 mr-3 mt-1.5 text-[10px]">■</span>
+                        <span className="italic">"{quote}"</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </motion.div>
           </motion.div>
