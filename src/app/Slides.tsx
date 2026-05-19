@@ -24,10 +24,10 @@ const SlideWrapper = ({ children, className = "" }: { children: ReactNode; class
     const observer = new ResizeObserver((entries) => {
       for (const entry of entries) {
         const { width, height } = entry.contentRect;
-        // Assume base design is 1920x1080
-        const scaleX = width / 1920;
-        const scaleY = height / 1080;
-        setScale(Math.min(scaleX, scaleY, 1)); // Don't scale up past 1
+        // Base design is 1440x810 (16:9)
+        const scaleX = width / 1440;
+        const scaleY = height / 810;
+        setScale(Math.min(scaleX, scaleY)); // Allow scaling up and down to always fill screen
       }
     });
     observer.observe(containerRef.current);
@@ -37,7 +37,7 @@ const SlideWrapper = ({ children, className = "" }: { children: ReactNode; class
   return (
     <div ref={containerRef} className="w-full h-full flex items-center justify-center overflow-hidden">
       <div 
-        className={`w-[1920px] h-[1080px] flex flex-col justify-center shrink-0 origin-center ${className}`}
+        className={`w-[1440px] h-[810px] flex flex-col justify-center shrink-0 origin-center ${className}`}
         style={{ transform: `scale(${scale})` }}
       >
         {children}
