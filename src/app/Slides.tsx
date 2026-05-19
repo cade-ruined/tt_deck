@@ -290,26 +290,26 @@ const SlideProvenValue = () => {
 
   return (
     <SlideWrapper className="justify-center items-center">
-      <div className="max-w-[1700px] w-full px-8 md:px-16 flex flex-col lg:flex-row gap-12 lg:gap-24 items-center">
-        <div className="lg:w-1/3 flex flex-col text-left shrink-0">
+      <div className="max-w-[1400px] w-full px-8 md:px-12 flex flex-col lg:flex-row gap-8 lg:gap-16 items-center">
+        <div className="lg:w-2/5 flex flex-col text-left shrink-0">
           <SectionTitle>Proven Traction</SectionTitle>
           <Headline className="flex flex-col gap-2">
-            <span className="font-pragmatica tracking-[-0.06em] uppercase text-5xl md:text-7xl">Already Delivering</span>
+            <span className="font-pragmatica tracking-[-0.06em] uppercase text-4xl md:text-6xl">Already Delivering</span>
           </Headline>
-          <BodyText className="mt-8 text-sand/50 text-base md:text-lg text-left">
+          <BodyText className="mt-6 text-sand/50 text-sm md:text-base text-left max-w-md">
             We aren't just talking about theory. We have already built a salesforce of reps that is actively delivering results, proving that this culture of execution works in the real world.
           </BodyText>
         </div>
 
-        <div className="lg:w-2/3 w-full flex justify-center lg:justify-end">
+        <div className="lg:w-3/5 w-full flex justify-center lg:justify-end">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.8 }}
-            className="w-full max-w-4xl border border-sand/10 bg-black/20"
+            className="w-full max-w-3xl border border-sand/10 bg-black/20"
           >
-        <div className="px-6 md:px-8 py-4 border-b border-sand/10">
-          <h4 className="font-pragmatica uppercase text-sand tracking-[0.2em] text-xs md:text-sm text-center">
+        <div className="px-4 md:px-6 py-3 border-b border-sand/10">
+          <h4 className="font-pragmatica uppercase text-sand tracking-[0.2em] text-[10px] md:text-xs text-center">
             Current Performance Snapshot
           </h4>
         </div>
@@ -320,10 +320,10 @@ const SlideProvenValue = () => {
               initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.7 + i * 0.08, duration: 0.5 }}
-              className="grid grid-cols-2 gap-4 px-6 md:px-8 py-4 md:py-5 items-center"
+              className="grid grid-cols-2 gap-4 px-4 md:px-6 py-3 md:py-4 items-center"
             >
-              <span className="font-sans text-sm md:text-base text-sand/60 text-left">{row.label}</span>
-              <span className="font-serif text-lg md:text-xl text-sand text-right tabular-nums">{row.value}</span>
+              <span className="font-sans text-xs md:text-sm text-sand/60 text-left">{row.label}</span>
+              <span className="font-serif text-base md:text-lg text-sand text-right tabular-nums">{row.value}</span>
             </motion.div>
           ))}
         </div>
@@ -902,16 +902,16 @@ const Slide9 = () => (
 const SlideDeliverables = () => {
   return (
     <SlideWrapper className="justify-center items-center">
-      <div className="max-w-[1700px] w-full px-8 md:px-16 flex flex-col lg:flex-row gap-12 lg:gap-16 items-start">
-        <div className="lg:w-1/4 flex flex-col shrink-0">
+      <div className="max-w-[1700px] w-full px-6 md:px-12 flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
+        <div className="lg:w-1/5 flex flex-col shrink-0">
           <SectionTitle>Deliverables</SectionTitle>
-          <Headline className="flex flex-col gap-2">
-            <span className="font-pragmatica tracking-[-0.06em] text-4xl md:text-6xl lg:text-7xl uppercase">The Complete</span>
-            <span className="font-serif italic text-3xl md:text-5xl lg:text-6xl text-sand/60">Ecosystem.</span>
+          <Headline className="flex flex-col gap-1">
+            <span className="font-pragmatica tracking-[-0.06em] text-3xl md:text-5xl lg:text-6xl uppercase">The Complete</span>
+            <span className="font-serif italic text-2xl md:text-4xl lg:text-5xl text-sand/60">Ecosystem.</span>
           </Headline>
         </div>
         
-        <div className="lg:w-3/4 w-full grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 lg:gap-8">
+        <div className="lg:w-4/5 w-full grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-6">
           {deliverableCategories.map((category, i) => (
             <motion.div 
               key={i}
@@ -920,18 +920,18 @@ const SlideDeliverables = () => {
               transition={{ delay: 0.4 + (i * 0.1), duration: 0.8 }}
               className="flex flex-col"
             >
-              <h4 className="font-pragmatica uppercase text-sand tracking-widest text-sm font-bold mb-4 border-b border-sand/20 pb-4">{category.title}</h4>
+              <h4 className="font-pragmatica uppercase text-sand tracking-widest text-xs font-bold mb-3 border-b border-sand/20 pb-3">{category.title}</h4>
 
               {category.auditThemes.length > 0 && category.auditThemes.map((themeKey) => {
                 const theme = surveyInsights[themeKey];
                 return (
-                  <div key={themeKey} className="mb-6 pb-6 border-b border-sand/10">
-                    <p className="font-sans text-[0.6rem] tracking-[0.15em] uppercase text-sand/40 mb-2">From the audit</p>
-                    <p className="font-sans text-xs text-sand/50 leading-relaxed mb-3">{theme.insight}</p>
-                    <ul className="flex flex-col gap-2">
+                  <div key={themeKey} className="mb-4 pb-4 border-b border-sand/10">
+                    <p className="font-sans text-[0.55rem] tracking-[0.15em] uppercase text-sand/40 mb-1.5">From the audit</p>
+                    <p className="font-sans text-[11px] text-sand/50 leading-relaxed mb-2">{theme.insight}</p>
+                    <ul className="flex flex-col gap-1.5">
                       {theme.whatElse.map((point) => (
-                        <li key={point} className="font-sans text-xs text-sand/60 flex items-start leading-snug italic">
-                          <span className="text-sand/25 mr-2 mt-0.5 text-[8px]">■</span>
+                        <li key={point} className="font-sans text-[10px] text-sand/60 flex items-start leading-snug italic">
+                          <span className="text-sand/25 mr-1.5 mt-0.5 text-[6px]">■</span>
                           {point}
                         </li>
                       ))}
@@ -940,16 +940,16 @@ const SlideDeliverables = () => {
                 );
               })}
 
-              <ul className="flex flex-col gap-3">
+              <ul className="flex flex-col gap-2">
                 {category.items.map((item, j) => (
                   <motion.li 
                     key={j}
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.6 + (i * 0.1) + (j * 0.05), duration: 0.5 }}
-                    className="font-sans text-sm text-sand/70 flex items-start leading-tight"
+                    className="font-sans text-xs text-sand/70 flex items-start leading-tight"
                   >
-                    <span className="text-sand/30 mr-2 mt-1 text-[10px]">■</span>
+                    <span className="text-sand/30 mr-1.5 mt-1 text-[8px]">■</span>
                     {item}
                   </motion.li>
                 ))}
