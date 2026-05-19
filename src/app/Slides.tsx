@@ -415,10 +415,38 @@ const Slide2Base = ({ activeModal }: { activeModal?: string }) => {
     "Brand": "You are removing the noise. Your brand is moving from reactive marketing to creating cultural gravity. Using muted colors, disciplined text, and cinematic stories, you create space—letting your product and community become the main focus."
   };
 
+  if (activeModal) {
+    return (
+      <SlideWrapper className="justify-center items-center">
+        <div className="max-w-[1400px] w-full px-8 md:px-16 flex flex-col lg:flex-row gap-12 lg:gap-24 items-center">
+          <div className="lg:w-1/3 flex flex-col text-left shrink-0">
+            <SectionTitle>The Friction</SectionTitle>
+            <Headline className="flex flex-col gap-2">
+              <span className="font-pragmatica tracking-[-0.06em] text-5xl md:text-7xl uppercase">{activeModal}</span>
+              <span className="font-serif italic text-4xl md:text-5xl text-sand/60">Deep Dive.</span>
+            </Headline>
+          </div>
+          <div className="lg:w-2/3 w-full">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4, duration: 0.8 }}
+              className="bg-black/20 border border-sand/10 p-8 md:p-12 rounded-xl"
+            >
+              <p className="font-sans text-sand/80 leading-relaxed text-xl md:text-2xl font-light">
+                {modals[activeModal as keyof typeof modals]}
+              </p>
+            </motion.div>
+          </div>
+        </div>
+      </SlideWrapper>
+    );
+  }
+
   return (
     <SlideWrapper>
       <motion.h3 
-        initial={isStatic ? false : { opacity: 0, y: 10 }}
+        initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3, duration: 0.8 }}
         className="text-[0.65rem] tracking-[0.3em] uppercase text-sand/50 font-sans mb-8"
@@ -428,7 +456,7 @@ const Slide2Base = ({ activeModal }: { activeModal?: string }) => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center h-full">
         <div>
           <motion.h1 
-            initial={isStatic ? false : { opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             className={`font-serif text-5xl md:text-7xl lg:text-8xl leading-[1.1] tracking-tight text-balance text-sand font-light text-4xl md:text-6xl flex flex-col gap-2`}
@@ -437,7 +465,7 @@ const Slide2Base = ({ activeModal }: { activeModal?: string }) => {
             <span className="font-serif">Care of RU/NED</span>
           </motion.h1>
           <motion.p 
-            initial={isStatic ? false : { opacity: 0 }}
+            initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.6, duration: 1 }}
             className={`font-sans text-lg md:text-xl leading-relaxed text-sand/70 font-light max-w-2xl mt-8`}
@@ -447,10 +475,10 @@ const Slide2Base = ({ activeModal }: { activeModal?: string }) => {
         </div>
         <div>
           <motion.ul 
-            initial={isStatic ? "visible" : "hidden"}
+            initial="visible"
             animate="visible"
             variants={{
-              visible: { opacity: 1, transition: { staggerChildren: isStatic ? 0 : 0.1, delayChildren: isStatic ? 0 : 0.7 } },
+              visible: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.7 } },
               hidden: { opacity: 0 }
             }}
             className={`grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6 mt-12 max-w-4xl font-sans mt-0`}
@@ -460,9 +488,9 @@ const Slide2Base = ({ activeModal }: { activeModal?: string }) => {
                 key={i}
                 variants={{
                   hidden: { opacity: 0, x: -10 },
-                  visible: { opacity: 1, x: 0, transition: { duration: isStatic ? 0 : 0.6 } }
+                  visible: { opacity: 1, x: 0, transition: { duration: 0.6 } }
                 }}
-                className={`flex items-start text-sm tracking-wide border-t border-sand/10 pt-4 uppercase transition-colors duration-500 ${activeModal === item ? 'text-sand font-medium' : 'text-sand/50'}`}
+                className={`flex items-start text-sm tracking-wide border-t border-sand/10 pt-4 uppercase text-sand/50`}
               >
                 <span className="text-sand/30 mr-4 tabular-nums text-xs font-medium">0{i + 1}</span>
                 {item}
@@ -471,36 +499,6 @@ const Slide2Base = ({ activeModal }: { activeModal?: string }) => {
           </motion.ul>
         </div>
       </div>
-
-      <PortalModalWrapper>
-        <AnimatePresence>
-          {activeModal && (
-            <motion.div
-              initial={{ opacity: 0, backdropFilter: "blur(0px)" }}
-              animate={{ opacity: 1, backdropFilter: "blur(12px)" }}
-              exit={{ opacity: 0, backdropFilter: "blur(0px)" }}
-              className="fixed inset-0 z-[200] flex items-center justify-center p-6 md:p-12 bg-black/80 pointer-events-auto"
-            >
-              <motion.div
-                initial={{ y: 30, opacity: 0, scale: 0.95 }}
-                animate={{ y: 0, opacity: 1, scale: 1 }}
-                exit={{ y: 10, opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className="bg-[#141109] border border-white/10 max-w-3xl w-full p-10 md:p-16 relative shadow-2xl flex flex-col items-start text-left rounded-xl"
-              >
-                <div className="absolute top-6 right-6 text-sand/40 hover:text-sand/80 cursor-pointer text-sm font-pragmatica uppercase tracking-widest transition-colors">
-                  [ Click outside to close ]
-                </div>
-                <h4 className="font-pragmatica tracking-[-0.04em] text-4xl md:text-6xl text-sand uppercase mb-2">{activeModal}</h4>
-                <p className="font-serif italic text-sand/50 text-2xl md:text-3xl mb-8">Deep Dive</p>
-                <div className="font-sans text-sand/70 leading-relaxed text-base md:text-lg">
-                  {modals[activeModal as keyof typeof modals]}
-                </div>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </PortalModalWrapper>
     </SlideWrapper>
   );
 };
@@ -514,13 +512,71 @@ const Slide2Recruiting = () => <Slide2Base activeModal="Recruiting" />;
 
 const Slide8Base = ({ activeModal }: { activeModal?: string }) => {
   const isStatic = activeModal !== undefined;
-
   const activeInsight = activeModal ? surveyInsights[activeModal as keyof typeof surveyInsights] : null;
+
+  if (activeModal && activeInsight) {
+    return (
+      <SlideWrapper className="justify-center items-center">
+        <div className="max-w-[1600px] w-full px-8 md:px-16 flex flex-col lg:flex-row gap-12 lg:gap-24 items-start">
+          <div className="lg:w-1/3 flex flex-col shrink-0">
+            <SectionTitle>Audit Theme</SectionTitle>
+            <Headline className="flex flex-col gap-2 mb-8">
+              <span className="font-pragmatica tracking-[-0.06em] text-4xl md:text-6xl uppercase leading-none">{activeModal}</span>
+            </Headline>
+            
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4, duration: 0.8 }}
+              className="bg-white/5 p-6 md:p-8 rounded-xl border border-white/5"
+            >
+              <p className="font-pragmatica uppercase text-sand/50 tracking-[0.2em] text-xs mb-4">The Question</p>
+              <p className="font-serif italic text-xl md:text-2xl text-sand/90 leading-relaxed">{activeInsight.question}</p>
+            </motion.div>
+          </div>
+
+          <div className="lg:w-2/3 w-full flex flex-col gap-12">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5, duration: 0.8 }}
+            >
+              <p className="font-pragmatica uppercase text-sand/50 tracking-[0.2em] text-xs mb-4">What We Heard</p>
+              <p className="font-sans text-sand/80 leading-relaxed text-xl md:text-3xl font-light">{activeInsight.insight}</p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6, duration: 0.8 }}
+              className="border-t border-sand/10 pt-8"
+            >
+              <p className="font-pragmatica uppercase text-sand/50 tracking-[0.2em] text-xs mb-6">What Else?</p>
+              <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {activeInsight.whatElse.map((quote, i) => (
+                  <motion.li 
+                    key={quote}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.7 + (i * 0.1), duration: 0.5 }}
+                    className="font-sans text-sm md:text-base text-sand/60 flex items-start leading-relaxed bg-black/20 p-5 rounded-lg border border-white/5"
+                  >
+                    <span className="text-sand/30 mr-3 mt-1.5 text-[10px]">■</span>
+                    <span className="italic">"{quote}"</span>
+                  </motion.li>
+                ))}
+              </ul>
+            </motion.div>
+          </div>
+        </div>
+      </SlideWrapper>
+    );
+  }
 
   return (
     <SlideWrapper>
       <motion.h3 
-        initial={isStatic ? false : { opacity: 0, y: 10 }}
+        initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3, duration: 0.8 }}
         className="text-[0.65rem] tracking-[0.3em] uppercase text-sand/50 font-sans mb-8"
@@ -530,7 +586,7 @@ const Slide8Base = ({ activeModal }: { activeModal?: string }) => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center h-full">
         <div>
           <motion.h1 
-            initial={isStatic ? false : { opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             className={`font-serif text-5xl md:text-7xl lg:text-8xl leading-[1.1] tracking-tight text-balance text-sand font-light flex flex-col gap-2`}
@@ -539,7 +595,7 @@ const Slide8Base = ({ activeModal }: { activeModal?: string }) => {
             <span className="font-serif italic text-4xl md:text-6xl text-sand/60">Survey Insights.</span>
           </motion.h1>
           <motion.p 
-            initial={isStatic ? false : { opacity: 0 }}
+            initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.6, duration: 1 }}
             className={`font-sans text-lg md:text-xl leading-relaxed text-sand/70 font-light max-w-2xl mt-8`}
@@ -549,10 +605,10 @@ const Slide8Base = ({ activeModal }: { activeModal?: string }) => {
         </div>
         <div>
           <motion.ul 
-            initial={isStatic ? "visible" : "hidden"}
+            initial="visible"
             animate="visible"
             variants={{
-              visible: { opacity: 1, transition: { staggerChildren: isStatic ? 0 : 0.1, delayChildren: isStatic ? 0 : 0.7 } },
+              visible: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.7 } },
               hidden: { opacity: 0 }
             }}
             className={`grid grid-cols-1 gap-y-6 mt-12 max-w-4xl font-sans mt-0`}
@@ -562,9 +618,9 @@ const Slide8Base = ({ activeModal }: { activeModal?: string }) => {
                 key={i}
                 variants={{
                   hidden: { opacity: 0, x: -10 },
-                  visible: { opacity: 1, x: 0, transition: { duration: isStatic ? 0 : 0.6 } }
+                  visible: { opacity: 1, x: 0, transition: { duration: 0.6 } }
                 }}
-                className={`flex items-start text-sm tracking-wide border-t border-sand/10 pt-4 uppercase transition-colors duration-500 ${activeModal === item ? 'text-sand font-medium' : 'text-sand/50'}`}
+                className={`flex items-start text-sm tracking-wide border-t border-sand/10 pt-4 uppercase text-sand/50`}
               >
                 <span className="text-sand/30 mr-4 tabular-nums text-xs font-medium">0{i + 1}</span>
                 {item}
@@ -573,61 +629,6 @@ const Slide8Base = ({ activeModal }: { activeModal?: string }) => {
           </motion.ul>
         </div>
       </div>
-
-      <PortalModalWrapper>
-        <AnimatePresence>
-          {activeModal && activeInsight && (
-            <motion.div
-              initial={{ opacity: 0, backdropFilter: "blur(0px)" }}
-              animate={{ opacity: 1, backdropFilter: "blur(12px)" }}
-              exit={{ opacity: 0, backdropFilter: "blur(0px)" }}
-              className="fixed inset-0 z-[200] flex items-center justify-center p-6 md:p-12 bg-black/80 pointer-events-auto"
-            >
-              <motion.div
-                initial={{ y: 30, opacity: 0, scale: 0.95 }}
-                animate={{ y: 0, opacity: 1, scale: 1 }}
-                exit={{ y: 10, opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className="bg-[#141109] border border-white/10 max-w-4xl w-full p-10 md:p-16 relative shadow-2xl flex flex-col items-start text-left max-h-[90vh] overflow-y-auto rounded-xl"
-              >
-                <div className="absolute top-6 right-6 text-sand/40 hover:text-sand/80 cursor-pointer text-sm font-pragmatica uppercase tracking-widest transition-colors">
-                  [ Click outside to close ]
-                </div>
-                <div className="flex flex-col md:flex-row gap-12 w-full">
-                  <div className="md:w-1/3 shrink-0">
-                    <p className="font-pragmatica uppercase text-sand/40 tracking-[0.2em] text-[10px] mb-4">Audit Theme</p>
-                    <h4 className="font-pragmatica tracking-[-0.04em] text-4xl md:text-5xl text-sand uppercase mb-8 leading-none">{activeModal}</h4>
-                    
-                    <div className="bg-white/5 p-6 rounded-lg border border-white/5">
-                      <p className="font-pragmatica uppercase text-sand/50 tracking-[0.2em] text-[10px] mb-3">The Question</p>
-                      <p className="font-serif italic text-lg text-sand/90 leading-relaxed">{activeInsight.question}</p>
-                    </div>
-                  </div>
-
-                  <div className="md:w-2/3 flex flex-col gap-10">
-                    <div>
-                      <p className="font-pragmatica uppercase text-sand/50 tracking-[0.2em] text-[10px] mb-4">What We Heard</p>
-                      <p className="font-sans text-sand/80 leading-relaxed text-lg md:text-xl font-light">{activeInsight.insight}</p>
-                    </div>
-
-                    <div className="border-t border-sand/10 pt-8">
-                      <p className="font-pragmatica uppercase text-sand/50 tracking-[0.2em] text-[10px] mb-5">What Else?</p>
-                      <ul className="grid grid-cols-1 gap-4">
-                        {activeInsight.whatElse.map((quote) => (
-                          <li key={quote} className="font-sans text-sm md:text-base text-sand/60 flex items-start leading-relaxed bg-black/20 p-4 rounded-md border border-white/5">
-                            <span className="text-sand/30 mr-3 mt-1 text-[10px]">■</span>
-                            <span className="italic">"{quote}"</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </PortalModalWrapper>
     </SlideWrapper>
   );
 };
@@ -1589,6 +1590,11 @@ const playbookImage = "/bg6.png";
 export const slides = [
   { component: Slide1, image: "/bg2.png" },
   { component: Slide2, image: frictionImage, groupKey: "friction" },
+  { component: Slide2Tech, image: frictionImage, groupKey: "friction" },
+  { component: Slide2Ops, image: frictionImage, groupKey: "friction" },
+  { component: Slide2Perf, image: frictionImage, groupKey: "friction" },
+  { component: Slide2Recruiting, image: frictionImage, groupKey: "friction" },
+  { component: Slide2Brand, image: frictionImage, groupKey: "friction" },
   { component: Slide8, image: problemImage, groupKey: "problem" },
   { component: Slide8Tech, image: problemImage, groupKey: "problem" },
   { component: Slide8Scale, image: problemImage, groupKey: "problem" },
