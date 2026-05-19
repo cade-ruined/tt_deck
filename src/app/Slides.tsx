@@ -922,24 +922,6 @@ const SlideDeliverables = () => {
             >
               <h4 className="font-pragmatica uppercase text-sand tracking-widest text-xs font-bold mb-3 border-b border-sand/20 pb-3">{category.title}</h4>
 
-              {category.auditThemes.length > 0 && category.auditThemes.map((themeKey) => {
-                const theme = surveyInsights[themeKey];
-                return (
-                  <div key={themeKey} className="mb-4 pb-4 border-b border-sand/10">
-                    <p className="font-sans text-[0.55rem] tracking-[0.15em] uppercase text-sand/40 mb-1.5">From the audit</p>
-                    <p className="font-sans text-[11px] text-sand/50 leading-relaxed mb-2">{theme.insight}</p>
-                    <ul className="flex flex-col gap-1.5">
-                      {theme.whatElse.map((point) => (
-                        <li key={point} className="font-sans text-[10px] text-sand/60 flex items-start leading-snug italic">
-                          <span className="text-sand/25 mr-1.5 mt-0.5 text-[6px]">■</span>
-                          {point}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                );
-              })}
-
               <ul className="flex flex-col gap-2">
                 {category.items.map((item, j) => (
                   <motion.li 
