@@ -101,6 +101,60 @@ const Slide1 = () => (
   </SlideWrapper>
 );
 
+const surveyInsights = {
+  "Communication Breakdown": {
+    question: "Is company vision and direction clearly communicated across the organization?",
+    insight: "Your team wants a clearer line from leadership to the field. When updates get stuck between HQ and reps, alignment slips and people feel out of the loop.",
+    whatElse: [
+      "Vision not yet communicated",
+      "Not enough communication of vision",
+      "Communication breaks down between sales and ops",
+      "Info passed through human resources rather than direct channels",
+    ],
+  },
+  "Customer Acquisition": {
+    question: "How do you acquire customers today, and where are the gaps in marketing?",
+    insight: "Door-to-door is doing the heavy lifting today, with limited inbound or diversified channels. There is a real opportunity to build marketing that brings leads to you—not just the other way around.",
+    whatElse: [
+      "Door to door",
+      "Door knocking and lead generation",
+      "All gaps! (marketing)",
+      "Not really (inbound leads)",
+      "No (inbound leads)",
+    ],
+  },
+  "Rep Retention": {
+    question: "Why do reps leave, and what attracts people to join?",
+    insight: "Reps shared that pay, support, and tools matter when they decide to stay or go. Many also want more balance and clearer support from leadership.",
+    whatElse: [
+      "Compensation and support (why reps leave)",
+      "Not making sales (why reps leave)",
+      "Reps think we push hard",
+      "High earning (what attracts reps)",
+    ],
+  },
+  "Scaling Infrastructure": {
+    question: "What is your biggest concern as the organization grows?",
+    insight: "Growth is on the roadmap, but teams worry today's systems may not hold up at the next level. The foundation is there—it just needs to be built for what's coming.",
+    whatElse: [
+      "Scaling (biggest concern)",
+      "Scale (biggest concern)",
+      "Installation crews and licensing (expansion concerns)",
+      "Nothing (what's missing to become elite)",
+    ],
+  },
+  "Tech Standardization": {
+    question: "What tools power your sales operation, and where is automation lacking?",
+    insight: "Salesforce is in place, but automation is still early or inconsistent. With the right setup, the tools you already have can do much more of the work.",
+    whatElse: [
+      "Salesforce (CRM)",
+      "Salesforce and terros",
+      "Limited, on needed basis (automation)",
+      "Unknown (automation)",
+    ],
+  },
+} as const;
+
 const SlideProvenValue = () => {
   const performanceSnapshot = [
     { label: "Projected Rep Count", value: "~40 reps" },
@@ -312,60 +366,6 @@ const Slide2Recruiting = () => <Slide2Base activeModal="Recruiting" />;
 
 const Slide8Base = ({ activeModal }: { activeModal?: string }) => {
   const isStatic = activeModal !== undefined;
-  
-  const surveyInsights = {
-    "Communication Breakdown": {
-      question: "Is company vision and direction clearly communicated across the organization?",
-      insight: "Your team wants a clearer line from leadership to the field. When updates get stuck between HQ and reps, alignment slips and people feel out of the loop.",
-      whatElse: [
-        "Vision not yet communicated",
-        "Not enough communication of vision",
-        "Communication breaks down between sales and ops",
-        "Info passed through human resources rather than direct channels",
-      ],
-    },
-    "Customer Acquisition": {
-      question: "How do you acquire customers today, and where are the gaps in marketing?",
-      insight: "Door-to-door is doing the heavy lifting today, with limited inbound or diversified channels. There is a real opportunity to build marketing that brings leads to you—not just the other way around.",
-      whatElse: [
-        "Door to door",
-        "Door knocking and lead generation",
-        "All gaps! (marketing)",
-        "Not really (inbound leads)",
-        "No (inbound leads)",
-      ],
-    },
-    "Rep Retention": {
-      question: "Why do reps leave, and what attracts people to join?",
-      insight: "Reps shared that pay, support, and tools matter when they decide to stay or go. Many also want more balance and clearer support from leadership.",
-      whatElse: [
-        "Compensation and support (why reps leave)",
-        "Not making sales (why reps leave)",
-        "Reps think we push hard",
-        "High earning (what attracts reps)",
-      ],
-    },
-    "Scaling Infrastructure": {
-      question: "What is your biggest concern as the organization grows?",
-      insight: "Growth is on the roadmap, but teams worry today's systems may not hold up at the next level. The foundation is there—it just needs to be built for what's coming.",
-      whatElse: [
-        "Scaling (biggest concern)",
-        "Scale (biggest concern)",
-        "Installation crews and licensing (expansion concerns)",
-        "Nothing (what's missing to become elite)",
-      ],
-    },
-    "Tech Standardization": {
-      question: "What tools power your sales operation, and where is automation lacking?",
-      insight: "Salesforce is in place, but automation is still early or inconsistent. With the right setup, the tools you already have can do much more of the work.",
-      whatElse: [
-        "Salesforce (CRM)",
-        "Salesforce and terros",
-        "Limited, on needed basis (automation)",
-        "Unknown (automation)",
-      ],
-    },
-  };
 
   const activeInsight = activeModal ? surveyInsights[activeModal as keyof typeof surveyInsights] : null;
 
@@ -769,6 +769,7 @@ const SlideDeliverables = () => {
   const categories = [
     {
       title: "Technology",
+      auditThemes: ["Tech Standardization"] as const,
       items: [
         "Lead Management",
         "Customer Management",
@@ -788,6 +789,7 @@ const SlideDeliverables = () => {
     },
     {
       title: "Operations & Comm",
+      auditThemes: ["Scaling Infrastructure", "Communication Breakdown"] as const,
       items: [
         "Standard operating procedures",
         "Playbooks",
@@ -802,6 +804,7 @@ const SlideDeliverables = () => {
     },
     {
       title: "Performance",
+      auditThemes: ["Rep Retention"] as const,
       items: [
         "Competitions",
         "Incentives",
@@ -815,6 +818,7 @@ const SlideDeliverables = () => {
     },
     {
       title: "Recruiting",
+      auditThemes: ["Customer Acquisition"] as const,
       items: [
         "Social Media",
         "Landing Pages",
@@ -824,6 +828,7 @@ const SlideDeliverables = () => {
     },
     {
       title: "Brand",
+      auditThemes: [] as const,
       items: [
         "Logo",
         "Color system",
@@ -859,7 +864,26 @@ const SlideDeliverables = () => {
               transition={{ delay: 0.4 + (i * 0.1), duration: 0.8 }}
               className="flex flex-col"
             >
-              <h4 className="font-pragmatica uppercase text-sand tracking-widest text-sm font-bold mb-6 border-b border-sand/20 pb-4">{category.title}</h4>
+              <h4 className="font-pragmatica uppercase text-sand tracking-widest text-sm font-bold mb-4 border-b border-sand/20 pb-4">{category.title}</h4>
+
+              {category.auditThemes.length > 0 && category.auditThemes.map((themeKey) => {
+                const theme = surveyInsights[themeKey];
+                return (
+                  <div key={themeKey} className="mb-6 pb-6 border-b border-sand/10">
+                    <p className="font-sans text-[0.6rem] tracking-[0.15em] uppercase text-sand/40 mb-2">From the audit</p>
+                    <p className="font-sans text-xs text-sand/50 leading-relaxed mb-3">{theme.insight}</p>
+                    <ul className="flex flex-col gap-2">
+                      {theme.whatElse.map((point) => (
+                        <li key={point} className="font-sans text-xs text-sand/60 flex items-start leading-snug italic">
+                          <span className="text-sand/25 mr-2 mt-0.5 text-[8px]">■</span>
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+
               <ul className="flex flex-col gap-3">
                 {category.items.map((item, j) => (
                   <motion.li 
