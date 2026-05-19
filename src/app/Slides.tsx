@@ -446,19 +446,19 @@ const Slide2Base = ({ activeModal }: { activeModal?: string }) => {
     return (
       <SlideWrapper className="justify-center items-center">
         <div className="w-full flex flex-row gap-20 items-center">
-          <div className="w-1/3 flex flex-col text-left shrink-0">
+          <div className="w-2/5 flex flex-col text-left shrink-0">
             <SectionTitle>The Friction</SectionTitle>
             <Headline className="flex flex-col gap-2">
-              <span className="font-pragmatica tracking-[-0.06em] text-7xl uppercase">{activeModal}</span>
+              <span className="font-pragmatica tracking-[-0.06em] text-6xl uppercase leading-[0.95]">{activeModal}</span>
               <span className="font-serif italic text-5xl text-sand/60">Deep Dive.</span>
             </Headline>
           </div>
-          <div className="w-2/3">
+          <div className="w-3/5">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.8 }}
-              className="bg-black/20 border border-sand/10 p-12 rounded-xl"
+              className="bg-black/20 border border-sand/10 p-10 rounded-xl"
             >
               <p className="font-sans text-sand/80 leading-relaxed text-2xl font-light">
                 {modals[activeModal as keyof typeof modals]}
@@ -544,11 +544,11 @@ const Slide8Base = ({ activeModal }: { activeModal?: string }) => {
   if (activeModal && activeInsight) {
     return (
       <SlideWrapper className="justify-center items-center">
-        <div className="w-full flex flex-row gap-16 items-start">
-          <div className="w-1/3 flex flex-col shrink-0">
+        <div className="w-full flex flex-row gap-20 items-start">
+          <div className="w-2/5 flex flex-col shrink-0">
             <SectionTitle>Audit Theme</SectionTitle>
             <Headline className="flex flex-col gap-2 mb-8">
-              <span className="font-pragmatica tracking-[-0.06em] text-6xl uppercase leading-none">{activeModal}</span>
+              <span className="font-pragmatica tracking-[-0.06em] text-5xl uppercase leading-[0.95]">{activeModal}</span>
             </Headline>
             
             <motion.div 
@@ -558,35 +558,35 @@ const Slide8Base = ({ activeModal }: { activeModal?: string }) => {
               className="bg-white/5 p-8 rounded-xl border border-white/5"
             >
               <p className="font-pragmatica uppercase text-sand/50 tracking-[0.2em] text-sm mb-4">The Question</p>
-              <p className="font-serif italic text-2xl text-sand/90 leading-relaxed">{activeInsight.question}</p>
+              <p className="font-serif italic text-xl text-sand/90 leading-relaxed">{activeInsight.question}</p>
             </motion.div>
           </div>
 
-          <div className="w-2/3 flex flex-col gap-10">
+          <div className="w-3/5 flex flex-col gap-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5, duration: 0.8 }}
             >
               <p className="font-pragmatica uppercase text-sand/50 tracking-[0.2em] text-sm mb-4">What We Heard</p>
-              <p className="font-sans text-sand/80 leading-relaxed text-3xl font-light">{activeInsight.insight}</p>
+              <p className="font-sans text-sand/85 leading-relaxed text-2xl font-light">{activeInsight.insight}</p>
             </motion.div>
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6, duration: 0.8 }}
-              className="border-t border-sand/10 pt-8"
+              className="border-t border-sand/10 pt-6"
             >
-              <p className="font-pragmatica uppercase text-sand/50 tracking-[0.2em] text-sm mb-6">What Else?</p>
-              <ul className="grid grid-cols-2 gap-4">
+              <p className="font-pragmatica uppercase text-sand/50 tracking-[0.2em] text-sm mb-5">What Else?</p>
+              <ul className="grid grid-cols-2 gap-3">
                 {activeInsight.whatElse.map((quote, i) => (
                   <motion.li 
                     key={quote}
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.7 + (i * 0.1), duration: 0.5 }}
-                    className="font-sans text-base text-sand/65 flex items-start leading-relaxed bg-black/20 p-5 rounded-lg border border-white/5"
+                    className="font-sans text-base text-sand/70 flex items-start leading-relaxed bg-black/20 p-4 rounded-lg border border-white/5"
                   >
                     <span className="text-sand/30 mr-3 mt-1.5 text-xs">■</span>
                     <span className="italic">"{quote}"</span>
@@ -1543,15 +1543,15 @@ const SlideAlaCarte = () => {
   return (
     <SlideWrapper className="justify-center items-center">
       <div className="w-full flex flex-row gap-20 items-center">
-        <div className="w-1/3 flex flex-col shrink-0">
+        <div className="w-2/5 flex flex-col shrink-0">
           <SectionTitle>Add Ons</SectionTitle>
           <Headline className="flex flex-col gap-2">
-            <span className="font-pragmatica tracking-[-0.06em] text-7xl uppercase">A la carte</span>
-            <span className="font-serif italic text-6xl text-sand/60">Menu.</span>
+            <span className="font-pragmatica tracking-[-0.06em] text-6xl uppercase leading-[0.95]">A la carte</span>
+            <span className="font-serif italic text-5xl text-sand/60">Menu.</span>
           </Headline>
         </div>
         
-        <div className="w-2/3 grid grid-cols-2 gap-16">
+        <div className="w-3/5 grid grid-cols-2 gap-12">
           {/* Social Media Column */}
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
