@@ -1068,6 +1068,8 @@ const SlideMeetTheTeamIntro = () => (
 const SlidePerformanceDetails = () => {
   const [activeModal, setActiveModal] = useState<string | null>(null);
   const [currentCompIndex, setCurrentCompIndex] = useState(0);
+  const [currentGamificationIndex, setCurrentGamificationIndex] = useState(0);
+  
   const compImages = [
     "/comp1.png",
     "/comp2.png",
@@ -1076,6 +1078,14 @@ const SlidePerformanceDetails = () => {
     "/comp5.png",
     "/comp6.png",
     "/comp7.png"
+  ];
+
+  const gamificationImages = [
+    "/gamification-1.png",
+    "/gamification-2.png",
+    "/gamification-3.png",
+    "/gamification-4.png",
+    "/gamification-5.png"
   ];
 
   return (
@@ -1123,26 +1133,55 @@ const SlidePerformanceDetails = () => {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 20 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className={`relative ${activeModal === 'competitions' ? 'w-[95vw] h-[90vh] flex flex-col' : 'aspect-video w-[80vw] max-w-5xl'} bg-[#141109] rounded-xl overflow-hidden shadow-2xl border border-white/10`}
+              className={`relative ${activeModal === 'competitions' || activeModal === 'gamification' ? 'w-[95vw] h-[90vh] flex flex-col' : 'aspect-video w-[80vw] max-w-5xl'} bg-[#141109] rounded-xl overflow-hidden shadow-2xl border border-white/10`}
               onClick={(e) => e.stopPropagation()}
             >
               {activeModal === 'gamification' && (
-                <div className="w-full h-full relative bg-[#141109] flex flex-col md:flex-row">
-                  <div className="md:w-1/2 h-64 md:h-full relative bg-black">
-                    <iframe
-                      className="absolute inset-0 w-full h-full"
-                      src="https://www.youtube.com/embed/z6Nl7VksTes?autoplay=1&modestbranding=1&rel=0&controls=1"
-                      title="Recognition & Gamification Video"
-                      frameBorder="0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      allowFullScreen
+                <div className="w-full h-full relative bg-[#141109] p-8 md:p-12 flex flex-col items-center justify-center">
+                  <h3 className="font-pragmatica text-4xl md:text-5xl text-sand mb-4 uppercase tracking-tight text-center shrink-0">Recognition & Gamification</h3>
+                  <p className="text-sand/60 text-base md:text-lg font-sans leading-relaxed text-center max-w-3xl mb-8 shrink-0">
+                    You turn daily activities into measurable achievements. By gamifying the workflow, you build momentum and reward consistent effort. This transforms mundane tasks into engaging milestones that elevate overall team engagement.
+                  </p>
+                  
+                  <div className="relative flex-1 w-full flex items-center justify-center min-h-0">
+                    <button 
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setCurrentGamificationIndex(prev => (prev - 1 + gamificationImages.length) % gamificationImages.length);
+                      }} 
+                      className="absolute left-0 md:left-4 z-10 p-3 md:p-4 bg-black/50 rounded-full text-sand hover:bg-black/80 transition-colors"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                    </button>
+                    
+                    <img 
+                      src={gamificationImages[currentGamificationIndex]} 
+                      alt={`Gamification ${currentGamificationIndex + 1}`} 
+                      className="max-w-full max-h-full object-contain rounded-lg"
                     />
+                    
+                    <button 
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setCurrentGamificationIndex(prev => (prev + 1) % gamificationImages.length);
+                      }} 
+                      className="absolute right-0 md:right-4 z-10 p-3 md:p-4 bg-black/50 rounded-full text-sand hover:bg-black/80 transition-colors"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                    </button>
                   </div>
-                  <div className="md:w-1/2 p-8 md:p-12 flex flex-col justify-center text-left">
-                    <h3 className="font-pragmatica text-4xl md:text-5xl text-sand mb-6 uppercase tracking-tight">Gamification</h3>
-                    <p className="text-sand/60 text-lg font-sans leading-relaxed">
-                      You turn daily activities into measurable achievements. By gamifying the workflow, you build momentum and reward consistent effort. This transforms mundane tasks into engaging milestones that elevate overall team engagement.
-                    </p>
+                  
+                  <div className="flex gap-3 mt-6 shrink-0">
+                    {gamificationImages.map((_, idx) => (
+                      <button 
+                        key={idx} 
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setCurrentGamificationIndex(idx);
+                        }}
+                        className={`w-2.5 h-2.5 rounded-full transition-colors ${idx === currentGamificationIndex ? 'bg-sand' : 'bg-sand/20'}`}
+                      />
+                    ))}
                   </div>
                 </div>
               )}
