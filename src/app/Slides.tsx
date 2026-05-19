@@ -24,20 +24,22 @@ const SlideWrapper = ({ children, className = "" }: { children: ReactNode; class
     const observer = new ResizeObserver((entries) => {
       for (const entry of entries) {
         const { width, height } = entry.contentRect;
-        // Base design is 1440x810 (16:9)
         const scaleX = width / 1440;
         const scaleY = height / 810;
-        setScale(Math.min(scaleX, scaleY)); // Allow scaling up and down to always fill screen
+        setScale(Math.min(scaleX, scaleY));
       }
     });
     observer.observe(containerRef.current);
     return () => observer.disconnect();
   }, []);
 
+  const hasCustomPadding = /(^|\s)(p-|px-|py-|pl-|pr-|pt-|pb-)/.test(className);
+  const paddingClass = hasCustomPadding ? "" : "px-20 py-16";
+
   return (
     <div ref={containerRef} className="w-full h-full flex items-center justify-center overflow-hidden">
       <div 
-        className={`w-[1440px] h-[810px] flex flex-col justify-center shrink-0 origin-center ${className}`}
+        className={`w-[1440px] h-[810px] flex flex-col justify-center shrink-0 origin-center overflow-hidden ${paddingClass} ${className}`}
         style={{ transform: `scale(${scale})` }}
       >
         {children}
@@ -51,7 +53,7 @@ const SectionTitle = ({ children }: { children: ReactNode }) => (
     initial={{ opacity: 0, y: 10 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ delay: 0.3, duration: 0.8 }}
-    className="text-[0.65rem] tracking-[0.3em] uppercase text-sand/50 font-sans mb-8"
+    className="text-sm tracking-[0.3em] uppercase text-sand/50 font-sans mb-8"
   >
     {children}
   </motion.h3>
@@ -62,7 +64,7 @@ const Headline = ({ children, className = "" }: { children: ReactNode, className
     initial={{ opacity: 0, y: 20 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ delay: 0.4, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-    className={`font-serif text-5xl md:text-7xl lg:text-8xl leading-[1.1] tracking-tight text-balance text-sand font-light ${className}`}
+    className={`font-serif text-7xl lg:text-8xl leading-[1.1] tracking-tight text-balance text-sand font-light ${className}`}
   >
     {children}
   </motion.h1>
@@ -73,7 +75,7 @@ const BodyText = ({ children, className = "" }: { children: ReactNode, className
     initial={{ opacity: 0 }}
     animate={{ opacity: 1 }}
     transition={{ delay: 0.6, duration: 1 }}
-    className={`font-sans text-lg md:text-xl leading-relaxed text-sand/70 font-light max-w-2xl mt-8 ${className}`}
+    className={`font-sans text-xl leading-relaxed text-sand/70 font-light max-w-2xl mt-8 ${className}`}
   >
     {children}
   </motion.p>
@@ -96,9 +98,9 @@ const List = ({ items, className = "" }: { items: string[], className?: string }
           hidden: { opacity: 0, x: -10 },
           visible: { opacity: 1, x: 0, transition: { duration: 0.6 } }
         }}
-        className="flex items-start text-sand/80 text-sm tracking-wide border-t border-sand/10 pt-4 uppercase"
+        className="flex items-start text-sand/80 text-base tracking-wide border-t border-sand/10 pt-4 uppercase"
       >
-        <span className="text-sand/30 mr-4 tabular-nums text-xs font-medium">0{i + 1}</span>
+        <span className="text-sand/30 mr-4 tabular-nums text-sm font-medium">0{i + 1}</span>
         {item}
       </motion.li>
     ))}
@@ -115,7 +117,7 @@ const StatGroup = ({ stats }: { stats: { label: string; value: string }[] }) => 
     {stats.map((stat, i) => (
       <div key={i} className="flex flex-col">
         <span className="font-serif text-5xl md:text-6xl text-sand font-light tracking-tighter">{stat.value}</span>
-        <span className="font-sans text-[0.65rem] tracking-[0.2em] uppercase text-sand/50 mt-2">{stat.label}</span>
+        <span className="font-sans text-xs tracking-[0.2em] uppercase text-sand/50 mt-2">{stat.label}</span>
       </div>
     ))}
   </motion.div>
@@ -324,44 +326,44 @@ const SlideProvenValue = () => {
 
   return (
     <SlideWrapper className="justify-center items-center">
-      <div className="max-w-[1400px] w-full px-8 md:px-12 flex flex-col lg:flex-row gap-8 lg:gap-16 items-center">
-        <div className="lg:w-2/5 flex flex-col text-left shrink-0">
+      <div className="w-full flex flex-row gap-16 items-center">
+        <div className="w-2/5 flex flex-col text-left shrink-0">
           <SectionTitle>Proven Traction</SectionTitle>
           <Headline className="flex flex-col gap-2">
-            <span className="font-pragmatica tracking-[-0.06em] uppercase text-4xl md:text-6xl">Already Delivering</span>
+            <span className="font-pragmatica tracking-[-0.06em] uppercase text-6xl">Already Delivering</span>
           </Headline>
-          <BodyText className="mt-6 text-sand/50 text-sm md:text-base text-left max-w-md">
+          <BodyText className="mt-6 text-sand/60 text-left max-w-md">
             We aren't just talking about theory. We have already built a salesforce of reps that is actively delivering results, proving that this culture of execution works in the real world.
           </BodyText>
         </div>
 
-        <div className="lg:w-3/5 w-full flex justify-center lg:justify-end">
+        <div className="w-3/5 flex justify-end">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.8 }}
-            className="w-full max-w-3xl border border-sand/10 bg-black/20"
+            className="w-full border border-sand/10 bg-black/20"
           >
-        <div className="px-4 md:px-6 py-3 border-b border-sand/10">
-          <h4 className="font-pragmatica uppercase text-sand tracking-[0.2em] text-[10px] md:text-xs text-center">
-            Current Performance Snapshot
-          </h4>
-        </div>
-        <div className="divide-y divide-sand/10">
-          {performanceSnapshot.map((row, i) => (
-            <motion.div
-              key={row.label}
-              initial={{ opacity: 0, x: -10 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.7 + i * 0.08, duration: 0.5 }}
-              className="grid grid-cols-2 gap-4 px-4 md:px-6 py-3 md:py-4 items-center"
-            >
-              <span className="font-sans text-xs md:text-sm text-sand/60 text-left">{row.label}</span>
-              <span className="font-serif text-base md:text-lg text-sand text-right tabular-nums">{row.value}</span>
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
+            <div className="px-8 py-5 border-b border-sand/10">
+              <h4 className="font-pragmatica uppercase text-sand tracking-[0.2em] text-sm text-center">
+                Current Performance Snapshot
+              </h4>
+            </div>
+            <div className="divide-y divide-sand/10">
+              {performanceSnapshot.map((row, i) => (
+                <motion.div
+                  key={row.label}
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.7 + i * 0.08, duration: 0.5 }}
+                  className="grid grid-cols-2 gap-4 px-8 py-5 items-center"
+                >
+                  <span className="font-sans text-lg text-sand/65 text-left">{row.label}</span>
+                  <span className="font-serif text-2xl text-sand text-right tabular-nums">{row.value}</span>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
         </div>
       </div>
     </SlideWrapper>
@@ -383,46 +385,46 @@ const SlideConservativeScale = () => {
 
   return (
     <SlideWrapper className="justify-center items-center">
-      <div className="max-w-[1400px] w-full px-8 md:px-12 flex flex-col lg:flex-row gap-8 lg:gap-16 items-center">
-        <div className="lg:w-2/5 flex flex-col text-left shrink-0">
+      <div className="w-full flex flex-row gap-16 items-center">
+        <div className="w-2/5 flex flex-col text-left shrink-0">
           <SectionTitle>Scale Model</SectionTitle>
           <Headline className="flex flex-col gap-2">
-            <span className="font-pragmatica tracking-[-0.06em] uppercase text-4xl md:text-6xl">Conservative</span>
-            <span className="font-serif italic text-3xl md:text-5xl text-sand/60">Scale Model.</span>
+            <span className="font-pragmatica tracking-[-0.06em] uppercase text-6xl">Conservative</span>
+            <span className="font-serif italic text-5xl text-sand/60">Scale Model.</span>
           </Headline>
-          <BodyText className="mt-6 text-sand/50 text-sm md:text-base text-left max-w-md">
+          <BodyText className="mt-6 text-sand/60 text-left max-w-md">
             These projections intentionally assume operational dilution as organizational scale increases.
           </BodyText>
         </div>
 
-        <div className="lg:w-3/5 w-full flex justify-center lg:justify-end">
+        <div className="w-3/5 flex justify-end">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.8 }}
-            className="w-full max-w-4xl border border-sand/10 bg-black/20"
+            className="w-full border border-sand/10 bg-black/20"
           >
-        <div className="grid grid-cols-3 gap-4 px-4 md:px-6 py-4 border-b border-sand/10">
-          <span className="font-pragmatica uppercase text-sand/70 tracking-[0.15em] text-[0.6rem] md:text-xs text-center">Rep Count</span>
-          <span className="font-pragmatica uppercase text-sand/70 tracking-[0.15em] text-[0.6rem] md:text-xs text-center">Installs / Month</span>
-          <span className="font-pragmatica uppercase text-sand/70 tracking-[0.15em] text-[0.6rem] md:text-xs text-center">Annual Net Margin</span>
-        </div>
-        <div className="divide-y divide-sand/10">
-          {scaleRows.map((row, i) => (
-            <motion.div
-              key={row.reps}
-              initial={{ opacity: 0, x: -10 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.65 + i * 0.05, duration: 0.5 }}
-              className="grid grid-cols-3 gap-4 px-4 md:px-6 py-3 md:py-4 items-center"
-            >
-              <span className="font-sans text-sm md:text-base text-sand/60 text-center tabular-nums">{row.reps}</span>
-              <span className="font-sans text-sm md:text-base text-sand/60 text-center tabular-nums">{row.installs}</span>
-              <span className="font-serif text-base md:text-lg text-sand text-center tabular-nums">{row.margin}</span>
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
+            <div className="grid grid-cols-3 gap-4 px-8 py-4 border-b border-sand/10">
+              <span className="font-pragmatica uppercase text-sand/70 tracking-[0.15em] text-xs text-center">Rep Count</span>
+              <span className="font-pragmatica uppercase text-sand/70 tracking-[0.15em] text-xs text-center">Installs / Month</span>
+              <span className="font-pragmatica uppercase text-sand/70 tracking-[0.15em] text-xs text-center">Annual Net Margin</span>
+            </div>
+            <div className="divide-y divide-sand/10">
+              {scaleRows.map((row, i) => (
+                <motion.div
+                  key={row.reps}
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.65 + i * 0.05, duration: 0.5 }}
+                  className="grid grid-cols-3 gap-4 px-8 py-3 items-center"
+                >
+                  <span className="font-sans text-base text-sand/65 text-center tabular-nums">{row.reps}</span>
+                  <span className="font-sans text-base text-sand/65 text-center tabular-nums">{row.installs}</span>
+                  <span className="font-serif text-lg text-sand text-center tabular-nums">{row.margin}</span>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
         </div>
       </div>
     </SlideWrapper>
@@ -443,22 +445,22 @@ const Slide2Base = ({ activeModal }: { activeModal?: string }) => {
   if (activeModal) {
     return (
       <SlideWrapper className="justify-center items-center">
-        <div className="max-w-[1400px] w-full px-8 md:px-16 flex flex-col lg:flex-row gap-12 lg:gap-24 items-center">
-          <div className="lg:w-1/3 flex flex-col text-left shrink-0">
+        <div className="w-full flex flex-row gap-20 items-center">
+          <div className="w-1/3 flex flex-col text-left shrink-0">
             <SectionTitle>The Friction</SectionTitle>
             <Headline className="flex flex-col gap-2">
-              <span className="font-pragmatica tracking-[-0.06em] text-5xl md:text-7xl uppercase">{activeModal}</span>
-              <span className="font-serif italic text-4xl md:text-5xl text-sand/60">Deep Dive.</span>
+              <span className="font-pragmatica tracking-[-0.06em] text-7xl uppercase">{activeModal}</span>
+              <span className="font-serif italic text-5xl text-sand/60">Deep Dive.</span>
             </Headline>
           </div>
-          <div className="lg:w-2/3 w-full">
+          <div className="w-2/3">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.8 }}
-              className="bg-black/20 border border-sand/10 p-8 md:p-12 rounded-xl"
+              className="bg-black/20 border border-sand/10 p-12 rounded-xl"
             >
-              <p className="font-sans text-sand/80 leading-relaxed text-xl md:text-2xl font-light">
+              <p className="font-sans text-sand/80 leading-relaxed text-2xl font-light">
                 {modals[activeModal as keyof typeof modals]}
               </p>
             </motion.div>
@@ -474,26 +476,26 @@ const Slide2Base = ({ activeModal }: { activeModal?: string }) => {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3, duration: 0.8 }}
-        className="text-[0.65rem] tracking-[0.3em] uppercase text-sand/50 font-sans mb-8"
+        className="text-sm tracking-[0.3em] uppercase text-sand/50 font-sans mb-8"
       >
         The Friction
       </motion.h3>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center h-full">
+      <div className="grid grid-cols-2 gap-16 items-center">
         <div>
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className={`font-serif text-5xl md:text-7xl lg:text-8xl leading-[1.1] tracking-tight text-balance text-sand font-light text-4xl md:text-6xl flex flex-col gap-2`}
+            className="font-serif leading-[1.1] tracking-tight text-balance text-sand font-light flex flex-col gap-2"
           >
-            <span className="font-pragmatica tracking-[-0.06em] text-6xl md:text-8xl">TOP TIER</span>
-            <span className="font-serif">Care of RU/NED</span>
+            <span className="font-pragmatica tracking-[-0.06em] text-8xl">TOP TIER</span>
+            <span className="font-serif text-6xl">Care of RU/NED</span>
           </motion.h1>
           <motion.p 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.6, duration: 1 }}
-            className={`font-sans text-lg md:text-xl leading-relaxed text-sand/70 font-light max-w-2xl mt-8`}
+            className="font-sans text-xl leading-relaxed text-sand/70 font-light max-w-2xl mt-8"
           >
             There is already something real here. But you've outgrown your brand.
           </motion.p>
@@ -506,7 +508,7 @@ const Slide2Base = ({ activeModal }: { activeModal?: string }) => {
               visible: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.7 } },
               hidden: { opacity: 0 }
             }}
-            className={`grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6 mt-12 max-w-4xl font-sans mt-0`}
+            className="grid grid-cols-2 gap-x-12 gap-y-6 font-sans"
           >
             {Object.keys(modals).map((item, i) => (
               <motion.li 
@@ -515,9 +517,9 @@ const Slide2Base = ({ activeModal }: { activeModal?: string }) => {
                   hidden: { opacity: 0, x: -10 },
                   visible: { opacity: 1, x: 0, transition: { duration: 0.6 } }
                 }}
-                className={`flex items-start text-sm tracking-wide border-t border-sand/10 pt-4 uppercase text-sand/50`}
+                className="flex items-start text-base tracking-wide border-t border-sand/10 pt-4 uppercase text-sand/60"
               >
-                <span className="text-sand/30 mr-4 tabular-nums text-xs font-medium">0{i + 1}</span>
+                <span className="text-sand/30 mr-4 tabular-nums text-sm font-medium">0{i + 1}</span>
                 {item}
               </motion.li>
             ))}
@@ -542,32 +544,32 @@ const Slide8Base = ({ activeModal }: { activeModal?: string }) => {
   if (activeModal && activeInsight) {
     return (
       <SlideWrapper className="justify-center items-center">
-        <div className="max-w-[1600px] w-full px-8 md:px-16 flex flex-col lg:flex-row gap-12 lg:gap-24 items-start">
-          <div className="lg:w-1/3 flex flex-col shrink-0">
+        <div className="w-full flex flex-row gap-16 items-start">
+          <div className="w-1/3 flex flex-col shrink-0">
             <SectionTitle>Audit Theme</SectionTitle>
             <Headline className="flex flex-col gap-2 mb-8">
-              <span className="font-pragmatica tracking-[-0.06em] text-4xl md:text-6xl uppercase leading-none">{activeModal}</span>
+              <span className="font-pragmatica tracking-[-0.06em] text-6xl uppercase leading-none">{activeModal}</span>
             </Headline>
             
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.8 }}
-              className="bg-white/5 p-6 md:p-8 rounded-xl border border-white/5"
+              className="bg-white/5 p-8 rounded-xl border border-white/5"
             >
-              <p className="font-pragmatica uppercase text-sand/50 tracking-[0.2em] text-xs mb-4">The Question</p>
-              <p className="font-serif italic text-xl md:text-2xl text-sand/90 leading-relaxed">{activeInsight.question}</p>
+              <p className="font-pragmatica uppercase text-sand/50 tracking-[0.2em] text-sm mb-4">The Question</p>
+              <p className="font-serif italic text-2xl text-sand/90 leading-relaxed">{activeInsight.question}</p>
             </motion.div>
           </div>
 
-          <div className="lg:w-2/3 w-full flex flex-col gap-12">
+          <div className="w-2/3 flex flex-col gap-10">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5, duration: 0.8 }}
             >
-              <p className="font-pragmatica uppercase text-sand/50 tracking-[0.2em] text-xs mb-4">What We Heard</p>
-              <p className="font-sans text-sand/80 leading-relaxed text-xl md:text-3xl font-light">{activeInsight.insight}</p>
+              <p className="font-pragmatica uppercase text-sand/50 tracking-[0.2em] text-sm mb-4">What We Heard</p>
+              <p className="font-sans text-sand/80 leading-relaxed text-3xl font-light">{activeInsight.insight}</p>
             </motion.div>
 
             <motion.div
@@ -576,17 +578,17 @@ const Slide8Base = ({ activeModal }: { activeModal?: string }) => {
               transition={{ delay: 0.6, duration: 0.8 }}
               className="border-t border-sand/10 pt-8"
             >
-              <p className="font-pragmatica uppercase text-sand/50 tracking-[0.2em] text-xs mb-6">What Else?</p>
-              <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <p className="font-pragmatica uppercase text-sand/50 tracking-[0.2em] text-sm mb-6">What Else?</p>
+              <ul className="grid grid-cols-2 gap-4">
                 {activeInsight.whatElse.map((quote, i) => (
                   <motion.li 
                     key={quote}
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.7 + (i * 0.1), duration: 0.5 }}
-                    className="font-sans text-sm md:text-base text-sand/60 flex items-start leading-relaxed bg-black/20 p-5 rounded-lg border border-white/5"
+                    className="font-sans text-base text-sand/65 flex items-start leading-relaxed bg-black/20 p-5 rounded-lg border border-white/5"
                   >
-                    <span className="text-sand/30 mr-3 mt-1.5 text-[10px]">■</span>
+                    <span className="text-sand/30 mr-3 mt-1.5 text-xs">■</span>
                     <span className="italic">"{quote}"</span>
                   </motion.li>
                 ))}
@@ -604,26 +606,26 @@ const Slide8Base = ({ activeModal }: { activeModal?: string }) => {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3, duration: 0.8 }}
-        className="text-[0.65rem] tracking-[0.3em] uppercase text-sand/50 font-sans mb-8"
+        className="text-sm tracking-[0.3em] uppercase text-sand/50 font-sans mb-8"
       >
         The Problem
       </motion.h3>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center h-full">
+      <div className="grid grid-cols-2 gap-16 items-center">
         <div>
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className={`font-serif text-5xl md:text-7xl lg:text-8xl leading-[1.1] tracking-tight text-balance text-sand font-light flex flex-col gap-2`}
+            className="font-serif leading-[1.1] tracking-tight text-balance text-sand font-light flex flex-col gap-2"
           >
-            <span className="font-pragmatica tracking-[-0.06em] text-5xl md:text-7xl uppercase">Internal Audit</span>
-            <span className="font-serif italic text-4xl md:text-6xl text-sand/60">Survey Insights.</span>
+            <span className="font-pragmatica tracking-[-0.06em] text-7xl uppercase">Internal Audit</span>
+            <span className="font-serif italic text-6xl text-sand/60">Survey Insights.</span>
           </motion.h1>
           <motion.p 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.6, duration: 1 }}
-            className={`font-sans text-lg md:text-xl leading-relaxed text-sand/70 font-light max-w-2xl mt-8`}
+            className="font-sans text-xl leading-relaxed text-sand/70 font-light max-w-2xl mt-8"
           >
             The data highlights a few clear opportunities in communication, marketing, and systems—worth addressing before you grow.
           </motion.p>
@@ -636,7 +638,7 @@ const Slide8Base = ({ activeModal }: { activeModal?: string }) => {
               visible: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.7 } },
               hidden: { opacity: 0 }
             }}
-            className={`grid grid-cols-1 gap-y-6 mt-12 max-w-4xl font-sans mt-0`}
+            className="grid grid-cols-1 gap-y-5 font-sans"
           >
             {Object.keys(surveyInsights).map((item, i) => (
               <motion.li 
@@ -645,9 +647,9 @@ const Slide8Base = ({ activeModal }: { activeModal?: string }) => {
                   hidden: { opacity: 0, x: -10 },
                   visible: { opacity: 1, x: 0, transition: { duration: 0.6 } }
                 }}
-                className={`flex items-start text-sm tracking-wide border-t border-sand/10 pt-4 uppercase text-sand/50`}
+                className="flex items-start text-base tracking-wide border-t border-sand/10 pt-4 uppercase text-sand/60"
               >
-                <span className="text-sand/30 mr-4 tabular-nums text-xs font-medium">0{i + 1}</span>
+                <span className="text-sand/30 mr-4 tabular-nums text-sm font-medium">0{i + 1}</span>
                 {item}
               </motion.li>
             ))}
@@ -680,29 +682,29 @@ const SlideTechCover = () => (
 
 const SlideTechOverhaul = () => (
   <SlideWrapper>
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center h-full">
-      <div className="lg:col-span-4 z-10">
+    <div className="grid grid-cols-12 gap-8 items-center">
+      <div className="col-span-5 z-10">
         <SectionTitle>Tech Overhaul</SectionTitle>
         <motion.h1 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className={`font-serif text-5xl md:text-6xl leading-[1.1] tracking-tight text-balance text-sand font-light flex flex-col gap-2`}
+          className="font-serif leading-[1.1] tracking-tight text-balance text-sand font-light flex flex-col gap-2"
         >
-          <span className="font-pragmatica tracking-[-0.06em] text-4xl md:text-5xl uppercase">Your Custom OS &</span>
-          <span className="font-serif italic text-3xl md:text-4xl text-sand/60">Backend Infrastructure.</span>
+          <span className="font-pragmatica tracking-[-0.06em] text-6xl uppercase">Your Custom OS &</span>
+          <span className="font-serif italic text-5xl text-sand/60">Backend Infrastructure.</span>
         </motion.h1>
         <motion.p 
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.6, duration: 1 }}
-          className={`font-sans text-lg leading-relaxed text-sand/70 font-light max-w-lg mt-8`}
+          className="font-sans text-xl leading-relaxed text-sand/70 font-light max-w-lg mt-8"
         >
           Simple tracking and gamification. You will launch a custom mobile app that turns daily work into an engaging, rewarding experience for your teams.
         </motion.p>
-        <List items={["Field Execution", "Training", "Recruiting", "Communication", "Culture", "Performance Visibility"]} className="mt-12 grid grid-cols-2 gap-x-4" />
+        <List items={["Field Execution", "Training", "Recruiting", "Communication", "Culture", "Performance Visibility"]} className="!mt-10 !max-w-md" />
       </div>
-      <div className="lg:col-span-8 flex justify-center items-center relative h-full min-h-[600px]">
+      <div className="col-span-7 flex justify-center items-center relative h-full min-h-[600px]">
         {/* Left iPhone - Straight */}
         <motion.div 
           initial={{ opacity: 0, x: -50 }}
@@ -836,17 +838,17 @@ const SlidePlaybookGrid = () => {
   }, [activeItem, playbookPages.length]);
 
   return (
-    <SlideWrapper className="justify-center items-center h-full pt-16">
-      <div className="max-w-[1700px] w-full px-8 md:px-16 relative h-full flex flex-col">
+    <SlideWrapper className="justify-center items-center">
+      <div className="w-full h-full flex flex-col">
         <SectionTitle>The Playbook</SectionTitle>
         <Headline className="mb-8">
-          <span className="font-pragmatica tracking-[-0.06em] text-4xl md:text-5xl uppercase">Operational</span>
+          <span className="font-pragmatica tracking-[-0.06em] text-6xl uppercase">Operational</span>
           <br />
-          <span className="font-serif italic text-3xl md:text-4xl text-sand/60">Blueprint.</span>
+          <span className="font-serif italic text-5xl text-sand/60">Blueprint.</span>
         </Headline>
         
-        <div className="w-full flex-1 flex flex-col justify-center pb-8">
-          <div className="grid grid-cols-4 md:grid-cols-[repeat(18,minmax(0,1fr))] gap-3 md:gap-4 lg:gap-5">
+        <div className="w-full flex-1 flex flex-col justify-center">
+          <div className="grid grid-cols-[repeat(18,minmax(0,1fr))] gap-5">
             {playbookPages.map((page, i) => (
               <motion.div
                 key={i}
@@ -854,7 +856,7 @@ const SlidePlaybookGrid = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.05 * i, duration: 0.6 }}
                 onClick={() => setActiveItem(i)}
-                className={`relative cursor-pointer group aspect-[1080/1920] w-full bg-[#141109] rounded-lg md:rounded-xl overflow-hidden shadow-2xl border border-sand/10 hover:border-sand/50 transition-all hover:-translate-y-2 hover:shadow-sand/10 md:col-span-2 ${i === 9 ? 'md:col-start-3' : ''}`}
+                className={`relative cursor-pointer group aspect-[1080/1920] w-full bg-[#141109] rounded-xl overflow-hidden shadow-2xl border border-sand/10 hover:border-sand/50 transition-all hover:-translate-y-2 hover:shadow-sand/10 col-span-2 ${i === 9 ? 'col-start-3' : ''}`}
               >
                 <img src={page} alt={`Playbook ${i + 1}`} className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-black/40 group-hover:bg-black/0 transition-colors pointer-events-none" />
@@ -952,16 +954,16 @@ const Slide9 = () => (
 const SlideDeliverables = () => {
   return (
     <SlideWrapper className="justify-center items-center">
-      <div className="max-w-[1700px] w-full px-6 md:px-12 flex flex-col gap-10 md:gap-16">
+      <div className="w-full flex flex-col gap-10">
         <div className="flex flex-col shrink-0">
           <SectionTitle>Deliverables</SectionTitle>
           <Headline className="flex flex-col gap-1">
-            <span className="font-pragmatica tracking-[-0.06em] text-4xl md:text-6xl lg:text-7xl uppercase">The Complete</span>
-            <span className="font-serif italic text-3xl md:text-5xl lg:text-6xl text-sand/60">Ecosystem.</span>
+            <span className="font-pragmatica tracking-[-0.06em] text-6xl uppercase">The Complete</span>
+            <span className="font-serif italic text-5xl text-sand/60">Ecosystem.</span>
           </Headline>
         </div>
         
-        <div className="w-full grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 lg:gap-8">
+        <div className="w-full grid grid-cols-5 gap-8">
           {deliverableCategories.map((category, i) => (
             <motion.div 
               key={i}
@@ -970,18 +972,18 @@ const SlideDeliverables = () => {
               transition={{ delay: 0.4 + (i * 0.1), duration: 0.8 }}
               className="flex flex-col"
             >
-              <h4 className="font-pragmatica uppercase text-sand tracking-widest text-xs font-bold mb-3 border-b border-sand/20 pb-3">{category.title}</h4>
+              <h4 className="font-pragmatica uppercase text-sand tracking-widest text-sm font-bold mb-4 border-b border-sand/20 pb-3">{category.title}</h4>
 
-              <ul className="flex flex-col gap-2">
+              <ul className="flex flex-col gap-2.5">
                 {category.items.map((item, j) => (
                   <motion.li 
                     key={j}
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.6 + (i * 0.1) + (j * 0.05), duration: 0.5 }}
-                    className="font-sans text-xs text-sand/70 flex items-start leading-tight"
+                    className="font-sans text-sm text-sand/70 flex items-start leading-snug"
                   >
-                    <span className="text-sand/30 mr-1.5 mt-1 text-[8px]">■</span>
+                    <span className="text-sand/30 mr-2 mt-1.5 text-[10px] shrink-0">■</span>
                     {item}
                   </motion.li>
                 ))}
@@ -996,12 +998,14 @@ const SlideDeliverables = () => {
 
 const Slide10 = () => (
   <SlideWrapper className="overflow-hidden min-h-0">
-    <div className="w-full min-h-0 overflow-hidden [&_h3]:mb-4">
-      <SectionTitle>Investment</SectionTitle>
-      <Headline className="mb-5 md:mb-6 flex flex-col gap-1 shrink-0">
-        <span className="font-pragmatica tracking-[-0.06em] text-4xl md:text-5xl lg:text-6xl uppercase">Implementation</span>
-        <span className="font-serif italic text-3xl md:text-4xl lg:text-5xl text-sand/60">Phases.</span>
-      </Headline>
+    <div className="w-full min-h-0 overflow-hidden flex flex-col gap-8">
+      <div className="flex flex-col">
+        <SectionTitle>Investment</SectionTitle>
+        <Headline className="flex flex-col gap-1 shrink-0">
+          <span className="font-pragmatica tracking-[-0.06em] text-6xl uppercase">Implementation</span>
+          <span className="font-serif italic text-5xl text-sand/60">Phases.</span>
+        </Headline>
+      </div>
 
       <div className="grid grid-cols-5 w-full border border-sand/15 rounded-lg overflow-hidden">
         {implementationPhases.map((step, i) => (
@@ -1010,30 +1014,30 @@ const Slide10 = () => (
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.45 + i * 0.08, duration: 0.7 }}
-            className={`flex flex-col min-w-0 px-2.5 py-3 md:px-3 md:py-3.5 lg:px-4 lg:py-4 ${i > 0 ? "border-l border-sand/15" : ""}`}
+            className={`flex flex-col min-w-0 px-4 py-5 ${i > 0 ? "border-l border-sand/15" : ""}`}
           >
-            <div className="mb-2 shrink-0 border-b border-sand/10 pb-2">
-              <span className="font-sans text-[9px] md:text-[10px] tracking-[0.15em] uppercase text-sand/45 block mb-0.5">
+            <div className="mb-3 shrink-0 border-b border-sand/10 pb-3">
+              <span className="font-sans text-xs tracking-[0.15em] uppercase text-sand/45 block mb-1">
                 {step.phase}
               </span>
-              <div className="flex items-baseline justify-between gap-1.5">
-                <h4 className="font-sans text-[11px] md:text-xs lg:text-sm text-sand font-medium leading-tight">
+              <div className="flex items-baseline justify-between gap-2">
+                <h4 className="font-sans text-base text-sand font-medium leading-tight">
                   {step.title}
                 </h4>
-                <span className="font-serif text-sm md:text-base lg:text-xl text-sand font-light shrink-0">
+                <span className="font-serif text-xl text-sand font-light shrink-0">
                   {step.payment}
                 </span>
               </div>
             </div>
             <ul
-              className={`grid gap-x-2 gap-y-0.5 ${
+              className={`grid gap-x-3 gap-y-1.5 ${
                 step.items.length > 6 ? "grid-cols-2" : "grid-cols-1"
               }`}
             >
               {step.items.map((item) => (
                 <li
                   key={item}
-                  className="font-sans text-[9px] md:text-[10px] lg:text-[11px] text-sand/55 leading-[1.25] flex items-start gap-1"
+                  className="font-sans text-sm text-sand/65 leading-snug flex items-start gap-1.5"
                 >
                   <span className="text-sand/20 shrink-0">·</span>
                   <span>{item}</span>
@@ -1118,14 +1122,14 @@ const SlideTraining = () => {
   const [activeModal, setActiveModal] = useState<string | null>(null);
 
   return (
-    <SlideWrapper className="pl-12 md:pl-24 lg:pl-32 justify-center bg-black/10">
+    <SlideWrapper className="px-24 py-16 justify-center bg-black/10">
       <SectionTitle>Framework / Alignment</SectionTitle>
-      <Headline className="mb-12 max-w-5xl">
-        <span className="block font-pragmatica uppercase tracking-[-0.04em] text-6xl md:text-7xl lg:text-8xl">Uncompromising</span>
+      <Headline className="mb-10 max-w-5xl">
+        <span className="block font-pragmatica uppercase tracking-[-0.04em] text-7xl lg:text-8xl">Uncompromising</span>
         <span className="block font-serif italic text-sand/60 mt-2">Standards.</span>
       </Headline>
       
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-16 max-w-6xl mt-16 border-t border-sand/20 pt-12">
+      <div className="grid grid-cols-3 gap-12 border-t border-sand/20 pt-10">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -1133,9 +1137,9 @@ const SlideTraining = () => {
           className="flex flex-col gap-4 cursor-pointer group"
           onClick={() => setActiveModal('training')}
         >
-          <div className="text-sand/30 font-pragmatica text-xs mb-2 transition-colors group-hover:text-sand/80">01 / VIEW</div>
-          <h4 className="font-pragmatica uppercase text-sand tracking-widest text-sm font-bold group-hover:text-white transition-colors">Training</h4>
-          <p className="font-sans text-sm leading-relaxed text-sand/60 max-w-[16rem] group-hover:text-sand/90 transition-colors">
+          <div className="text-sand/30 font-pragmatica text-sm mb-1 tracking-widest transition-colors group-hover:text-sand/80">01 / VIEW</div>
+          <h4 className="font-pragmatica uppercase text-sand tracking-widest text-xl font-bold group-hover:text-white transition-colors">Training</h4>
+          <p className="font-sans text-base leading-relaxed text-sand/65 group-hover:text-sand/90 transition-colors">
             Complete alignment across the field. In high-volume sales organizations, consistency is not optional. You will build structured training systems that standardize communication, reinforce expectations, and create repeatable performance across every market and team.
           </p>
         </motion.div>
@@ -1147,9 +1151,9 @@ const SlideTraining = () => {
           className="flex flex-col gap-4 cursor-pointer group"
           onClick={() => setActiveModal('compliance')}
         >
-          <div className="text-sand/30 font-pragmatica text-xs mb-2 transition-colors group-hover:text-sand/80">02 / VIEW</div>
-          <h4 className="font-pragmatica uppercase text-sand tracking-widest text-sm font-bold group-hover:text-white transition-colors">Compliance</h4>
-          <p className="font-sans text-sm leading-relaxed text-sand/60 max-w-[16rem] group-hover:text-sand/90 transition-colors">
+          <div className="text-sand/30 font-pragmatica text-sm mb-1 tracking-widest transition-colors group-hover:text-sand/80">02 / VIEW</div>
+          <h4 className="font-pragmatica uppercase text-sand tracking-widest text-xl font-bold group-hover:text-white transition-colors">Compliance</h4>
+          <p className="font-sans text-base leading-relaxed text-sand/65 group-hover:text-sand/90 transition-colors">
             Operational discipline at scale. As organizations grow, legal exposure grows with them. Clear processes, documented systems, and controlled communication reduce risk, strengthen accountability, and create infrastructure designed to support long-term scalability.
           </p>
         </motion.div>
@@ -1161,9 +1165,9 @@ const SlideTraining = () => {
           className="flex flex-col gap-4 cursor-pointer group"
           onClick={() => setActiveModal('ethics')}
         >
-          <div className="text-sand/30 font-pragmatica text-xs mb-2 transition-colors group-hover:text-sand/80">03 / VIEW</div>
-          <h4 className="font-pragmatica uppercase text-sand tracking-widest text-sm font-bold group-hover:text-white transition-colors">Ethics</h4>
-          <p className="font-sans text-sm leading-relaxed text-sand/60 max-w-[16rem] group-hover:text-sand/90 transition-colors">
+          <div className="text-sand/30 font-pragmatica text-sm mb-1 tracking-widest transition-colors group-hover:text-sand/80">03 / VIEW</div>
+          <h4 className="font-pragmatica uppercase text-sand tracking-widest text-xl font-bold group-hover:text-white transition-colors">Ethics</h4>
+          <p className="font-sans text-base leading-relaxed text-sand/65 group-hover:text-sand/90 transition-colors">
             Trust is infrastructure. Sustainable growth depends on operating with transparency, accountability, and consistency across every customer interaction. Strong ethical standards protect the brand, strengthen retention, and create the credibility required to scale responsibly.
           </p>
         </motion.div>
@@ -1247,19 +1251,19 @@ const SlideTraining = () => {
 
 const SlideTeam = () => (
   <SlideWrapper>
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center h-full">
-      <div className="lg:col-span-5">
+    <div className="grid grid-cols-12 gap-16 items-center">
+      <div className="col-span-6">
         <SectionTitle>The Architects</SectionTitle>
         <Headline className="flex flex-col">
-          <span className="font-pragmatica tracking-[-0.06em] text-5xl md:text-7xl uppercase leading-[0.9]">A Culture of</span>
-          <span className="font-serif italic text-4xl md:text-6xl text-sand/60 leading-[0.9] -mt-1 md:-mt-2">Execution.</span>
+          <span className="font-pragmatica tracking-[-0.06em] text-7xl uppercase leading-[0.9]">A Culture of</span>
+          <span className="font-serif italic text-6xl text-sand/60 leading-[0.9] -mt-2">Execution.</span>
         </Headline>
-        <BodyText className="max-w-md !mt-6">
+        <BodyText className="max-w-lg !mt-6">
           From performance and execution to operations and creative, every layer is designed to create clarity, momentum, and belief across the organization—turning companies into places top talent recognizes, trusts, and wants to be part of.
         </BodyText>
       </div>
-      <div className="lg:col-span-7 flex flex-col justify-center">
-        <div className="grid grid-cols-2 gap-3 md:gap-4 max-w-[24rem] lg:max-w-[26rem] mx-auto w-full">
+      <div className="col-span-6 flex flex-col justify-center">
+        <div className="grid grid-cols-2 gap-5 max-w-[32rem] mx-auto w-full">
           <div className="flex flex-col gap-3 md:gap-4">
             {/* Tyler */}
             <motion.div 
@@ -1273,8 +1277,8 @@ const SlideTeam = () => (
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </div>
               <div>
-                <h4 className="font-pragmatica uppercase text-sand tracking-wide text-base md:text-lg font-bold">Tyler</h4>
-                <p className="font-serif italic text-sm md:text-base text-sand/50 mt-0.5">Performance</p>
+                <h4 className="font-pragmatica uppercase text-sand tracking-wide text-xl font-bold">Tyler</h4>
+                <p className="font-serif italic text-base text-sand/55 mt-1">Performance</p>
               </div>
             </motion.div>
 
@@ -1290,8 +1294,8 @@ const SlideTeam = () => (
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </div>
               <div>
-                <h4 className="font-pragmatica uppercase text-sand tracking-wide text-base md:text-lg font-bold">Libby</h4>
-                <p className="font-serif italic text-sm md:text-base text-sand/50 mt-0.5">Operations</p>
+                <h4 className="font-pragmatica uppercase text-sand tracking-wide text-xl font-bold">Libby</h4>
+                <p className="font-serif italic text-base text-sand/55 mt-1">Operations</p>
               </div>
             </motion.div>
           </div>
@@ -1309,8 +1313,8 @@ const SlideTeam = () => (
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </div>
               <div>
-                <h4 className="font-pragmatica uppercase text-sand tracking-wide text-base md:text-lg font-bold">Mitch</h4>
-                <p className="font-serif italic text-sm md:text-base text-sand/50 mt-0.5">Execution</p>
+                <h4 className="font-pragmatica uppercase text-sand tracking-wide text-xl font-bold">Mitch</h4>
+                <p className="font-serif italic text-base text-sand/55 mt-1">Execution</p>
               </div>
             </motion.div>
 
@@ -1326,8 +1330,8 @@ const SlideTeam = () => (
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </div>
               <div>
-                <h4 className="font-pragmatica uppercase text-sand tracking-wide text-base md:text-lg font-bold">Cade</h4>
-                <p className="font-serif italic text-sm md:text-base text-sand/50 mt-0.5">Creative</p>
+                <h4 className="font-pragmatica uppercase text-sand tracking-wide text-xl font-bold">Cade</h4>
+                <p className="font-serif italic text-base text-sand/55 mt-1">Creative</p>
               </div>
             </motion.div>
           </div>
@@ -1470,18 +1474,18 @@ const SlidePerformanceDetails = () => {
     <SlideWrapper>
       <SectionTitle>Performance</SectionTitle>
       <Headline className="mb-12 flex flex-col gap-2">
-        <span className="font-pragmatica tracking-[-0.06em] text-5xl md:text-7xl uppercase">Fueling</span>
-        <span className="font-serif italic text-4xl md:text-6xl text-sand/60">Execution.</span>
+        <span className="font-pragmatica tracking-[-0.06em] text-7xl uppercase">Fueling</span>
+        <span className="font-serif italic text-6xl text-sand/60">Execution.</span>
       </Headline>
       
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div className="grid grid-cols-2 gap-12">
         <div 
           className="border-t border-sand/20 pt-6 cursor-pointer group"
           onClick={() => setActiveModal('gamification')}
         >
-          <div className="text-sand/30 font-pragmatica text-xs mb-2 transition-colors group-hover:text-sand/80">01 / VIEW</div>
-          <h4 className="font-sans text-xl mb-3 text-sand font-medium group-hover:text-white transition-colors">Recognition & Gamification</h4>
-          <p className="font-sans text-sm text-sand/50 font-light leading-relaxed group-hover:text-sand/90 transition-colors">
+          <div className="text-sand/30 font-pragmatica text-sm mb-3 tracking-widest transition-colors group-hover:text-sand/80">01 / VIEW</div>
+          <h4 className="font-sans text-3xl mb-4 text-sand font-medium group-hover:text-white transition-colors">Recognition & Gamification</h4>
+          <p className="font-sans text-lg text-sand/60 font-light leading-relaxed group-hover:text-sand/90 transition-colors">
             You turn daily activities into measurable achievements. By gamifying the workflow, you build momentum and reward consistent effort.
           </p>
         </div>
@@ -1489,9 +1493,9 @@ const SlidePerformanceDetails = () => {
           className="border-t border-sand/20 pt-6 cursor-pointer group"
           onClick={() => setActiveModal('competitions')}
         >
-          <div className="text-sand/30 font-pragmatica text-xs mb-2 transition-colors group-hover:text-sand/80">02 / VIEW</div>
-          <h4 className="font-sans text-xl mb-3 text-sand font-medium group-hover:text-white transition-colors">Competitions & Incentives</h4>
-          <p className="font-sans text-sm text-sand/50 font-light leading-relaxed group-hover:text-sand/90 transition-colors">
+          <div className="text-sand/30 font-pragmatica text-sm mb-3 tracking-widest transition-colors group-hover:text-sand/80">02 / VIEW</div>
+          <h4 className="font-sans text-3xl mb-4 text-sand font-medium group-hover:text-white transition-colors">Competitions & Incentives</h4>
+          <p className="font-sans text-lg text-sand/60 font-light leading-relaxed group-hover:text-sand/90 transition-colors">
             Healthy competition drives results. You will design dynamic competitions and transparent incentives that motivate your team to push boundaries.
           </p>
         </div>
@@ -1538,16 +1542,16 @@ const SlideBrandDetails = () => (
 const SlideAlaCarte = () => {
   return (
     <SlideWrapper className="justify-center items-center">
-      <div className="max-w-[1700px] w-full px-8 md:px-16 flex flex-col lg:flex-row gap-12 lg:gap-24 items-center">
-        <div className="lg:w-1/3 flex flex-col shrink-0">
+      <div className="w-full flex flex-row gap-20 items-center">
+        <div className="w-1/3 flex flex-col shrink-0">
           <SectionTitle>Add Ons</SectionTitle>
           <Headline className="flex flex-col gap-2">
-            <span className="font-pragmatica tracking-[-0.06em] text-5xl md:text-7xl uppercase">A la carte</span>
-            <span className="font-serif italic text-4xl md:text-6xl text-sand/60">Menu.</span>
+            <span className="font-pragmatica tracking-[-0.06em] text-7xl uppercase">A la carte</span>
+            <span className="font-serif italic text-6xl text-sand/60">Menu.</span>
           </Headline>
         </div>
         
-        <div className="lg:w-2/3 w-full grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
+        <div className="w-2/3 grid grid-cols-2 gap-16">
           {/* Social Media Column */}
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -1555,11 +1559,11 @@ const SlideAlaCarte = () => {
             transition={{ delay: 0.4, duration: 0.8 }}
             className="flex flex-col"
           >
-            <h4 className="font-pragmatica uppercase text-sand tracking-widest text-xl font-bold mb-2">Social Media</h4>
-            <div className="text-sand/60 font-serif italic text-lg mb-6 border-b border-sand/20 pb-6">$8,000 per month, 1 year min</div>
+            <h4 className="font-pragmatica uppercase text-sand tracking-widest text-2xl font-bold mb-2">Social Media</h4>
+            <div className="text-sand/60 font-serif italic text-xl mb-6 border-b border-sand/20 pb-6">$8,000 per month, 1 year min</div>
             <ul className="flex flex-col gap-4">
               {["Brand System", "Social Media Posting", "Story Posting", "Videos", "Graphics"].map((item, i) => (
-                <li key={i} className="font-sans text-sand/80 text-lg flex items-center gap-3">
+                <li key={i} className="font-sans text-sand/80 text-xl flex items-center gap-3">
                   <span className="w-1.5 h-1.5 rounded-full bg-sand/40 shrink-0"></span>
                   {item}
                 </li>
@@ -1574,24 +1578,24 @@ const SlideAlaCarte = () => {
             transition={{ delay: 0.5, duration: 0.8 }}
             className="flex flex-col"
           >
-            <h4 className="font-pragmatica uppercase text-sand tracking-widest text-xl font-bold mb-2">3 Events</h4>
-            <div className="text-sand/60 font-serif italic text-lg mb-6 border-b border-sand/20 pb-6">Cost of event + $30k production fee</div>
+            <h4 className="font-pragmatica uppercase text-sand tracking-widest text-2xl font-bold mb-2">3 Events</h4>
+            <div className="text-sand/60 font-serif italic text-xl mb-6 border-b border-sand/20 pb-6">Cost of event + $30k production fee</div>
             
             <h5 className="font-pragmatica uppercase text-sand/50 tracking-widest text-sm font-bold mb-4 mt-2">Proposed Events</h5>
             <ul className="flex flex-col gap-4">
-              <li className="font-sans text-sand/80 text-lg flex items-start gap-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-sand/40 shrink-0 mt-2"></span>
+              <li className="font-sans text-sand/80 text-xl flex items-start gap-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-sand/40 shrink-0 mt-2.5"></span>
                 <span>Company Trip</span>
               </li>
-              <li className="font-sans text-sand/80 text-lg flex items-start gap-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-sand/40 shrink-0 mt-2"></span>
+              <li className="font-sans text-sand/80 text-xl flex items-start gap-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-sand/40 shrink-0 mt-2.5"></span>
                 <span>Year-end award ceremony/manager training</span>
               </li>
-              <li className="font-sans text-sand/80 text-lg flex items-start gap-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-sand/40 shrink-0 mt-2"></span>
+              <li className="font-sans text-sand/80 text-xl flex items-start gap-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-sand/40 shrink-0 mt-2.5"></span>
                 <span className="flex flex-col">
                   <span>Brand Launch Party</span>
-                  <span className="text-sand/50 text-sm mt-1 italic">(cost of event + 10% production fee)</span>
+                  <span className="text-sand/55 text-base mt-1 italic">(cost of event + 10% production fee)</span>
                 </span>
               </li>
             </ul>
