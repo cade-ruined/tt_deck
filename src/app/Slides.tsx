@@ -608,6 +608,120 @@ const Slide9 = () => (
   </SlideWrapper>
 );
 
+const SlideDeliverables = () => {
+  const categories = [
+    {
+      title: "Technology",
+      items: [
+        "Lead Management",
+        "Customer Management",
+        "Onboarding Tools",
+        "Recruit Tracking",
+        "Resource center",
+        "Academy",
+        "News Feed",
+        "Blitzing infrastructure",
+        "Dashboard",
+        "Reporting",
+        "Appointment Calendarization",
+        "Geo mapping",
+        "Routing",
+        "KPI's"
+      ]
+    },
+    {
+      title: "Operations & Comm",
+      items: [
+        "Standard operating procedures",
+        "Playbooks",
+        "Onboarding Flow",
+        "Company Hierarchy",
+        "Company Directory",
+        "Events"
+      ]
+    },
+    {
+      title: "Performance",
+      items: [
+        "Competitions",
+        "Incentives",
+        "Reward System",
+        "Leaderboards",
+        "Recognition",
+        "Gamification (Badges, Tokens, Records, Accolades)",
+        "Profiles",
+        "Training (Solar 101, Dialer Flow, D2D Setting, Closing Flow, General Sales)"
+      ]
+    },
+    {
+      title: "Recruiting",
+      items: [
+        "Social Media",
+        "Landing Pages",
+        "Videos/Ads",
+        "Funnel Playbook"
+      ]
+    },
+    {
+      title: "Brand",
+      items: [
+        "Logo",
+        "Color system",
+        "Font system",
+        "Voice/Tone",
+        "Launch video",
+        "Customer facing brand",
+        "Rep facing brand",
+        "Design system (for technology)",
+        "Company Store",
+        "Video Library",
+        "Photo Library",
+        "Brand Assets"
+      ]
+    }
+  ];
+
+  return (
+    <SlideWrapper className="justify-center items-center">
+      <div className="max-w-[1700px] w-full px-8 md:px-16 pt-12">
+        <SectionTitle>Deliverables</SectionTitle>
+        <Headline className="mb-12 flex flex-col gap-2">
+          <span className="font-pragmatica tracking-[-0.06em] text-5xl md:text-7xl uppercase">The Complete</span>
+          <span className="font-serif italic text-4xl md:text-6xl text-sand/60">Ecosystem.</span>
+        </Headline>
+        
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-12">
+          {categories.map((category, i) => (
+            <motion.div 
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 + (i * 0.1), duration: 0.8 }}
+              className="flex flex-col"
+            >
+              <h4 className="font-pragmatica uppercase text-sand tracking-widest text-sm font-bold mb-6 border-b border-sand/20 pb-4">{category.title}</h4>
+              <ul className="flex flex-col gap-3">
+                {category.items.map((item, j) => (
+                  <motion.li 
+                    key={j}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.6 + (i * 0.1) + (j * 0.05), duration: 0.5 }}
+                    className="font-sans text-sm text-sand/70 flex items-start leading-tight"
+                  >
+                    <span className="text-sand/30 mr-2 mt-1 text-[10px]">■</span>
+                    {item}
+                  </motion.li>
+                ))}
+              </ul>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </SlideWrapper>
+  );
+};
+
 const Slide10 = () => (
   <SlideWrapper>
     <SectionTitle>The Roadmap</SectionTitle>
@@ -1317,5 +1431,6 @@ export const slides = [
   { component: SlideLiveVideo, image: "none", fullScreen: true },
   { component: SlideDriveImage, image: "none", fullScreen: true },
   { component: SlideDriveVideo, image: "none", fullScreen: true },
+  { component: SlideDeliverables, image: "/bg7.png" },
   { component: Slide10, image: "https://images.unsplash.com/photo-1635776062360-af423602aff3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGxpZ2h0JTIwc2hhZG93JTIwZ3JhZGllbnQlMjBncmFpbnxlbnwxfHx8fDE3NzkwMjYzNjJ8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral" }
 ];
