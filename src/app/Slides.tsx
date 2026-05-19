@@ -916,7 +916,7 @@ const SlideTraining = () => {
                   <div className="w-full md:w-1/2 h-64 md:h-full relative pointer-events-auto">
                     <iframe
                       className="absolute inset-0 w-full h-full pointer-events-auto"
-                      src="https://www.youtube.com/embed/l-YId0p11LE?autoplay=1&modestbranding=1&rel=0&controls=1"
+                      src="https://www.youtube.com/embed/JYgrwDcq-xY?autoplay=1&modestbranding=1&rel=0&controls=1"
                       title="Training Video"
                       frameBorder="0"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
