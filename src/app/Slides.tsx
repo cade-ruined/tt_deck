@@ -155,6 +155,129 @@ const surveyInsights = {
   },
 } as const;
 
+type AuditThemeKey = keyof typeof surveyInsights;
+
+const deliverableCategories = [
+  {
+    title: "Technology",
+    auditThemes: ["Tech Standardization"] as AuditThemeKey[],
+    items: [
+      "Lead Management",
+      "Customer Management",
+      "Onboarding Tools",
+      "Recruit Tracking",
+      "Resource center (HQ Culture)",
+      "Academy",
+      "News Feed",
+      "Blitzing infrastructure",
+      "Dashboard",
+      "Reporting",
+      "Appointment Calendarization",
+      "Geo mapping",
+      "Routing",
+      "KPI's"
+    ]
+  },
+  {
+    title: "Operations & Comm",
+    auditThemes: ["Scaling Infrastructure", "Communication Breakdown"] as AuditThemeKey[],
+    items: [
+      "Standard operating procedures",
+      "Playbooks",
+      "Path to progression",
+      "Payscales/Override structures",
+      "Onboarding Flow",
+      "Company Hierarchy",
+      "Company Directory",
+      "Events",
+      "HQ Culture"
+    ]
+  },
+  {
+    title: "Performance",
+    auditThemes: ["Rep Retention"] as AuditThemeKey[],
+    items: [
+      "Competitions",
+      "Incentives",
+      "Reward System",
+      "Leaderboards",
+      "Recognition",
+      "Gamification (Badges, Tokens, Records, Accolades)",
+      "Profiles",
+      "Training (Solar 101, Dialer Flow, D2D Setting, Closing Flow, General Sales)"
+    ]
+  },
+  {
+    title: "Recruiting",
+    auditThemes: ["Customer Acquisition"] as AuditThemeKey[],
+    items: [
+      "Social Media",
+      "Landing Pages",
+      "Videos/Ads",
+      "Funnel Playbook"
+    ]
+  },
+  {
+    title: "Brand",
+    auditThemes: [] as AuditThemeKey[],
+    items: [
+      "Logo",
+      "Color system",
+      "Font system",
+      "Voice/Tone",
+      "Launch video",
+      "Customer facing brand",
+      "Rep facing brand",
+      "Design system (for technology)",
+      "Company Store",
+      "Video Library",
+      "Photo Library",
+      "Brand Assets"
+    ]
+  }
+];
+
+const getDeliverableItems = (title: string) =>
+  deliverableCategories.find((category) => category.title === title)?.items ?? [];
+
+const implementationPhases = [
+  {
+    phase: "Phase I",
+    title: "Down Payment",
+    payment: "$250K",
+    items: [
+      "Engagement kickoff",
+      "Discovery & alignment",
+      "Audit synthesis",
+      "Roadmap activation",
+    ],
+  },
+  {
+    phase: "Phase II",
+    title: "Brand",
+    payment: "$250K",
+    items: getDeliverableItems("Brand"),
+  },
+  {
+    phase: "Phase III",
+    title: "Recruiting",
+    payment: "$250K",
+    items: getDeliverableItems("Recruiting"),
+  },
+  {
+    phase: "Phase IV",
+    title: "Training",
+    payment: "$250K",
+    items: getDeliverableItems("Performance"),
+  },
+  {
+    phase: "Phase V",
+    title: "Tech & Deployment",
+    payment: "$250K",
+    items: [...getDeliverableItems("Technology"), ...getDeliverableItems("Operations & Comm")],
+  },
+];
+
 const SlideProvenValue = () => {
   const performanceSnapshot = [
     { label: "Projected Rep Count", value: "~40 reps" },
@@ -766,86 +889,6 @@ const Slide9 = () => (
 );
 
 const SlideDeliverables = () => {
-  const categories = [
-    {
-      title: "Technology",
-      auditThemes: ["Tech Standardization"] as const,
-      items: [
-        "Lead Management",
-        "Customer Management",
-        "Onboarding Tools",
-        "Recruit Tracking",
-        "Resource center (HQ Culture)",
-        "Academy",
-        "News Feed",
-        "Blitzing infrastructure",
-        "Dashboard",
-        "Reporting",
-        "Appointment Calendarization",
-        "Geo mapping",
-        "Routing",
-        "KPI's"
-      ]
-    },
-    {
-      title: "Operations & Comm",
-      auditThemes: ["Scaling Infrastructure", "Communication Breakdown"] as const,
-      items: [
-        "Standard operating procedures",
-        "Playbooks",
-        "Path to progression",
-        "Payscales/Override structures",
-        "Onboarding Flow",
-        "Company Hierarchy",
-        "Company Directory",
-        "Events",
-        "HQ Culture"
-      ]
-    },
-    {
-      title: "Performance",
-      auditThemes: ["Rep Retention"] as const,
-      items: [
-        "Competitions",
-        "Incentives",
-        "Reward System",
-        "Leaderboards",
-        "Recognition",
-        "Gamification (Badges, Tokens, Records, Accolades)",
-        "Profiles",
-        "Training (Solar 101, Dialer Flow, D2D Setting, Closing Flow, General Sales)"
-      ]
-    },
-    {
-      title: "Recruiting",
-      auditThemes: ["Customer Acquisition"] as const,
-      items: [
-        "Social Media",
-        "Landing Pages",
-        "Videos/Ads",
-        "Funnel Playbook"
-      ]
-    },
-    {
-      title: "Brand",
-      auditThemes: [] as const,
-      items: [
-        "Logo",
-        "Color system",
-        "Font system",
-        "Voice/Tone",
-        "Launch video",
-        "Customer facing brand",
-        "Rep facing brand",
-        "Design system (for technology)",
-        "Company Store",
-        "Video Library",
-        "Photo Library",
-        "Brand Assets"
-      ]
-    }
-  ];
-
   return (
     <SlideWrapper className="justify-center items-center">
       <div className="max-w-[1700px] w-full px-8 md:px-16 pt-12">
@@ -856,7 +899,7 @@ const SlideDeliverables = () => {
         </Headline>
         
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-12">
-          {categories.map((category, i) => (
+          {deliverableCategories.map((category, i) => (
             <motion.div 
               key={i}
               initial={{ opacity: 0, y: 20 }}
@@ -907,45 +950,51 @@ const SlideDeliverables = () => {
 };
 
 const Slide10 = () => (
-  <SlideWrapper>
-    <SectionTitle>The Roadmap</SectionTitle>
-    <Headline className="mb-16 flex flex-col gap-2">
-      <span className="font-pragmatica tracking-[-0.06em] text-5xl md:text-7xl uppercase">Implementation</span>
-      <span className="font-serif italic text-4xl md:text-6xl text-sand/60">Architecture.</span>
-    </Headline>
-    
-    <div className="relative mt-12 md:mt-24">
-      {/* Horizontal Line (md+) */}
-      <div className="hidden md:block absolute top-[28px] left-[10%] right-[10%] h-[1px] bg-sand/20" />
-      {/* Vertical Line (mobile) */}
-      <div className="md:hidden absolute top-[28px] bottom-[28px] left-[28px] w-[1px] bg-sand/20" />
+  <SlideWrapper className="overflow-hidden min-h-0">
+    <div className="w-full min-h-0 overflow-hidden [&_h3]:mb-4">
+      <SectionTitle>Investment</SectionTitle>
+      <Headline className="mb-5 md:mb-6 flex flex-col gap-1 shrink-0">
+        <span className="font-pragmatica tracking-[-0.06em] text-4xl md:text-5xl lg:text-6xl uppercase">Implementation</span>
+        <span className="font-serif italic text-3xl md:text-4xl lg:text-5xl text-sand/60">Phases.</span>
+      </Headline>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
-        {[
-        { phase: "Phase I", title: "Foundation & Identity", time: "Months 1-3", desc: "Redesigning the brand and checking your current systems." },
-        { phase: "Phase II", title: "Systems Integration", time: "Months 4-6", desc: "Launching your tech tools and improving how you work." },
-          { phase: "Phase III", title: "Cultural Rollout", time: "Months 7-9", desc: "Launching publicly, hiring top talent, and fine-tuning performance." }
-        ].map((step, i) => (
-          <motion.div 
+      <div className="grid grid-cols-5 w-full border border-sand/15 rounded-lg overflow-hidden">
+        {implementationPhases.map((step, i) => (
+          <motion.div
             key={i}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6 + (i * 0.2), duration: 0.8 }}
-            className="relative flex flex-col md:items-center pl-16 md:pl-0 group"
+            transition={{ delay: 0.45 + i * 0.08, duration: 0.7 }}
+            className={`flex flex-col min-w-0 px-2.5 py-3 md:px-3 md:py-3.5 lg:px-4 lg:py-4 ${i > 0 ? "border-l border-sand/15" : ""}`}
           >
-            {/* Node */}
-            <div className="absolute left-[28px] md:left-1/2 top-[28px] md:top-[28px] transform -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-black border-2 border-sand/50 group-hover:border-sand transition-colors flex items-center justify-center z-10 group-hover:shadow-[0_0_15px_rgba(248,240,226,0.3)] duration-500">
-              <div className="w-1.5 h-1.5 rounded-full bg-sand/50 group-hover:bg-sand transition-colors duration-500" />
-            </div>
-
-            <div className="md:text-center mt-0 md:mt-16 w-full max-w-[280px]">
-              <div className="flex flex-col md:items-center mb-4">
-                <span className="font-sans text-xs tracking-[0.2em] uppercase text-sand/50 mb-2">{step.phase}</span>
-                <span className="font-serif text-sm italic text-sand/40">{step.time}</span>
+            <div className="mb-2 shrink-0 border-b border-sand/10 pb-2">
+              <span className="font-sans text-[9px] md:text-[10px] tracking-[0.15em] uppercase text-sand/45 block mb-0.5">
+                {step.phase}
+              </span>
+              <div className="flex items-baseline justify-between gap-1.5">
+                <h4 className="font-sans text-[11px] md:text-xs lg:text-sm text-sand font-medium leading-tight">
+                  {step.title}
+                </h4>
+                <span className="font-serif text-sm md:text-base lg:text-xl text-sand font-light shrink-0">
+                  {step.payment}
+                </span>
               </div>
-              <h4 className="font-sans text-xl mb-3 text-sand font-medium">{step.title}</h4>
-              <p className="font-sans text-sm text-sand/50 font-light leading-relaxed">{step.desc}</p>
             </div>
+            <ul
+              className={`grid gap-x-2 gap-y-0.5 ${
+                step.items.length > 6 ? "grid-cols-2" : "grid-cols-1"
+              }`}
+            >
+              {step.items.map((item) => (
+                <li
+                  key={item}
+                  className="font-sans text-[9px] md:text-[10px] lg:text-[11px] text-sand/55 leading-[1.25] flex items-start gap-1"
+                >
+                  <span className="text-sand/20 shrink-0">·</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </motion.div>
         ))}
       </div>
