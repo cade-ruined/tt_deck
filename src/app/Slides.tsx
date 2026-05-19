@@ -290,18 +290,18 @@ const SlideProvenValue = () => {
 
   return (
     <SlideWrapper className="justify-center items-center">
-      <div className="max-w-[1400px] w-full px-8 md:px-12 flex flex-col gap-10 md:gap-16">
-        <div className="flex flex-col text-left shrink-0">
+      <div className="max-w-[1400px] w-full px-8 md:px-12 flex flex-col lg:flex-row gap-8 lg:gap-16 items-center">
+        <div className="lg:w-2/5 flex flex-col text-left shrink-0">
           <SectionTitle>Proven Traction</SectionTitle>
           <Headline className="flex flex-col gap-2">
-            <span className="font-pragmatica tracking-[-0.06em] uppercase text-5xl md:text-7xl">Already Delivering</span>
+            <span className="font-pragmatica tracking-[-0.06em] uppercase text-4xl md:text-6xl">Already Delivering</span>
           </Headline>
-          <BodyText className="mt-6 text-sand/50 text-base md:text-lg text-left max-w-2xl">
+          <BodyText className="mt-6 text-sand/50 text-sm md:text-base text-left max-w-md">
             We aren't just talking about theory. We have already built a salesforce of reps that is actively delivering results, proving that this culture of execution works in the real world.
           </BodyText>
         </div>
 
-        <div className="w-full flex justify-center">
+        <div className="lg:w-3/5 w-full flex justify-center lg:justify-end">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -349,19 +349,19 @@ const SlideConservativeScale = () => {
 
   return (
     <SlideWrapper className="justify-center items-center">
-      <div className="max-w-[1400px] w-full px-8 md:px-12 flex flex-col gap-10 md:gap-16">
-        <div className="flex flex-col text-left shrink-0">
+      <div className="max-w-[1400px] w-full px-8 md:px-12 flex flex-col lg:flex-row gap-8 lg:gap-16 items-center">
+        <div className="lg:w-2/5 flex flex-col text-left shrink-0">
           <SectionTitle>Scale Model</SectionTitle>
           <Headline className="flex flex-col gap-2">
-            <span className="font-pragmatica tracking-[-0.06em] uppercase text-5xl md:text-7xl">Conservative</span>
-            <span className="font-serif italic text-4xl md:text-6xl text-sand/60">Scale Model.</span>
+            <span className="font-pragmatica tracking-[-0.06em] uppercase text-4xl md:text-6xl">Conservative</span>
+            <span className="font-serif italic text-3xl md:text-5xl text-sand/60">Scale Model.</span>
           </Headline>
-          <BodyText className="mt-6 text-sand/50 text-base md:text-lg text-left max-w-2xl">
+          <BodyText className="mt-6 text-sand/50 text-sm md:text-base text-left max-w-md">
             These projections intentionally assume operational dilution as organizational scale increases.
           </BodyText>
         </div>
 
-        <div className="w-full flex justify-center">
+        <div className="lg:w-3/5 w-full flex justify-center lg:justify-end">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
