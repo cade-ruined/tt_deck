@@ -913,9 +913,9 @@ const SlideTraining = () => {
             >
               {activeModal === 'training' && (
                 <div className="w-full h-full relative bg-black flex flex-col md:flex-row pointer-events-auto">
-                  <div className="w-full md:w-1/2 h-64 md:h-full relative z-10">
+                  <div className="w-full md:w-1/2 h-64 md:h-full relative">
                     <iframe
-                      className="absolute inset-0 w-full h-full"
+                      className="absolute inset-0 w-full h-full pointer-events-auto"
                       src="https://www.youtube.com/embed/l-YId0p11LE?autoplay=1&modestbranding=1&rel=0&controls=1"
                       title="Training Video"
                       frameBorder="0"
