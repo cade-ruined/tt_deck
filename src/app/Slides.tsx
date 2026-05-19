@@ -296,6 +296,9 @@ const SlideProvenValue = () => {
           <Headline className="flex flex-col gap-2">
             <span className="font-pragmatica tracking-[-0.06em] uppercase text-5xl md:text-7xl">Already Delivering</span>
           </Headline>
+          <BodyText className="mt-8 text-sand/50 text-base md:text-lg text-left">
+            We aren't just talking about theory. We have already built a salesforce of reps that is actively delivering results, proving that this culture of execution works in the real world.
+          </BodyText>
         </div>
 
         <div className="lg:w-2/3 w-full flex justify-center lg:justify-end">
@@ -303,7 +306,7 @@ const SlideProvenValue = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.8 }}
-            className="w-full max-w-2xl border border-sand/10 bg-black/20"
+            className="w-full max-w-4xl border border-sand/10 bg-black/20"
           >
         <div className="px-6 md:px-8 py-4 border-b border-sand/10">
           <h4 className="font-pragmatica uppercase text-sand tracking-[0.2em] text-xs md:text-sm text-center">
@@ -325,10 +328,6 @@ const SlideProvenValue = () => {
           ))}
         </div>
       </motion.div>
-
-      <BodyText className="mt-10 md:mt-12 text-sand/50 max-w-xl text-left">
-        We aren't just talking about theory. We have already built a salesforce of reps that is actively delivering results, proving that this culture of execution works in the real world.
-      </BodyText>
         </div>
       </div>
     </SlideWrapper>
