@@ -913,9 +913,9 @@ const SlideTraining = () => {
             >
               {activeModal === 'training' && (
                 <div className="w-full h-full relative bg-black flex flex-col md:flex-row">
-                  <div className="w-full md:w-1/2 h-64 md:h-full relative">
+                  <div className="w-full md:w-1/2 h-64 md:h-full relative pointer-events-auto">
                     <iframe
-                      className="absolute inset-0 w-full h-full pointer-events-auto"
+                      className="absolute inset-0 w-full h-full"
                       src="https://www.youtube.com/embed/l-YId0p11LE?autoplay=1&modestbranding=1&rel=0&controls=1"
                       title="Training Video"
                       frameBorder="0"
@@ -923,7 +923,7 @@ const SlideTraining = () => {
                       allowFullScreen
                     />
                   </div>
-                  <div className="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center text-left bg-[#141109]">
+                  <div className="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center text-left bg-[#141109] pointer-events-auto">
                     <h3 className="font-pragmatica text-4xl md:text-5xl text-sand mb-6 uppercase tracking-tight">Training</h3>
                     <p className="text-sand/60 text-lg font-sans leading-relaxed">
                       Complete alignment across the field. In high-volume sales organizations, consistency is not optional. You will build structured training systems that standardize communication, reinforce expectations, and create repeatable performance across every market and team.
