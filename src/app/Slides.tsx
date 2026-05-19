@@ -314,11 +314,11 @@ const Slide8Base = ({ activeModal }: { activeModal?: string }) => {
   const isStatic = activeModal !== undefined;
   
   const modals = {
-    "Communication Breakdown": "Vision is not clearly communicated across the team. Information doesn't flow well from leadership to the field, and there is weak alignment between executives, HQ, and field workers.",
-    "Customer Acquisition": "Heavy reliance on door-to-door sales with little inbound interest or diversification. Your marketing setup feels underdeveloped, making you vulnerable to market shifts.",
-    "Rep Retention": "Compensation, support, and sales tools are cited as reasons people leave. Reps feel that leadership 'pushes hard'. There are deep-rooted issues with rep satisfaction.",
-    "Scaling Infrastructure": "Scaling is the biggest concern. Your infrastructure, processes, and support systems seem built just for where you are today, not for future growth. Expansion plans exist, but infrastructure worries remain.",
-    "Tech Standardization": "While Salesforce is used, automation is 'lacking' or 'unknown'. Your tech stack exists but isn't used to its full potential, meaning you aren't getting the operational leverage you could."
+    "Communication Breakdown": "Your team wants a clearer line from leadership to the field. When updates get stuck between HQ and reps, alignment slips and people feel out of the loop.",
+    "Customer Acquisition": "Door-to-door is doing the heavy lifting today, with limited inbound or diversified channels. There is a real opportunity to build marketing that brings leads to you—not just the other way around.",
+    "Rep Retention": "Reps shared that pay, support, and tools matter when they decide to stay or go. Many also want more balance and clearer support from leadership.",
+    "Scaling Infrastructure": "Growth is on the roadmap, but teams worry today's systems may not hold up at the next level. The foundation is there—it just needs to be built for what's coming.",
+    "Tech Standardization": "Salesforce is in place, but automation is still early or inconsistent. With the right setup, the tools you already have can do much more of the work."
   };
 
   return (
@@ -348,7 +348,7 @@ const Slide8Base = ({ activeModal }: { activeModal?: string }) => {
             transition={{ delay: 0.6, duration: 1 }}
             className={`font-sans text-lg md:text-xl leading-relaxed text-sand/70 font-light max-w-2xl mt-8`}
           >
-            The data shows key problems in communication, marketing, and systems that you must fix before you expand.
+            The data highlights a few clear opportunities in communication, marketing, and systems—worth addressing before you grow.
           </motion.p>
         </div>
         <div>
@@ -394,7 +394,7 @@ const Slide8Base = ({ activeModal }: { activeModal?: string }) => {
               className="bg-washed-black border border-sand/10 max-w-3xl w-full p-10 md:p-16 relative shadow-2xl flex flex-col items-start text-left"
             >
               <h4 className="font-pragmatica tracking-[-0.04em] text-3xl md:text-5xl text-sand uppercase mb-2">{activeModal}</h4>
-              <p className="font-serif italic text-sand/50 text-xl md:text-2xl mb-8">Survey Theme</p>
+              <p className="font-serif italic text-sand/50 text-xl md:text-2xl mb-8">What we heard</p>
               <div className="font-sans text-sand/70 leading-relaxed text-base md:text-lg">
                 {modals[activeModal as keyof typeof modals]}
               </div>
