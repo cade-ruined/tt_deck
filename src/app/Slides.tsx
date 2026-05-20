@@ -583,7 +583,6 @@ const Slide8Base = ({ activeModal }: { activeModal?: string }) => {
               transition={{ delay: 0.6, duration: 0.8 }}
               className="border-t border-sand/10 pt-6 flex flex-col gap-6"
             >
-              <p className="font-pragmatica uppercase text-sand/50 tracking-[0.2em] text-sm">What We're Building</p>
               {correspondingCategories.map((cat, catIdx) => (
                 <div key={cat.title} className="flex flex-col">
                   <h4 className="font-pragmatica uppercase text-sand tracking-widest text-sm font-bold mb-3">
