@@ -542,6 +542,11 @@ const Slide8Base = ({ activeModal }: { activeModal?: string }) => {
   const activeInsight = activeModal ? surveyInsights[activeModal as keyof typeof surveyInsights] : null;
 
   if (activeModal && activeInsight) {
+    const themeKey = activeModal as AuditThemeKey;
+    const correspondingCategories = deliverableCategories.filter((cat) =>
+      cat.auditThemes.includes(themeKey)
+    );
+
     return (
       <SlideWrapper className="justify-center items-center">
         <div className="w-full flex flex-row gap-20 items-start">
@@ -576,23 +581,30 @@ const Slide8Base = ({ activeModal }: { activeModal?: string }) => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6, duration: 0.8 }}
-              className="border-t border-sand/10 pt-6"
+              className="border-t border-sand/10 pt-6 flex flex-col gap-6"
             >
-              <p className="font-pragmatica uppercase text-sand/50 tracking-[0.2em] text-sm mb-5">What Else?</p>
-              <ul className="grid grid-cols-2 gap-3">
-                {activeInsight.whatElse.map((quote, i) => (
-                  <motion.li 
-                    key={quote}
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.7 + (i * 0.1), duration: 0.5 }}
-                    className="font-sans text-base text-sand/70 flex items-start leading-relaxed bg-black/20 p-4 rounded-lg border border-white/5"
-                  >
-                    <span className="text-sand/30 mr-3 mt-1.5 text-xs">■</span>
-                    <span className="italic">"{quote}"</span>
-                  </motion.li>
-                ))}
-              </ul>
+              <p className="font-pragmatica uppercase text-sand/50 tracking-[0.2em] text-sm">What We're Building</p>
+              {correspondingCategories.map((cat, catIdx) => (
+                <div key={cat.title} className="flex flex-col">
+                  <h4 className="font-pragmatica uppercase text-sand tracking-widest text-sm font-bold mb-3">
+                    {cat.title}
+                  </h4>
+                  <ul className="grid grid-cols-2 gap-x-6 gap-y-2">
+                    {cat.items.map((item, i) => (
+                      <motion.li
+                        key={item}
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.7 + catIdx * 0.1 + i * 0.04, duration: 0.45 }}
+                        className="font-sans text-base text-sand/75 flex items-start leading-snug"
+                      >
+                        <span className="text-sand/30 mr-2.5 mt-1.5 text-[10px] shrink-0">■</span>
+                        <span>{item}</span>
+                      </motion.li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </motion.div>
           </div>
         </div>
